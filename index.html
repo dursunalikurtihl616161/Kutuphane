@@ -276,14 +276,26 @@ async function ac(id) {
 }
 
 async function begen(yid, btn) {
-  if (LK.has(yid)) return;
   const sp = btn.querySelector("span"), onceki = +sp.textContent;
-  LK.add(yid); btn.classList.add("on"); sp.textContent = onceki + 1; ls("lk", JSON.stringify([...LK]));
-  try { await gonder("yorum_begeni", {yorum_id: yid, cihaz: CIHAZ}); }
-  catch (h) {
-    if (/23505|duplicate|409/i.test(h.message)) return; // bu cihaz zaten beğenmiş
-    LK.delete(yid); btn.classList.remove("on"); sp.textContent = onceki; ls("lk", JSON.stringify([...LK]));
-    alert("Beğenilemedi: " + h.message);
+  const begenilmis = LK.has(yid);
+
+  if (begenilmis) {
+    LK.delete(yid); btn.classList.remove("on"); sp.textContent = Math.max(0, onceki - 1); ls("lk", JSON.stringify([...LK]));
+    try {
+      const r = await fetch(`${URL_}/rest/v1/yorum_begeni?yorum_id=eq.${yid}&cihaz=eq.${encodeURIComponent(CIHAZ)}`, {method: "DELETE", headers: hd()});
+      if (!r.ok) throw new Error(await r.text());
+    } catch (h) {
+      LK.add(yid); btn.classList.add("on"); sp.textContent = onceki; ls("lk", JSON.stringify([...LK]));
+      alert("Beğeni geri alınamadı: " + h.message);
+    }
+  } else {
+    LK.add(yid); btn.classList.add("on"); sp.textContent = onceki + 1; ls("lk", JSON.stringify([...LK]));
+    try { await gonder("yorum_begeni", {yorum_id: yid, cihaz: CIHAZ}); }
+    catch (h) {
+      if (/23505|duplicate|409/i.test(h.message)) return; // bu cihaz zaten beğenmiş
+      LK.delete(yid); btn.classList.remove("on"); sp.textContent = onceki; ls("lk", JSON.stringify([...LK]));
+      alert("Beğenilemedi: " + h.message);
+    }
   }
 }
 
