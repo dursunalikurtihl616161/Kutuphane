@@ -75,7 +75,7 @@ const AYETLER = [
 let TOK = null;
 const H = {apikey: KEY, "Content-Type": "application/json"};
 const hd = () => TOK ? {...H, Authorization: "Bearer " + TOK} : H;
-const e = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const e = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "'"}[c]));
 const yildiz = p => { const n = Math.round(p); return "★".repeat(n) + "☆".repeat(5 - n); };
 const tr = d => String(d).slice(0, 10).split("-").reverse().join(".");
 const gun = t => Math.max(0, Math.floor((Date.now() - new Date(t)) / 864e5));
