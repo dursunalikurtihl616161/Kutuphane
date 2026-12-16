@@ -6,78 +6,117 @@
 <meta name="theme-color" content="#1B3A5C">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Kütüphane</title>
-<meta name="claude:search" content="Okul kütüphanesi için telefon uyumlu web sayfası. Kitap arama, kitap ayrıntısı, yorum ve rezervasyon, duyurular ve okuma sıralamaları. Krem ve lacivert renkli, klasik görünümlü.">
+<meta name="claude:search" content="Okul kütüphanesi telefon sayfası. Kitap arama, yorum beğenme, rezervasyon, duyurular, okuma sıralamaları ve öğretmen girişiyle sınıf bazlı öğrenci istatistikleri. Günün ayeti üstte yazar.">
 <style>
-:root{--l:#1B3A5C;--a:#C9A227;--z:#F1E9D6;--k:#FFFDF7;--c:#E0D4B8;--y:#2B2B2B;--g:#7A7160}
-@media(prefers-color-scheme:dark){:root{--z:#1d2530;--k:#26313f;--c:#3a4756;--y:#eee;--g:#aab3bf;--l:#9db9d9}}
+:root{--l:#1B3A5C;--a:#A8842A;--z:#F3F1EC;--k:#fff;--c:#E3DFD5;--y:#23262B;--g:#7B7B74;--s:#F8F6F1}
+@media(prefers-color-scheme:dark){:root{--z:#171d26;--k:#212a36;--c:#34404f;--y:#eceff3;--g:#9ea8b5;--l:#9db9d9;--s:#1b2330}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--z);color:var(--y);font:16px/1.45 Candara,Calibri,"Segoe UI",sans-serif;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
-header{background:#1F3A5F;color:#fff;text-align:center;padding:calc(12px + env(safe-area-inset-top)) 10px 10px;border-bottom:2px solid #142840}
-header b{font:700 15px Georgia,serif;letter-spacing:.5px}header i{display:block;color:#B9C6D8;font:italic 13px Georgia,serif}
-#soz{background:#F7F4EA;color:#222;text-align:center;font:15px Georgia,serif;padding:10px 16px;border-bottom:1px solid var(--c)}#soz b{display:block;color:#1B3A5C;font:700 13px Candara,Calibri,sans-serif;margin-top:3px}
+body{margin:0;background:var(--z);color:var(--y);font:16px/1.5 "Segoe UI",Candara,Calibri,sans-serif;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+header{background:#1B3A5C;color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 12px}
+header b{display:block;font:700 15px Georgia,serif;letter-spacing:.4px}header i{display:block;color:#AFC0D6;font:13px "Segoe UI",sans-serif;margin-top:1px}
+#soz{background:var(--k);border-bottom:1px solid var(--c);padding:11px 16px;display:flex;gap:12px;align-items:baseline;justify-content:space-between}
+#soz span{font:italic 15px/1.4 Georgia,serif;color:var(--y)}#soz b{font:700 13px "Segoe UI",sans-serif;color:var(--a);white-space:nowrap}
 main{padding:12px;max-width:760px;margin:auto}
-.kart{background:var(--k);border:1px solid var(--c);border-radius:12px;padding:12px;margin:8px 0}
-.kitap{display:flex;justify-content:space-between;gap:8px;align-items:center;cursor:pointer}
+.kart{background:var(--k);border:1px solid var(--c);border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 1px 2px rgba(20,30,50,.05)}
+.kitap{display:flex;justify-content:space-between;gap:10px;align-items:center;cursor:pointer}
 .kitap b{font-family:Georgia,serif;color:var(--l)}.kitap small{color:var(--g);display:block}
-.chip{font-size:12px;font-weight:700;border-radius:10px;padding:3px 9px;white-space:nowrap;background:#DCEFE0;color:#1B7F3B}
-.chip.o{background:#F6E3C2;color:#B26A00}.chip.g{background:#F5D0D5;color:#B00020}
-input,select,textarea,button{font:inherit;border:1px solid var(--c);border-radius:10px;padding:10px;background:#fff;color:#222;width:100%;margin:4px 0}
-button{background:#1B3A5C;color:#fff;border:0;font-weight:700;cursor:pointer}button.b{background:#B26A00}
+.chip{font-size:12px;font-weight:700;border-radius:8px;padding:3px 9px;white-space:nowrap;background:#DDEFE2;color:#1B7F3B}
+.chip.o{background:#F7E6C8;color:#9A5B00}.chip.g{background:#F8D7DB;color:#B00020}
+input,select,textarea,button{font:inherit;border:1px solid var(--c);border-radius:10px;padding:10px 12px;background:var(--k);color:var(--y);width:100%;margin:4px 0}
+input:focus,select:focus,textarea:focus{outline:2px solid #1B3A5C33;border-color:var(--l)}
+button{background:#1B3A5C;color:#fff;border:0;font-weight:700;cursor:pointer}button.b{background:#B26A00}button.k{background:#6B6B6B}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#1B3A5C;padding-bottom:env(safe-area-inset-bottom)}
-nav button{background:none;border-radius:0;margin:0;padding:14px 4px;color:#D6E0EE;flex:1}nav button.on{color:#C9A227;border-top:3px solid #C9A227}
-.alt{display:flex;gap:6px;overflow-x:auto;margin-bottom:6px}.alt button{width:auto;white-space:nowrap;background:#E4D8BA;color:#1B3A5C;padding:8px 14px}.alt button.on{background:#1B3A5C;color:#fff}
-.sira{display:flex;gap:10px;padding:9px 4px;border-bottom:1px solid var(--c)}.sira span:first-child{width:28px;color:var(--a);font-weight:700}.sira small{color:var(--g)}
+nav button{background:none;border-radius:0;margin:0;padding:15px 4px;color:#B9C8DC;flex:1}nav button.on{color:#fff;box-shadow:inset 0 3px 0 var(--a)}
+.alt{display:flex;gap:6px;overflow-x:auto;margin-bottom:6px}.alt button{width:auto;white-space:nowrap;background:#E6E2D6;color:#1B3A5C;padding:8px 14px}.alt button.on{background:#1B3A5C;color:#fff}
+@media(prefers-color-scheme:dark){.alt button{background:#2b3645;color:#cfe0f3}}
+.sira{display:flex;gap:10px;padding:10px 4px;border-bottom:1px solid var(--c)}.sira:last-child{border:0}.sira span:first-child{width:28px;color:var(--a);font-weight:700}.sira small{color:var(--g)}
 #detay{position:fixed;inset:0;background:var(--z);overflow:auto;padding:0 12px calc(30px + env(safe-area-inset-bottom));z-index:5}
-#detay .geri{position:sticky;top:0;background:var(--z);padding:calc(10px + env(safe-area-inset-top)) 0 6px;width:auto}
-.kapak{float:left;width:42%;max-width:190px;border-radius:8px;margin:0 12px 8px 0}
-.rozet{display:inline-block;background:#EADFC2;color:#1B3A5C;font-weight:700;border-radius:8px;padding:3px 10px;margin:2px 4px 2px 0}
-.begen{width:auto;background:none;color:var(--g);border:0;padding:4px 0;margin:0}.begen.b{color:#B00020}.sabit{color:#8A6D2B;font-size:12px;font-weight:700}.yildiz{color:#C58F00;font-weight:700;font-size:18px}.yorum{border-bottom:1px solid var(--c);padding:8px 0}.yorum small{color:var(--g)}
+.geri{position:sticky;top:0;background:var(--z)!important;color:var(--l)!important;text-align:left;padding:calc(10px + env(safe-area-inset-top)) 0 8px!important;width:auto!important;border-radius:0!important}
+.kapak{float:left;width:42%;max-width:190px;border-radius:8px;margin:0 14px 8px 0;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.rozet{display:inline-block;background:var(--s);border:1px solid var(--c);color:var(--l);font-weight:600;font-size:14px;border-radius:8px;padding:2px 10px;margin:2px 4px 2px 0}
+.yildiz{color:#C58F00;font-weight:700;font-size:18px}.yorum{border-bottom:1px solid var(--c);padding:10px 0}.yorum small{color:var(--g)}
+.pin{color:var(--a);font-size:12px;font-weight:700;display:block}
+.bg{width:auto;margin:6px 0 0;padding:4px 12px;background:var(--s);color:var(--g);border:1px solid var(--c);font-size:13px;border-radius:16px}.bg.on{color:#B00020;border-color:#B0002055}
 h2,h3{font-family:Georgia,serif;color:var(--l);margin:14px 0 6px}[hidden]{display:none!important}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sk{background:var(--k);border:1px solid var(--c);border-radius:14px;padding:18px 8px;text-align:center;cursor:pointer;box-shadow:0 1px 2px rgba(20,30,50,.05)}
+.sk b{display:block;font:700 28px Georgia,serif;color:var(--l)}.sk small{display:block;color:var(--g)}.sk em{font-style:normal;font-weight:700;font-size:14px}
+.sat{display:flex;justify-content:space-between;gap:8px;padding:10px 2px;border-bottom:1px solid var(--c);cursor:pointer}.sat small{color:var(--g)}
 </style>
 </head>
 <body>
 <header><b>DURSUN ALİ KURT ANADOLU İMAM HATİP LİSESİ</b><i>Kütüphane</i></header>
 <div id="soz"></div>
 <main id="ana">Yükleniyor...</main>
-<nav><button data-s="k" class="on">Kitaplar</button><button data-s="s">Sıralamalar</button><button data-s="d">Duyurular</button></nav>
+<nav><button data-s="k" class="on">Kitaplar</button><button data-s="s">Sıralamalar</button><button data-s="d">Duyurular</button><button data-s="o">Öğretmen</button></nav>
 <div id="detay" hidden></div>
 <script>
 // === AYAR: kendi Supabase adresiniz ve publishable anahtarınız ===
 const URL_ = "https://qkjuqxailmdpyihefycn.supabase.co";
 const KEY = "sb_publishable_6h1JikdNgiAGG5Mig18Puw_RnR3ax6E";
 // ==================================================================
+const AYETLER = [
+["Yaratan Rabbinin adıyla oku!","Alak/1"],
+["Oku! Rabbin sonsuz cömertlik sahibidir. O, kalemle öğretendir; insana bilmediğini öğretendir.","Alak/3-5"],
+["De ki: Hiç bilenlerle bilmeyenler bir olur mu?","Zümer/9"],
+["De ki: Rabbim, ilmimi artır.","Taha/114"],
+["Allah, sizden iman edenleri ve kendilerine ilim verilenleri derecelerle yükseltir.","Mücadele/11"],
+["Allah'tan, kulları arasında ancak âlimler gereğince korkar.","Fatır/28"],
+["Allah hikmeti dilediğine verir; kime hikmet verilmişse ona çok hayır verilmiştir.","Bakara/269"],
+["Nûn. Kaleme ve yazdıklarına andolsun.","Kalem/1"],
+["Rahman, Kur'an'ı öğretti. İnsanı yarattı, ona beyanı öğretti.","Rahman/1-4"],
+["Bu misalleri insanlara veriyoruz; onları ancak bilenler anlar.","Ankebut/43"],
+["Bilmiyorsanız, ilim ehline sorun.","Nahl/43"],
+["Kur'an'ı ağır ağır, tane tane oku.","Müzzemmil/4"],
+["Dillerinizin ve renklerinizin farklı olması O'nun delillerindendir. Bunda bilenler için ibretler vardır.","Rum/22"],
+["Her ilim sahibinin üstünde (daha) bilen bir vardır.","Yusuf/76"],
+["Hayır, o (Kur'an), kendilerine ilim verilenlerin kalplerinde apaçık âyetlerdir.","Ankebut/49"],
+["Hakkında bilgin olmayan şeyin peşine düşme.","İsra/36"]];
+let TOK = null;
 const H = {apikey: KEY, "Content-Type": "application/json"};
-const e = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const hd = () => TOK ? {...H, Authorization: "Bearer " + TOK} : H;
+const e = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "'"}[c]));
 const yildiz = p => { const n = Math.round(p); return "★".repeat(n) + "☆".repeat(5 - n); };
 const tr = d => String(d).slice(0, 10).split("-").reverse().join(".");
 const gun = t => Math.max(0, Math.floor((Date.now() - new Date(t)) / 864e5));
 const $ = s => document.querySelector(s);
-const AYETLER = [["Yaratan Rabbinin adıyla oku!","Alak/1"],["Oku! Rabbin sonsuz cömertlik sahibidir. O, kalemle öğretendir; insana bilmediğini öğretendir.","Alak/3-5"],["De ki: Hiç bilenlerle bilmeyenler bir olur mu?","Zümer/9"],["De ki: Rabbim, ilmimi artır.","Taha/114"],["Allah, sizden iman edenleri ve kendilerine ilim verilenleri derecelerle yükseltir.","Mücadele/11"],["Allah'tan, kulları arasında ancak âlimler gereğince korkar.","Fatır/28"],["Allah hikmeti dilediğine verir; kime hikmet verilmişse ona çok hayır verilmiştir.","Bakara/269"],["Nûn. Kaleme ve yazdıklarına andolsun.","Kalem/1"],["Rahman, Kur'an'ı öğretti. İnsanı yarattı, ona beyanı öğretti.","Rahman/1-4"],["Bu misalleri insanlara veriyoruz; onları ancak bilenler anlar.","Ankebut/43"],["Bilmiyorsanız, ilim ehline sorun.","Nahl/43"],["Kur'an'ı ağır ağır, tane tane oku.","Müzzemmil/4"],["Dillerinizin ve renklerinizin farklı olması O'nun delillerindendir. Bunda bilenler için ibretler vardır.","Rum/22"],["Her ilim sahibinin üstünde (daha) bilen bir vardır.","Yusuf/76"],["Hayır, o (Kur'an), kendilerine ilim verilenlerin kalplerinde apaçık âyetlerdir.","Ankebut/49"],["Hakkında bilgin olmayan şeyin peşine düşme.","İsra/36"]];
+const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (_) { return null; } };
 const KAT = ["Roman","Hikâye","Şiir","Masal","Destan","Tiyatro","Deneme","Anı","Gezi","Biyografi","Tarih","Din Bilgisi","Siyer","Tasavvuf","Felsefe","Psikoloji","Sosyoloji","Kişisel Gelişim","Bilim","Teknoloji","Matematik","Fizik","Kimya","Biyoloji","Coğrafya","Edebiyat","Dil Öğrenimi","Sanat","Spor","Sağlık","Polisiye","Macera","Bilim Kurgu","Fantastik","Klasikler","Gençlik","Sınav Hazırlık","Sözlük / Ansiklopedi","Dergi","Diğer"];
-let K = [], D = [], OG = [], SN = [], sek = "k", alt = "okunan", ara = "", kat = "";
+let K = [], D = [], OG = [], sek = "k", alt = "okunan", ara = "", kat = "";
+let OGR = [], GEC = [], sv = 0, sinif = null, kisi = null;
+let LK = new Set(JSON.parse(ls("lk") || "[]"));
+let CIHAZ = ls("cihaz") || (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now());
+ls("cihaz", CIHAZ);
+
+// Günün ayeti (masaüstü uygulamayla aynı sıra: yılın günü sayısına göre)
+(function () {
+  const n = new Date(), o = Math.floor(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) / 864e5) + 719163;
+  const [m, r] = AYETLER[o % AYETLER.length];
+  $("#soz").innerHTML = `<span>“${e(m)}”</span><b>${e(r)}</b>`;
+})();
 
 async function get(yol) {
   let out = [], o = 0;
   for (;;) {
-    const r = await fetch(`${URL_}/rest/v1/${yol}&limit=1000&offset=${o}`, {headers: H});
+    const r = await fetch(`${URL_}/rest/v1/${yol}&limit=1000&offset=${o}`, {headers: hd()});
     if (!r.ok) throw new Error(r.status + " " + await r.text());
     const a = await r.json(); out = out.concat(a);
     if (a.length < 1000) return out; o += 1000;
   }
 }
 async function gonder(yol, govde, temsil) {
-  const r = await fetch(`${URL_}/rest/v1/${yol}`, {method: "POST", headers: {...H, Prefer: temsil ? "return=representation" : "return=minimal"}, body: JSON.stringify(govde)});
+  const r = await fetch(`${URL_}/rest/v1/${yol}`, {method: "POST", headers: {...hd(), Prefer: temsil ? "return=representation" : "return=minimal"}, body: JSON.stringify(govde)});
   if (!r.ok) throw new Error(await r.text());
   return temsil ? r.json() : null;
 }
 
 async function yukle() {
   try {
-    const [k, p, y, s, z, d, og, sn] = await Promise.all([
+    const [k, p, y, s, d, og] = await Promise.all([
       get("kitaplar?select=*&order=baslik,id"), get("puanlar?select=kitap_id,puan&order=id"),
       get("yorumlar?select=kitap_id,puan&onayli=eq.true&puan=not.is.null&order=id"),
-      get("siralar?select=kitap_id,isim&onayli=eq.true&order=id"), get("sozler?select=metin&order=id"),
-      get("duyurular?select=*&order=id.desc"), gonder("rpc/ogrenci_siralamasi", {}, true).catch(() => []), gonder("rpc/sinif_siralamasi", {}, true).catch(() => [])]);
+      get("siralar?select=kitap_id,isim&onayli=eq.true&order=id"),
+      get("duyurular?select=*&order=id.desc"), gonder("rpc/ogrenci_siralamasi", {}, true).catch(() => [])]);
     const ana = {}, m = {}, pu = {}, yp = {}, sr = {};
     k.forEach(x => ana[x.id] = x.ana_id || x.id);
     const asil = k.filter(x => !x.ana_id);
@@ -97,8 +136,8 @@ async function yukle() {
       b.skor = ort([b.oy && b.puan, b.yo && b.yp].filter(Boolean));
       b.sira = sr[b.id] || [];
     });
-    K = asil; D = d; OG = og || []; SN = sn || [];
-    ciz();
+    K = asil; D = d; OG = og || [];
+    if (sek !== "o") ciz();
   } catch (h) {
     $("#ana").innerHTML = `<div class="kart">Bağlantı kurulamadı. İnterneti kontrol edip sayfayı yenileyin.<br><small>${e(h.message)}</small></div>`;
   }
@@ -109,6 +148,7 @@ const durumChip = b => b.rafta ? `<span class="chip">Rafta${b.adet > 1 ? ` (${b.
 
 function ciz() {
   const a = $("#ana");
+  if (sek === "o") return ogretmen();
   if (sek === "k") {
     const q = ara.toLowerCase();
     const liste = K.filter(b => (b.baslik + " " + (b.yazar || "")).toLowerCase().includes(q) && (!kat || b.kategori === kat));
@@ -116,17 +156,15 @@ function ciz() {
       <select id="kt"><option value="">Tüm kategoriler</option>${KAT.map(c => `<option ${c === kat ? "selected" : ""}>${e(c)}</option>`).join("")}</select>
       <div id="lst">${liste.slice(0, 80).map(b => `<div class="kart kitap" data-id="${b.id}"><div><b>${e(b.baslik)}</b><small>${e(b.yazar)} • ${e(b.kategori)}</small></div>${durumChip(b)}</div>`).join("") || "<p>Sonuç yok.</p>"}
       ${liste.length > 80 ? `<p><small>İlk 80 sonuç gösteriliyor, aramayı daraltın (${liste.length} sonuç).</small></p>` : ""}</div>`;
-    let t; $("#ar").oninput = x => { clearTimeout(t); t = setTimeout(() => { ara = x.target.value; ciz(); $("#ar").focus(); const v = $("#ar"); v.setSelectionRange(v.value.length, v.value.length); }, 350); };
+    let t; $("#ar").oninput = x => { clearTimeout(t); t = setTimeout(() => { ara = x.target.value; ciz(); const v = $("#ar"); v.focus(); v.setSelectionRange(v.value.length, v.value.length); }, 350); };
     $("#kt").onchange = x => { kat = x.target.value; ciz(); };
   } else if (sek === "s") {
-    const sek_ = [["okunan", "En Çok Okunan"], ["begen", "En Beğenilen"], ["ok_k", "Okuyanlar (kitap)"], ["ok_s", "Okuyanlar (sayfa)"], ["ok_n", "Sınıflar"], ["yeni", "Yeni Gelenler"]];
+    const sek_ = [["okunan", "En Çok Okunan"], ["begen", "En Beğenilen"], ["ok_k", "Okuyanlar (kitap)"], ["ok_s", "Okuyanlar (sayfa)"]];
     let s = [];
     if (alt === "okunan") s = K.filter(b => b.okunma).sort((x, y) => y.okunma - x.okunma).map(b => [b.baslik, b.yazar, b.okunma + " kez", b.id]);
     if (alt === "begen") s = K.filter(b => b.skor).sort((x, y) => y.skor - x.skor || (y.oy + y.yo) - (x.oy + x.yo)).map(b => [b.baslik, b.yazar, yildiz(b.skor) + " " + b.skor.toFixed(1), b.id]);
     if (alt === "ok_k") s = [...OG].sort((x, y) => y.kitap - x.kitap || y.sayfa - x.sayfa).map(o => [o.gorunen, o.sayfa + " sayfa", o.kitap + " kitap"]);
     if (alt === "ok_s") s = [...OG].sort((x, y) => y.sayfa - x.sayfa || y.kitap - x.kitap).map(o => [o.gorunen, o.kitap + " kitap", o.sayfa + " sayfa"]);
-    if (alt === "ok_n") s = [...SN].sort((x, y) => y.kitap - x.kitap || y.sayfa - x.sayfa).map(o => [o.sinif, o.ogrenci + " öğrenci • " + o.sayfa + " sayfa", o.kitap + " kitap"]);
-    if (alt === "yeni") s = [...K].sort((x, y) => y.id - x.id).slice(0, 40).map(b => [b.baslik, b.yazar, b.rafta ? "Rafta" : "Ödünçte", b.id]);
     a.innerHTML = `<div class="alt">${sek_.map(([k, t]) => `<button data-a="${k}" class="${k === alt ? "on" : ""}">${t}</button>`).join("")}</div><div class="kart">
       ${s.slice(0, 100).map((r, i) => `<div class="sira" ${r[3] ? `data-id="${r[3]}" style="cursor:pointer"` : ""}><span>${i + 1}</span><span style="flex:1"><b>${e(r[0])}</b><br><small>${e(r[1])}</small></span><span class="yildiz" style="font-size:15px">${e(r[2])}</span></div>`).join("") || "<p>Henüz veri yok.</p>"}</div>`;
     a.querySelectorAll("[data-a]").forEach(b => b.onclick = () => { alt = b.dataset.a; ciz(); });
@@ -136,6 +174,62 @@ function ciz() {
   a.querySelectorAll("[data-id]").forEach(x => x.onclick = () => ac(+x.dataset.id));
 }
 
+// ---------- Öğretmen: sınıf kareleri > öğrenciler > okuduğu kitaplar ----------
+const sayim = no => {
+  const g = GEC.filter(x => x.ogrenci_no === no), ok = g.filter(x => x.iade && x.okudu !== false);
+  return {kitap: ok.length, sayfa: ok.reduce((u, x) => u + (x.sayfa || 0), 0), simdi: g.filter(x => !x.iade).length};
+};
+const sinifAdi = o => o.sinif || "Sınıfsız";
+
+async function ogretmen() {
+  const a = $("#ana");
+  if (!TOK) {
+    a.innerHTML = `<div class="kart"><h3 style="margin-top:0">Öğretmen Girişi</h3>
+      <small style="color:var(--g)">Giriş yapınca öğrenci istatistiklerini sınıflara göre görürsünüz.</small>
+      <input id="em" type="email" placeholder="E-posta" autocomplete="username">
+      <input id="pw" type="password" placeholder="Şifre" autocomplete="current-password">
+      <button id="gr">Giriş Yap</button></div>`;
+    $("#gr").onclick = async () => {
+      const b = $("#gr"); b.disabled = true; b.textContent = "Giriş yapılıyor...";
+      try {
+        const r = await fetch(`${URL_}/auth/v1/token?grant_type=password`, {method: "POST", headers: H, body: JSON.stringify({email: $("#em").value.trim(), password: $("#pw").value})});
+        if (!r.ok) throw 0;
+        TOK = (await r.json()).access_token; OGR = []; sv = 0; ogretmen();
+      } catch (_) { alert("Giriş yapılamadı. E-posta veya şifreyi kontrol edin."); b.disabled = false; b.textContent = "Giriş Yap"; }
+    };
+    return;
+  }
+  if (!OGR.length) {
+    a.innerHTML = "<p>Yükleniyor...</p>";
+    try { [OGR, GEC] = await Promise.all([get("ogrenciler?select=*&order=sinif,ad"), get("gecmis?select=*&order=id.desc")]); }
+    catch (h) { TOK = null; a.innerHTML = `<div class="kart">Oturum süresi doldu, yeniden giriş yapın.</div>`; setTimeout(ogretmen, 1200); return; }
+  }
+  const cik = `<button class="k" id="cik" style="margin-top:14px">Çıkış</button>`;
+  const geri = `<button class="geri" id="gs" style="position:static;padding:4px 0!important;background:none;color:var(--l)">← Geri</button>`;
+  if (sv === 0) {
+    const sn = {};
+    OGR.forEach(o => { const v = sn[sinifAdi(o)] ??= [0, 0]; v[0]++; v[1] += sayim(o.numara).kitap; });
+    const ad = Object.keys(sn).sort((x, y) => x.localeCompare(y, "tr", {numeric: true}));
+    a.innerHTML = `<h2 style="margin-top:4px">Sınıflar</h2>` + (ad.length ? `<div class="sg">${ad.map(s => `<div class="sk" data-s="${e(s)}"><b>${e(s)}</b><small>${sn[s][0]} öğrenci</small><em>${sn[s][1]} kitap okundu</em></div>`).join("")}</div>` : "<p>Henüz kayıtlı öğrenci yok.</p>") + cik;
+    a.querySelectorAll("[data-s]").forEach(x => x.onclick = () => { sinif = x.dataset.s; sv = 1; ogretmen(); });
+  } else if (sv === 1) {
+    const l = OGR.filter(o => sinifAdi(o) === sinif).sort((x, y) => x.ad.localeCompare(y.ad, "tr"));
+    a.innerHTML = `${geri}<h2 style="margin-top:4px">${e(sinif)}</h2><div class="kart" style="padding:4px 12px">${l.map(o => { const s = sayim(o.numara); return `<div class="sat" data-n="${e(o.numara)}"><div><b>${e(o.ad)}</b><br><small>No: ${e(o.numara)}${o.lakap ? " • " + e(o.lakap) : ""}</small></div><div style="text-align:right"><b>${s.kitap} kitap</b><br><small>${s.sayfa} sayfa</small></div></div>`; }).join("") || "<p>Öğrenci yok.</p>"}</div>`;
+    a.querySelectorAll("[data-n]").forEach(x => x.onclick = () => { kisi = x.dataset.n; sv = 2; ogretmen(); });
+    $("#gs").onclick = () => { sv = 0; ogretmen(); };
+  } else {
+    const o = OGR.find(x => x.numara === kisi), s = sayim(kisi);
+    a.innerHTML = `${geri}<h2 style="margin-top:4px">${e(o.ad)}</h2><small style="color:var(--g)">${e(sinif)} • No: ${e(o.numara)} • ${s.kitap} kitap, ${s.sayfa} sayfa • Elinde: ${s.simdi}</small>
+      <div class="kart" style="padding:4px 12px">${GEC.filter(x => x.ogrenci_no === kisi).map(x => {
+        const d = !x.iade ? ["Elinde", "o"] : x.okudu === false ? ["Okumadı", "g"] : ["Okudu", ""];
+        return `<div class="sat" style="cursor:default"><div><b>${e(x.baslik)}</b><br><small>${tr(x.verilis)} → ${x.iade ? tr(x.iade) : "-"}</small></div><span class="chip ${d[1]}" style="align-self:center">${d[0]}</span></div>`;
+      }).join("") || "<p>Henüz kitap yok.</p>"}</div>`;
+    $("#gs").onclick = () => { sv = 1; ogretmen(); };
+  }
+  if ($("#cik")) $("#cik").onclick = () => { TOK = null; OGR = []; GEC = []; sv = 0; ogretmen(); };
+}
+
+// ---------- Kitap detayı ----------
 async function ac(id) {
   const b = K.find(x => x.id === id), d = $("#detay");
   d.hidden = false; d.scrollTop = 0;
@@ -165,33 +259,50 @@ async function ac(id) {
     const st = $("#st").value; let ad = $("#ad").value.trim(); const yo = $("#yo").value.trim();
     if (st === "Anonim") ad = ad || "Anonim";
     if (!ad || !yo) return alert("Adını ve yorumunu yaz.");
-    if (Date.now() - (+localStorage.sonYorum || 0) < 30000) return alert("Lütfen biraz bekleyip tekrar dene.");
-    localStorage.sonYorum = Date.now();
+    if (Date.now() - (+ls("sonYorum") || 0) < 30000) return alert("Lütfen biraz bekleyip tekrar dene.");
+    ls("sonYorum", Date.now());
     try {
       await gonder("yorumlar", {kitap_id: id, okuyan: ad, statu: st, yorum: yo, puan: +$("#pu").value || null, onayli: false});
       $("#ad").value = $("#yo").value = ""; alert("Yorumun alındı. Yönetici onaylayınca görünecek.");
-    } catch (h) { localStorage.sonYorum = 0; alert("Gönderilemedi: " + h.message); }
+    } catch (h) { ls("sonYorum", 0); alert("Gönderilemedi: " + h.message); }
   };
   try {
+    // Sabitlenenler en üstte, sonra beğeni sayısına göre
     const y = await get(`yorumlar?select=*&kitap_id=eq.${id}&onayli=eq.true&order=sabit.desc,begeni.desc,id.desc`);
-    window.YY = y;
-    const begenen = JSON.parse(localStorage.begenilen || "[]");
-    $("#yl").innerHTML = y.map(c => `<div class="yorum">${c.sabit ? '<div class="sabit">▲ Sabitlenmiş yorum</div>' : ""}<b>${e(c.okuyan)}</b> [${e(c.statu)}] <span class="yildiz" style="font-size:14px">${c.puan ? yildiz(c.puan) : ""}</span> <small>${tr(c.tarih)}</small><br>${e(c.yorum)}<br><button class="begen ${begenen.includes(c.id) ? "b" : ""}" data-b="${c.id}">♥ ${begenen.includes(c.id) ? "Beğendin" : "Beğen"} · ${c.begeni || 0}</button></div>`).join("") || "Henüz yorum yok. İlk yorumu sen yap!";
-    $("#yl").querySelectorAll("[data-b]").forEach(x => x.onclick = async () => {
-      const yid = +x.dataset.b, l = JSON.parse(localStorage.begenilen || "[]");
-      if (l.includes(yid)) return;
-      localStorage.cihaz ||= (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()).replace(/-/g, "");
-      try { await gonder("yorum_begeni", {yorum_id: yid, cihaz: localStorage.cihaz}); } catch (h) { if (!String(h.message).includes("23505")) return alert("Beğenilemedi."); }
-      l.push(yid); localStorage.begenilen = JSON.stringify(l); ac(id);
-    });
+    $("#yl").innerHTML = y.map(c => `<div class="yorum">${c.sabit ? `<span class="pin">▲ Sabitlenmiş yorum</span>` : ""}<b>${e(c.okuyan)}</b> [${e(c.statu)}] <span class="yildiz" style="font-size:14px">${c.puan ? yildiz(c.puan) : ""}</span> <small>${tr(c.tarih)}</small><br>${e(c.yorum)}<br>
+      <button class="bg ${LK.has(c.id) ? "on" : ""}" data-y="${c.id}">♥ <span>${c.begeni || 0}</span></button></div>`).join("") || "Henüz yorum yok. İlk yorumu sen yap!";
+    $("#yl").querySelectorAll("[data-y]").forEach(x => x.onclick = () => begen(+x.dataset.y, x));
   } catch (h) { $("#yl").textContent = "Yorumlar yüklenemedi."; }
+}
+
+async function begen(yid, btn) {
+  const sp = btn.querySelector("span"), onceki = +sp.textContent;
+  const begenilmis = LK.has(yid);
+
+  if (begenilmis) {
+    LK.delete(yid); btn.classList.remove("on"); sp.textContent = Math.max(0, onceki - 1); ls("lk", JSON.stringify([...LK]));
+    try {
+      const r = await fetch(`${URL_}/rest/v1/yorum_begeni?yorum_id=eq.${yid}&cihaz=eq.${encodeURIComponent(CIHAZ)}`, {method: "DELETE", headers: hd()});
+      if (!r.ok) throw new Error(await r.text());
+    } catch (h) {
+      LK.add(yid); btn.classList.add("on"); sp.textContent = onceki; ls("lk", JSON.stringify([...LK]));
+      alert("Beğeni geri alınamadı: " + h.message);
+    }
+  } else {
+    LK.add(yid); btn.classList.add("on"); sp.textContent = onceki + 1; ls("lk", JSON.stringify([...LK]));
+    try { await gonder("yorum_begeni", {yorum_id: yid, cihaz: CIHAZ}); }
+    catch (h) {
+      if (/23505|duplicate|409/i.test(h.message)) return; // bu cihaz zaten beğenmiş
+      LK.delete(yid); btn.classList.remove("on"); sp.textContent = onceki; ls("lk", JSON.stringify([...LK]));
+      alert("Beğenilemedi: " + h.message);
+    }
+  }
 }
 
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
   document.querySelectorAll("nav button").forEach(x => x.classList.remove("on"));
   b.classList.add("on"); sek = b.dataset.s; ciz(); scrollTo(0, 0);
 });
-{ const [m, r] = AYETLER[Math.floor(Date.now() / 864e5) % AYETLER.length]; $("#soz").innerHTML = e(m) + `<b>— ${e(r)}</b>`; }
 yukle();
 </script>
 </body>
