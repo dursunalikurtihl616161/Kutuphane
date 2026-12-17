@@ -64,10 +64,16 @@ const AYETLER = [["Yaratan Rabbinin adıyla oku!","Alak/1"],["Oku! Rabbin sonsuz
 const KAT = ["Roman","Hikâye","Şiir","Masal","Destan","Tiyatro","Deneme","Anı","Gezi","Biyografi","Tarih","Din Bilgisi","Siyer","Tasavvuf","Felsefe","Psikoloji","Sosyoloji","Kişisel Gelişim","Bilim","Teknoloji","Matematik","Fizik","Kimya","Biyoloji","Coğrafya","Edebiyat","Dil Öğrenimi","Sanat","Spor","Sağlık","Polisiye","Macera","Bilim Kurgu","Fantastik","Klasikler","Gençlik","Sınav Hazırlık","Sözlük / Ansiklopedi","Dergi","Diğer"];
 let K = [], D = [], OG = [], SN = [], sek = "k", alt = "okunan", ara = "", kat = "";
 
+async function ag(url, secenek) {
+  for (let i = 0; ; i++) {
+    try { return await fetch(url, secenek); }
+    catch (h) { if (i >= 2) throw h; await new Promise(r => setTimeout(r, 1500 * (i + 1))); }
+  }
+}
 async function get(yol) {
   let out = [], o = 0;
   for (;;) {
-    const r = await fetch(`${URL_}/rest/v1/${yol}&limit=1000&offset=${o}`, {headers: H});
+    const r = await ag(`${URL_}/rest/v1/${yol}&limit=1000&offset=${o}`, {headers: H});
     if (!r.ok) throw new Error(r.status + " " + await r.text());
     const a = await r.json(); out = out.concat(a);
     if (a.length < 1000) return out; o += 1000;
@@ -77,7 +83,7 @@ let TOKEN = "", OGR = [], GEC = {}, ovs = {sev: 0, sinif: "", no: ""}, OGRC = nu
 async function getT(yol) {
   let out = [], o = 0;
   for (;;) {
-    const r = await fetch(`${URL_}/rest/v1/${yol}&limit=1000&offset=${o}`, {headers: {...H, Authorization: "Bearer " + TOKEN}});
+    const r = await ag(`${URL_}/rest/v1/${yol}&limit=1000&offset=${o}`, {headers: {...H, Authorization: "Bearer " + TOKEN}});
     if (r.status === 401) { TOKEN = ""; throw new Error("oturum"); }
     if (!r.ok) throw new Error(r.status + " " + await r.text());
     const a = await r.json(); out = out.concat(a);
@@ -181,6 +187,7 @@ async function yukle() {
       b.oy = a1.length; b.puan = ort(a1); b.yo = a2.length; b.yp = ort(a2);
       b.skor = ort([b.oy && b.puan, b.yo && b.yp].filter(Boolean));
       b.sira = sr[b.id] || 0;
+      b.demir = b.tum.map(c => c.demirbas).filter(Boolean);
     });
     K = asil; D = d; OG = og || []; SN = sn || [];
     ciz();
@@ -198,8 +205,8 @@ function ciz() {
   if (sek === "g") { ogrenciCiz(); return; }
   if (sek === "k") {
     const q = ara.toLowerCase();
-    const liste = K.filter(b => (b.baslik + " " + (b.yazar || "")).toLowerCase().includes(q) && (!kat || b.kategori === kat));
-    a.innerHTML = `<input id="ar" type="search" placeholder="Kitap veya yazar ara..." value="${e(ara)}">
+    const liste = K.filter(b => (b.baslik + " " + (b.yazar || "") + " " + b.demir.join(" ")).toLowerCase().includes(q) && (!kat || b.kategori === kat));
+    a.innerHTML = `<input id="ar" type="search" placeholder="Kitap, yazar veya demirbaş no ara..." value="${e(ara)}">
       <select id="kt"><option value="">Tüm kategoriler</option>${KAT.map(c => `<option ${c === kat ? "selected" : ""}>${e(c)}</option>`).join("")}</select>
       <div id="lst">${liste.slice(0, 80).map(b => `<div class="kart kitap" data-id="${b.id}"><div><b>${e(b.baslik)}</b><small>${e(b.yazar)} • ${e(b.kategori)}</small></div>${durumChip(b)}</div>`).join("") || "<p>Sonuç yok.</p>"}
       ${liste.length > 80 ? `<p><small>İlk 80 sonuç gösteriliyor, aramayı daraltın (${liste.length} sonuç).</small></p>` : ""}</div>`;
@@ -229,7 +236,7 @@ async function ac(id) {
   const kapak = b.kapak ? `<img class="kapak" src="${URL_}/storage/v1/object/public/kapaklar/${e(b.kapak)}" alt="">` : "";
   d.innerHTML = `<button class="geri" id="geri">← Geri</button>${kapak}
     <h2 style="margin-top:0">${e(b.baslik)}</h2><i>${e(b.yazar)}</i><p>
-    <span class="rozet">${e(b.kategori || "Diğer")}</span><span class="rozet">Sayfa: ${b.sayfa || "-"}</span>${b.yayinevi ? `<span class="rozet">${e(b.yayinevi)}</span>` : ""}</p>
+    <span class="rozet">${e(b.kategori || "Diğer")}</span><span class="rozet">Sayfa: ${b.sayfa || "-"}</span>${b.yayinevi ? `<span class="rozet">${e(b.yayinevi)}</span>` : ""}${b.demir.length ? `<span class="rozet">Demirbaş: ${e(b.demir.slice(0, 6).join(", "))}</span>` : ""}</p>
     <p>${durumChip(b)} ${b.adet > 1 ? `<small>Toplam ${b.adet} adet</small>` : ""}</p>
     <div style="clear:both"></div><p>${e(b.ozet)}</p>
     <div class="yildiz">Okuyanlar: ${b.oy ? yildiz(b.puan) + " " + b.puan.toFixed(1) + ` (${b.oy})` : "henüz puan yok"}</div>
