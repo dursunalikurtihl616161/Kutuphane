@@ -208,8 +208,8 @@ function ciz() {
     const liste = K.filter(b => (b.baslik + " " + (b.yazar || "") + " " + b.demir.join(" ")).toLowerCase().includes(q) && (!kat || b.kategori === kat));
     a.innerHTML = `<input id="ar" type="search" placeholder="Kitap, yazar veya demirbaş no ara..." value="${e(ara)}">
       <select id="kt"><option value="">Tüm kategoriler</option>${KAT.map(c => `<option ${c === kat ? "selected" : ""}>${e(c)}</option>`).join("")}</select>
-      <div id="lst">${liste.slice(0, 80).map(b => `<div class="kart kitap" data-id="${b.id}"><div><b>${e(b.baslik)}</b><small>${e(b.yazar)} • ${e(b.kategori)}</small></div>${durumChip(b)}</div>`).join("") || "<p>Sonuç yok.</p>"}
-      ${liste.length > 80 ? `<p><small>İlk 80 sonuç gösteriliyor, aramayı daraltın (${liste.length} sonuç).</small></p>` : ""}</div>`;
+      <div id="lst">${liste.map(b => `<div class="kart kitap" data-id="${b.id}"><div><b>${e(b.baslik)}</b><small>${e(b.yazar)} • ${e(b.kategori)}</small></div>${durumChip(b)}</div>`).join("") || "<p>Sonuç yok.</p>"}
+      </div>`;
     let t; $("#ar").oninput = x => { clearTimeout(t); t = setTimeout(() => { ara = x.target.value; ciz(); $("#ar").focus(); const v = $("#ar"); v.setSelectionRange(v.value.length, v.value.length); }, 350); };
     $("#kt").onchange = x => { kat = x.target.value; ciz(); };
   } else if (sek === "s") {
