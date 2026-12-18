@@ -47,7 +47,7 @@ h2,h3{font-family:"Palatino Linotype","Book Antiqua","Noto Serif",serif;color:va
 <header><b>DURSUN ALİ KURT ANADOLU İMAM HATİP LİSESİ</b><i>Kütüphane</i></header>
 <div id="soz"></div>
 <main id="ana">Yükleniyor...</main>
-<nav><button data-s="k" class="on">Kitaplar</button><button data-s="s">Sıralamalar</button><button data-s="d">Duyurular</button><button data-s="g">Öğrenci</button><button data-s="o">Öğretmen</button></nav>
+<nav><button data-s="k" class="on">Kitaplar</button><button data-s="s">Sıralamalar</button><button data-s="d">Duyurular</button><button data-s="g">Öğrenci</button><button data-s="o">Personel</button></nav>
 <div id="detay" hidden></div>
 <script>
 // === AYAR: kendi Supabase adresiniz ve publishable anahtarınız ===
@@ -64,10 +64,10 @@ const AYETLER = [["Yaratan Rabbinin adıyla oku!","Alak/1"],["Oku! Rabbin sonsuz
 const KAT = ["Roman","Hikâye","Şiir","Masal","Destan","Tiyatro","Deneme","Anı","Gezi","Biyografi","Tarih","Din Bilgisi","Siyer","Tasavvuf","Felsefe","Psikoloji","Sosyoloji","Kişisel Gelişim","Bilim","Teknoloji","Matematik","Fizik","Kimya","Biyoloji","Coğrafya","Edebiyat","Dil Öğrenimi","Sanat","Spor","Sağlık","Polisiye","Macera","Bilim Kurgu","Fantastik","Klasikler","Gençlik","Sınav Hazırlık","Sözlük / Ansiklopedi","Dergi","Diğer"];
 let K = [], D = [], OG = [], SN = [], sek = "k", alt = "okunan", ara = "", kat = "";
 
-async function ag(url, secenek) {
+async function ag(url, secenek, n = 3) {
   for (let i = 0; ; i++) {
     try { return await fetch(url, secenek); }
-    catch (h) { if (i >= 2) throw h; await new Promise(r => setTimeout(r, 1500 * (i + 1))); }
+    catch (h) { if (i >= n - 1) throw h; await new Promise(r => setTimeout(r, 1500 * (i + 1))); }
   }
 }
 async function get(yol) {
@@ -94,17 +94,24 @@ function say(no) {
   const g = GEC[no] || [], ok = g.filter(x => x.iade && x.okudu !== false);
   return {oku: ok.length, sayfa: ok.reduce((u, x) => u + (x.sayfa || 0), 0), elde: g.filter(x => !x.iade).length};
 }
+let ROL = "o", yv = "menu", duz = null;
 function ogretmenGiris(mesaj) {
-  $("#ana").innerHTML = `<div class="kart"><h3 style="margin-top:0">Öğretmen Girişi</h3>
-    <input id="oe" type="email" placeholder="E-posta" value="${e(localStorage.ogrEposta || "")}" autocomplete="username">
+  const rol0 = localStorage.rol || "o";
+  $("#ana").innerHTML = `<div class="kart"><h3 style="margin-top:0">Personel Girişi</h3>
+    <select id="rol"><option value="o">Öğretmen</option><option value="y">Yönetici</option></select>
+    <input id="oe" type="email" placeholder="E-posta" value="${e(localStorage["ep_" + rol0] || "")}" autocomplete="username">
     <input id="os" type="password" placeholder="Şifre" autocomplete="current-password"><button id="og">Giriş Yap</button>
     <p id="hata" style="color:#B00020">${e(mesaj || "")}</p></div>`;
+  $("#rol").value = rol0;
+  $("#rol").onchange = () => { $("#oe").value = localStorage["ep_" + $("#rol").value] || ""; };
   $("#og").onclick = async () => {
     try {
+      ROL = $("#rol").value; localStorage.rol = ROL;
       const r = await fetch(`${URL_}/auth/v1/token?grant_type=password`, {method: "POST", headers: H, body: JSON.stringify({email: $("#oe").value.trim(), password: $("#os").value})});
       if (!r.ok) throw new Error("E-posta veya şifre yanlış.");
-      TOKEN = (await r.json()).access_token; localStorage.ogrEposta = $("#oe").value.trim();
+      TOKEN = (await r.json()).access_token; localStorage["ep_" + ROL] = $("#oe").value.trim();
       $("#ana").textContent = "Yükleniyor...";
+      if (ROL === "y") { yv = "menu"; duz = null; return yonCiz(); }
       const [o, g] = await Promise.all([getT("ogrenciler?select=*&order=sinif,ad"), getT("gecmis?select=*&order=id.desc")]);
       OGR = o; GEC = {}; g.forEach(x => (GEC[x.ogrenci_no] ??= []).push(x));
       ovs = {sev: 0, sinif: "", no: ""}; ogretmenCiz();
@@ -131,6 +138,139 @@ function ogretmenCiz() {
     $("#gr").onclick = () => { ovs.sev = 1; ogretmenCiz(); };
   }
   if ($("#oc")) $("#oc").onclick = () => { TOKEN = ""; OGR = []; GEC = {}; ogretmenGiris(); };
+}
+async function api(m, yol, g, prefer = "return=minimal") {
+  const r = await ag(`${URL_}/rest/v1/${yol}`, {method: m, headers: {...H, Authorization: "Bearer " + TOKEN, Prefer: prefer}, body: g === undefined ? undefined : JSON.stringify(g)}, m === "GET" ? 3 : 1);
+  if (r.status === 401) { TOKEN = ""; throw new Error("oturum"); }
+  if (!r.ok) throw new Error(await r.text());
+  const t = await r.text(); return t ? JSON.parse(t) : null;
+}
+const kopyalar = () => K.flatMap(b => b.tum.map(c => [b, c]));
+const hata = h => alert(h.message === "oturum" ? "Oturum doldu, tekrar giriş yapın." : "Yapılamadı: " + String(h.message).slice(0, 200));
+const yGit = v => { yv = v; duz = null; yonCiz(); };
+async function yonCiz() {
+  const a = $("#ana"), geri = `<button id="gm" class="geri2">← Yönetici</button>`;
+  try {
+    if (yv === "menu") {
+      const [yy, ss] = await Promise.all([api("GET", "yorumlar?select=id&onayli=eq.false"), api("GET", "siralar?select=id&onayli=eq.false")]);
+      a.innerHTML = `<button id="yc" class="b geri2" style="float:right">Çıkış</button><h2 style="margin-top:0">Yönetici</h2><div class="kareler">
+        <div class="kare" data-v="onay"><b>${yy.length + ss.length}</b><span>Onay bekleyen</span></div>
+        <div class="kare" data-v="dem"><b>#</b><span>Demirbaşla ödünç / iade</span></div>
+        <div class="kare" data-v="kitap"><b>+</b><span>Kitap ekle / düzenle</span></div>
+        <div class="kare" data-v="duyuru"><b>!</b><span>Duyurular</span></div></div>`;
+      a.querySelectorAll("[data-v]").forEach(x => x.onclick = () => yGit(x.dataset.v));
+      $("#yc").onclick = () => { TOKEN = ""; ogretmenGiris(); };
+    } else if (yv === "onay") await yonOnay(a, geri);
+    else if (yv === "dem") yonDem(a, geri);
+    else if (yv === "kitap") yonKitap(a, geri);
+    else if (yv === "duyuru") await yonDuyuru(a, geri);
+    if ($("#gm")) $("#gm").onclick = () => yGit("menu");
+  } catch (h) {
+    if (h.message === "oturum") return ogretmenGiris("Oturum doldu, tekrar girin.");
+    a.innerHTML = `<div class="kart">Yüklenemedi: ${e(h.message)}</div>`;
+  }
+}
+async function yonOnay(a, geri) {
+  const [yy, ss] = await Promise.all([api("GET", "yorumlar?select=*&onayli=eq.false&order=id"), api("GET", "siralar?select=id,kitap_id&onayli=eq.false")]);
+  const ad = id => (K.find(b => b.id === id) || {}).baslik || "?", say = {};
+  ss.forEach(x => say[x.kitap_id] = (say[x.kitap_id] || 0) + 1);
+  a.innerHTML = `${geri}<h2 style="margin-top:0">Onaylar</h2><h3>Yorumlar</h3>` +
+    (yy.map(y => `<div class="kart"><b>${e(ad(y.kitap_id))}</b><br><small>${e(y.okuyan)} [${e(y.statu)}] ${y.puan ? yildiz(y.puan) : ""}</small><p>${e(y.yorum)}</p><button data-yo="${y.id}">Onayla</button><button class="b" data-ys="${y.id}">Sil</button></div>`).join("") || "<p>Bekleyen yorum yok.</p>") +
+    `<h3>Kitap Rezervasyonları</h3>` +
+    (Object.keys(say).map(k => `<div class="kart"><b>${e(ad(+k))}</b><br>${say[k]} kişi onay bekliyor<button data-ro="${k}">Hepsini Onayla</button><button class="b" data-rs="${k}">Hepsini Reddet</button></div>`).join("") || "<p>Bekleyen rezervasyon yok.</p>");
+  const islem = (sel, fn) => a.querySelectorAll(sel).forEach(x => x.onclick = async () => { try { await fn(x.dataset); yonCiz(); } catch (h) { hata(h); } });
+  islem("[data-yo]", d => api("PATCH", `yorumlar?id=eq.${d.yo}`, {onayli: true}));
+  islem("[data-ys]", d => api("DELETE", `yorumlar?id=eq.${d.ys}`));
+  islem("[data-ro]", d => api("PATCH", `siralar?kitap_id=eq.${d.ro}&onayli=eq.false`, {onayli: true}));
+  islem("[data-rs]", d => api("DELETE", `siralar?kitap_id=eq.${d.rs}&onayli=eq.false`));
+}
+function yonDem(a, geri) {
+  a.innerHTML = `${geri}<h2 style="margin-top:0">Demirbaşla Ödünç / İade</h2><div class="kart"><input id="dn" inputmode="numeric" placeholder="Demirbaş numarası"><button id="dbul">Bul</button></div><div id="dz"></div>`;
+  $("#dbul").onclick = () => {
+    const no = $("#dn").value.trim(), bul = kopyalar().filter(([b, c]) => no && String(c.demirbas || "").trim() === no), dz = $("#dz");
+    if (!bul.length) { dz.innerHTML = `<div class="kart">${e(no)} numaralı kitap bulunamadı.</div>`; return; }
+    if (bul.length > 1) {
+      dz.innerHTML = `<div class="kart">Bu numara ${bul.length} kayıtta var, hangisi?</div>` + bul.map(([b], i) => `<button data-i="${i}">${e(b.baslik)}</button>`).join("");
+      dz.querySelectorAll("[data-i]").forEach(x => x.onclick = () => demIslem(...bul[+x.dataset.i]));
+      return;
+    }
+    demIslem(...bul[0]);
+  };
+}
+async function demIslem(b, c) {
+  const dz = $("#dz");
+  try {
+    if (!c.durum) {
+      dz.innerHTML = `<div class="kart"><b>${e(b.baslik)}</b><br><small>Rafta • Demirbaş ${e(c.demirbas)}</small>
+        <input id="on" inputmode="numeric" placeholder="Okul numarası (yoksa boş bırakın)"><input id="oa" placeholder="Ad Soyad"><input id="os2" placeholder="Sınıf (örn. 9-A)"><input id="ol" placeholder="Lakap (isteğe bağlı)">
+        <label><input id="ok" type="checkbox" checked style="width:auto"> “En Çok Okuyanlar” sıralamasına katılsın</label><button id="ov">Ödünç Ver</button></div>`;
+      $("#ov").onclick = async () => {
+        const no = $("#on").value.trim(), ad = $("#oa").value.trim(), lakap = $("#ol").value.trim();
+        if (!ad) return alert("Ad soyad yazın.");
+        try {
+          if (no) await api("POST", "ogrenciler?on_conflict=numara", {numara: no, ad, sinif: $("#os2").value.trim() || null, lakap: lakap || null, siralamada: $("#ok").checked}, "return=minimal,resolution=merge-duplicates");
+          await api("POST", "oduncler", {kitap_id: c.id, alan: lakap || ad, ogrenci_no: no || null});
+          alert("Ödünç verildi."); yv = "menu"; await yukle();
+        } catch (h) { hata(h); }
+      };
+    } else {
+      const o = (await api("GET", `oduncler?select=alan,tarih&kitap_id=eq.${c.id}`))[0] || {};
+      dz.innerHTML = `<div class="kart"><b>${e(b.baslik)}</b><br><small>Ödünçte: ${e(o.alan || "?")} ${o.tarih ? "(" + tr(o.tarih) + ")" : ""}</small>
+        <select id="od"><option value="1">Kitabı okudu</option><option value="0">Okumadı</option></select>
+        <select id="op"><option value="">Puan yok</option>${[1, 2, 3, 4, 5].map(n => `<option value="${n}">${"★".repeat(n)}</option>`).join("")}</select><button id="oi">İade Al</button></div>`;
+      $("#oi").onclick = async () => {
+        try {
+          if ($("#od").value === "0") await api("PATCH", `gecmis?kopya_id=eq.${c.id}&iade=is.null`, {okudu: false});
+          else if ($("#op").value) await api("POST", "puanlar", {kitap_id: b.id, okuyan: o.alan || "", puan: +$("#op").value});
+          await api("DELETE", `oduncler?kitap_id=eq.${c.id}`);
+          alert("İade alındı."); yv = "menu"; await yukle();
+        } catch (h) { hata(h); }
+      };
+    }
+  } catch (h) { hata(h); }
+}
+function yonKitap(a, geri) {
+  if (duz !== null) return kitapForm(a, geri);
+  a.innerHTML = `${geri}<h2 style="margin-top:0">Kitap Ekle / Düzenle</h2><button id="yk">+ Yeni Kitap</button><input id="ka" type="search" placeholder="Düzenlenecek kitabı ara (en az 2 harf)..."><div id="kl"></div>`;
+  $("#yk").onclick = () => { duz = {}; yonCiz(); };
+  $("#ka").oninput = x => {
+    const q = x.target.value.toLowerCase(), kl = $("#kl");
+    kl.innerHTML = q.length < 2 ? "" : K.filter(b => (b.baslik + " " + (b.yazar || "") + " " + b.demir.join(" ")).toLowerCase().includes(q)).slice(0, 15)
+      .map(b => `<div class="kart kitap" data-d="${b.id}"><div><b>${e(b.baslik)}</b><small>${e(b.yazar)}</small></div><span class="chip">Düzenle</span></div>`).join("");
+    kl.querySelectorAll("[data-d]").forEach(y => y.onclick = () => { duz = K.find(b => b.id === +y.dataset.d); yonCiz(); });
+  };
+}
+function kitapForm(a, geri) {
+  const b = duz, yeni = !b.id, sonraki = Math.max(0, ...K.flatMap(x => x.tum.map(c => parseInt(c.demirbas) || 0))) + 1;
+  a.innerHTML = `${geri}<h2 style="margin-top:0">${yeni ? "Yeni Kitap" : "Kitabı Düzenle"}</h2><div class="kart">
+    <input id="f1" placeholder="Kitap adı" value="${e(b.baslik || "")}"><input id="f2" placeholder="Yazar" value="${e(b.yazar || "")}">
+    <select id="f3">${KAT.map(c => `<option ${c === (b.kategori || "Diğer") ? "selected" : ""}>${e(c)}</option>`).join("")}</select>
+    <input id="f4" inputmode="numeric" placeholder="Sayfa sayısı" value="${b.sayfa || ""}"><input id="f5" placeholder="Yayınevi" value="${e(b.yayinevi || "")}">
+    <input id="f6" placeholder="Demirbaş no" value="${e(yeni ? (sonraki > 1 ? sonraki : "") : (b.demirbas || ""))}">
+    <textarea id="f7" rows="4" placeholder="Kısa özet">${e(b.ozet || "")}</textarea><button id="fk">Kaydet</button></div>`;
+  $("#fk").onclick = async () => {
+    const baslik = $("#f1").value.trim(), sayfa = $("#f4").value.trim(), dem = $("#f6").value.trim();
+    if (!baslik) return alert("Kitap adı zorunludur.");
+    if (sayfa && !/^\d+$/.test(sayfa)) return alert("Sayfa sayısı rakam olmalı.");
+    if (dem && kopyalar().some(([x, c]) => String(c.demirbas || "").trim() === dem && c.id !== b.id)) return alert("Bu demirbaş numarası başka kayıtta var.");
+    const al = {baslik, yazar: $("#f2").value.trim(), kategori: $("#f3").value, sayfa: sayfa ? +sayfa : null, yayinevi: $("#f5").value.trim() || null, demirbas: dem || null, ozet: $("#f7").value.trim()};
+    try { yeni ? await api("POST", "kitaplar", al) : await api("PATCH", `kitaplar?id=eq.${b.id}`, al); alert("Kaydedildi."); yv = "menu"; duz = null; await yukle(); } catch (h) { hata(h); }
+  };
+}
+async function yonDuyuru(a, geri) {
+  const d = await get("duyurular?select=*&order=id.desc");
+  a.innerHTML = `${geri}<h2 style="margin-top:0">Duyurular</h2><div class="kart"><input id="db1" placeholder="Başlık" maxlength="100"><textarea id="db2" rows="4" maxlength="2000" placeholder="Duyuru metni"></textarea><button id="dy">Yayınla</button></div>` +
+    d.map(x => `<div class="kart"><b>${e(x.baslik)}</b> <small>${tr(x.tarih)}</small><p>${e(x.metin)}</p><button class="b" data-ds="${x.id}">Sil</button></div>`).join("");
+  const yenile = async () => { D = await get("duyurular?select=*&order=id.desc"); yonCiz(); };
+  $("#dy").onclick = async () => {
+    const t = $("#db1").value.trim(), m = $("#db2").value.trim();
+    if (!t || !m) return alert("Başlık ve metin yazın.");
+    try { await api("POST", "duyurular", {baslik: t, metin: m}); await yenile(); } catch (h) { hata(h); }
+  };
+  a.querySelectorAll("[data-ds]").forEach(x => x.onclick = async () => {
+    if (!confirm("Duyuru silinsin mi?")) return;
+    try { await api("DELETE", `duyurular?id=eq.${x.dataset.ds}`); await yenile(); } catch (h) { hata(h); }
+  });
 }
 const rpc = (ad, g) => gonder("rpc/" + ad, g, true);
 async function ogrenciOturum(no, ad, sinif, kayit) {
@@ -172,6 +312,8 @@ async function yukle() {
     const ana = {}, m = {}, pu = {}, yp = {}, sr = {};
     k.forEach(x => ana[x.id] = x.ana_id || x.id);
     const asil = k.filter(x => !x.ana_id);
+    const rakam = t => /^\d/.test(t.replace(/^[^\p{L}\p{N}]+/u, "")) ? 1 : 0;
+    asil.sort((x, y) => rakam(x.baslik) - rakam(y.baslik) || x.baslik.localeCompare(y.baslik, "tr"));
     asil.forEach(x => { x.tum = [x]; m[x.id] = x; });
     k.filter(x => x.ana_id && m[x.ana_id]).forEach(x => m[x.ana_id].tum.push(x));
     p.forEach(x => (pu[ana[x.kitap_id] || x.kitap_id] ??= []).push(x.puan));
@@ -201,15 +343,15 @@ const durumChip = b => b.rafta ? `<span class="chip">Rafta${b.adet > 1 ? ` (${b.
 
 function ciz() {
   const a = $("#ana");
-  if (sek === "o") { TOKEN ? ogretmenCiz() : ogretmenGiris(); return; }
+  if (sek === "o") { TOKEN ? (ROL === "y" ? yonCiz() : ogretmenCiz()) : ogretmenGiris(); return; }
   if (sek === "g") { ogrenciCiz(); return; }
   if (sek === "k") {
     const q = ara.toLowerCase();
     const liste = K.filter(b => (b.baslik + " " + (b.yazar || "") + " " + b.demir.join(" ")).toLowerCase().includes(q) && (!kat || b.kategori === kat));
     a.innerHTML = `<input id="ar" type="search" placeholder="Kitap, yazar veya demirbaş no ara..." value="${e(ara)}">
       <select id="kt"><option value="">Tüm kategoriler</option>${KAT.map(c => `<option ${c === kat ? "selected" : ""}>${e(c)}</option>`).join("")}</select>
-      <div id="lst">${liste.map(b => `<div class="kart kitap" data-id="${b.id}"><div><b>${e(b.baslik)}</b><small>${e(b.yazar)} • ${e(b.kategori)}</small></div>${durumChip(b)}</div>`).join("") || "<p>Sonuç yok.</p>"}
-      </div>`;
+      <div id="lst">${liste.slice(0, 80).map(b => `<div class="kart kitap" data-id="${b.id}"><div><b>${e(b.baslik)}</b><small>${e(b.yazar)} • ${e(b.kategori)}</small></div>${durumChip(b)}</div>`).join("") || "<p>Sonuç yok.</p>"}
+      ${liste.length > 80 ? `<p><small>İlk 80 sonuç gösteriliyor, aramayı daraltın (${liste.length} sonuç).</small></p>` : ""}</div>`;
     let t; $("#ar").oninput = x => { clearTimeout(t); t = setTimeout(() => { ara = x.target.value; ciz(); $("#ar").focus(); const v = $("#ar"); v.setSelectionRange(v.value.length, v.value.length); }, 350); };
     $("#kt").onchange = x => { kat = x.target.value; ciz(); };
   } else if (sek === "s") {
