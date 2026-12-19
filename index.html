@@ -8,14 +8,14 @@
 <title>Kütüphane</title>
 <meta name="claude:search" content="Okul kütüphanesi için telefon uyumlu web sayfası. Kitap arama, kitap ayrıntısı, yorum ve rezervasyon, duyurular ve okuma sıralamaları. Krem ve lacivert renkli, klasik görünümlü.">
 <style>
-:root{--bg:#F3F5F8;--kart:#fff;--yazi:#17202E;--soluk:#667085;--cizgi:#E4E8EE;--ana:#1F3A5F;--btn:#1F3A5F;--vurgu:#C9A227;
+:root{--bg:#E5C25C;--bgg:linear-gradient(180deg,#EDCD6E 0%,#DFB644 100%);--kart:#fff;--yazi:#17202E;--soluk:#4A5260;--cizgi:#E4E8EE;--ana:#1F3A5F;--btn:#1F3A5F;--vurgu:#C9A227;
 --ok:#1B7F3B;--okbg:#E3F4E8;--uy:#9A5B00;--uybg:#FDEBCB;--hata:#C62828;--hbg:#FBE0E0;--chipbg:#E8EDF4;
 --golge:0 1px 2px rgba(16,24,40,.05),0 8px 24px rgba(16,24,40,.07);--r:18px}
-@media(prefers-color-scheme:dark){:root{--bg:#0E141C;--kart:#172130;--yazi:#E8EDF4;--soluk:#97A3B6;--cizgi:#25324A;--ana:#A9C8F2;--btn:#3A69A6;
+@media(prefers-color-scheme:dark){:root{--bg:#6B5416;--bgg:linear-gradient(180deg,#7A5F1B 0%,#5E4912 100%);--kart:#172130;--yazi:#E8EDF4;--soluk:#D3D9E3;--cizgi:#25324A;--ana:#A9C8F2;--btn:#3A69A6;
 --okbg:#17392A;--ok:#6FD39A;--uy:#F0B45A;--uybg:#3E2E12;--hata:#FF8A80;--hbg:#44201F;--chipbg:#22324A;--golge:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--yazi);font:16px/1.5 "Segoe UI",Roboto,system-ui,-apple-system,sans-serif;font-variant-numeric:lining-nums;
+body{margin:0;min-height:100vh;background:var(--bgg);color:var(--yazi);font:16px/1.5 "Segoe UI",Roboto,system-ui,-apple-system,sans-serif;font-variant-numeric:lining-nums;
 padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 button,.kitap,.kare,.sira,nav,.alt,.chip,header,#soz{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 input,textarea{user-select:text;-webkit-user-select:text}
@@ -40,8 +40,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--btn);box
 button{width:100%;font:inherit;font-weight:600;color:#fff;background:var(--btn);border:0;border-radius:14px;padding:13px 16px;margin:5px 0;cursor:pointer;transition:transform .12s,filter .15s}
 button:hover{filter:brightness(1.08)}button:active{transform:scale(.97)}button:focus,button:focus-visible{outline:none}
 button.b{background:#B26A00}button.r{background:var(--hata)}
-.geri2,.geri{width:auto;padding:9px 18px;margin:0 0 10px;background:transparent;color:var(--ana);border:1.5px solid var(--cizgi);font-weight:600}
-.geri{position:sticky;top:0;z-index:2;background:var(--bg);padding-top:calc(10px + env(safe-area-inset-top))}
+.geri2,.geri{width:auto;padding:9px 18px;margin:0 0 10px;background:rgba(255,255,255,.55);color:var(--ana);border:1.5px solid rgba(23,32,46,.22);font-weight:600}
+.geri{position:sticky;top:0;z-index:2;padding-top:calc(10px + env(safe-area-inset-top))}
 .satir{display:flex;gap:8px;flex-wrap:wrap}.satir button{flex:1;width:auto}
 .alt{display:flex;gap:8px;overflow-x:auto;margin:4px 0 10px;padding-bottom:4px;scrollbar-width:none}.alt::-webkit-scrollbar{display:none}
 .alt button{width:auto;white-space:nowrap;background:var(--kart);color:var(--yazi);padding:9px 16px;margin:0;box-shadow:var(--golge);font-weight:600;font-size:14px}
