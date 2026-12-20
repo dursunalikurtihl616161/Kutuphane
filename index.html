@@ -62,6 +62,15 @@ h2,h3{margin:18px 0 8px;color:var(--yazi);letter-spacing:-.2px}h2{font-size:22px
 .avatar>span.foto{background-size:cover;background-position:center;font-size:0}
 .rzgrid .b5 svg{max-width:84px}
 .rzgrid{align-items:end}
+/* Kurucu: alev halkası */
+.avatar.kurucu{margin:32px 24px 32px 28px;overflow:visible}
+.avatar.kurucu>span{position:relative;z-index:1}
+.avatar .halka{position:absolute;left:50%;top:50%;width:192%;height:192%;transform:translate(-50%,-50%);z-index:0;pointer-events:none;overflow:visible;filter:drop-shadow(0 0 6px rgba(255,110,20,.8))}
+.avatar.kurucu .rzk{z-index:2}
+.ku-etiket{display:inline-block;margin:3px 0 1px;padding:2px 10px;border-radius:999px;font:800 11px/1.5 "Segoe UI",Roboto,sans-serif;letter-spacing:1.5px;color:#FFF4B0;background:linear-gradient(135deg,#B8300A,#FF8A1A);box-shadow:0 0 10px rgba(255,110,20,.55)}
+.ku-kutu{display:flex;align-items:center;gap:14px;margin:14px 0 6px;padding:10px 14px;border-radius:16px;background:linear-gradient(135deg,#1C0D08 0%,#4A1608 100%);box-shadow:inset 0 0 0 1.5px rgba(255,160,40,.45)}
+.ku-kutu svg{flex:none;overflow:visible;filter:drop-shadow(0 0 6px rgba(255,110,20,.8))}
+.ku-kutu b{display:block;font-size:18px;color:#FFD36B;letter-spacing:.5px}.ku-kutu small{display:block;margin-top:3px;color:#FFE9C0;line-height:1.4}
 @media(prefers-reduced-motion:reduce){.alev,.kor,.rz5{animation:none}}
 /* Rozet küre animasyonları */
 .sw{animation:sw 3.2s ease-in-out infinite}
@@ -219,6 +228,10 @@ IK.etiket = '<path d="M20 12l-8 8-9-9V4h7l10 8z"/><circle cx="7.5" cy="8.5" r="1
 const ROZETLER = [[1, "İlk Adım"], [3, "Meraklı Okur"], [5, "Kitap Dostu"], [7, "Sayfa Avcısı"], [10, "Kitap Kurdu"], [13, "Satır Gezgini"], [15, "Okuma Aşığı"], [20, "Kütüphane Yıldızı"], [25, "Okuma Ustası"], [30, "Hikâye Bekçisi"], [35, "Bilgelik Kanadı"], [40, "Kitap Şövalyesi"], [45, "Buz Bilgesi"], [50, "Bilge Okur"], [100, "Efsane Okur"]];
 const rozetAd = n => (ROZETLER.filter(r => n >= r[0]).pop() || [0, ""])[1];
 const sonrakiRozet = n => ROZETLER.find(r => n < r[0]);
+const KURUCU = ["1034"];   // Kurucu rozetli öğrenci numaraları
+const kurucuMu = no => KURUCU.includes(String(no ?? "").trim());
+const SON_ESIK = ROZETLER[ROZETLER.length - 1][0];
+const etkinKitap = (no, n) => kurucuMu(no) ? Math.max(n, SON_ESIK) : n;   // kurucu: bütün rozetler açık
 const ROZP = [
   {f: ["#F2B57A", "#B5651F", "#6B3A0C"], o: ["#F6C48A", "#8A4A12"], a: ["#F2B57A", "#B5651F", "#6B3A0C"], g: "#FFD9A8", orn: "", alt: "elmas", w: 3},
   {f: ["#FFC38A", "#E07A2E", "#7A3A0C"], o: ["#FFB36B", "#B84E0E"], a: ["#FFC38A", "#E07A2E", "#7A3A0C"], g: "#FFE0B8", orn: "petal4", alt: "elmas", w: 3.5},
@@ -311,15 +324,48 @@ function rozetSvg(sev, acik = true, boy = 64) {   // sev: 1-15 — parlak küre 
     <ellipse cx="25" cy="23" rx="${Math.max(6, rO - 7)}" ry="${Math.max(3.4, (rO - 7) * .56)}" fill="#FFFFFF" fill-opacity=".5" transform="rotate(-32 25 23)"/>
     ${acik ? `<g clip-path="url(#${id}c)"><g transform="rotate(28 ${C} ${C})"><rect class="sw" x="${C - 4.5}" y="${C - 30}" width="9" height="60" fill="#FFFFFF" fill-opacity=".38"/></g></g>` : ""}</svg>`;
 }
-const bas = ad => { const k = String(ad || "").trim().split(/\s+/).filter(Boolean); return ((k[0] || "?")[0] + (k.length > 1 ? k[k.length - 1][0] : "")).toLocaleUpperCase("tr"); };
-function profilBlok(ad, alt, n, foto) {   // isim yanında avatar + sağ altta rozet
-  const v = rozetSev(n), c = v ? ROZ_RENK[v - 1] : null;
-  return `<div class="prof"><div class="avatar${v === 15 ? " efs" : ""}" ${c ? `style="--rg:linear-gradient(135deg,${c[0]},${c[1]})"` : ""}>${foto ? `<span class="foto" style="background-image:url('${e(foto)}')"></span>` : `<span>${e(bas(ad))}</span>`}${v ? `<div class="rzk" title="${e(rozetAd(n))}">${rozetSvg(v, true, v >= 14 ? 52 : v >= 4 ? 42 : 34)}</div>` : ""}</div><div><h2>${e(ad)}</h2><p>${alt}</p></div></div>`;
+function alevHalkasi(id, R0, N) {   // merkezde (32,32), R0 yarıçaplı daire etrafında saat yönünde savrulan alev dilleri
+  const C = 32, v = k => .78 + .3 * Math.abs(Math.sin(k * 2.39 + .7));
+  const dil = (L, W, lean) => { const y0 = C - R0, y1 = y0 - L;
+    return `M${(C - W / 2).toFixed(2)} ${y0 + 2} C${(C - W / 2 - 1.5).toFixed(2)} ${(y0 - L * .38).toFixed(2)} ${(C + lean * .15).toFixed(2)} ${(y0 - L * .66).toFixed(2)} ${(C + lean).toFixed(2)} ${y1.toFixed(2)} C${(C + lean * .5 + W * .42).toFixed(2)} ${(y0 - L * .64).toFixed(2)} ${(C + W / 2 + 1.2).toFixed(2)} ${(y0 - L * .3).toFixed(2)} ${(C + W / 2).toFixed(2)} ${y0 + 2}Z`; };
+  let s = "";
+  for (let k = 0; k < N; k++) {   // arka katman: koyu, aradaki boşlukları doldurur
+    const L = 23 * v(k + 3), a = 360 / N * (k + .5);
+    s += `<g transform="rotate(${a.toFixed(1)} ${C} ${C})"><path d="${dil(L, 10, 9)}" fill="url(#${id}a)"/></g>`;
+  }
+  for (let k = 0; k < N; k++) {   // ön katmanlar: kırmızı-turuncu, turuncu, sarı çekirdek
+    const L = 21 * v(k), a = 360 / N * k, d = (k * .23).toFixed(2);
+    s += `<g transform="rotate(${a.toFixed(1)} ${C} ${C})"><path class="alev" style="animation-delay:${d}s" d="${dil(L, 9, 8)}" fill="url(#${id}b)"/>` +
+      `<path class="alev" style="animation-delay:${d}s" d="${dil(L * .7, 6, 5.5)}" fill="url(#${id}c)"/>` +
+      `<path class="alev" style="animation-delay:${d}s" d="${dil(L * .4, 3.2, 3)}" fill="url(#${id}d)"/></g>`;
+  }
+  const g = (n, c1, c2) => `<linearGradient id="${id}${n}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>`;
+  return `<defs>${g("a", "#B8300A", "#3E0800")}${g("b", "#FF8A1A", "#8A1A00")}${g("c", "#FFC23A", "#FF6A10")}${g("d", "#FFF4B0", "#FFC23A")}</defs>${s}`;
 }
-function rozetKarti(n) {
-  const rz = rozetAd(n), sn = sonrakiRozet(n);
+function kurucuSvg(boy = 84, halka = false) {   // halka=true: yalnızca alev halkası (avatarın etrafı için)
+  const id = "ku" + (++RZS), C = 32;
+  const alev = alevHalkasi(id, halka ? 30 : 25, 14);
+  const orta = halka ? "" : `<defs><linearGradient id="${id}m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B5086"/><stop offset="1" stop-color="#12233B"/></linearGradient>
+    <linearGradient id="${id}t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0A0"/><stop offset=".55" stop-color="#F2B01E"/><stop offset="1" stop-color="#B8740A"/></linearGradient></defs>
+    <circle cx="${C}" cy="${C}" r="24.5" fill="#12233B" stroke="#FFD36B" stroke-width="1.6"/>
+    <circle cx="${C}" cy="${C}" r="22.5" fill="url(#${id}m)" stroke="#E0A010" stroke-width="1.2"/>
+    <circle cx="${C}" cy="${C}" r="19.5" fill="none" stroke="#FFD36B" stroke-opacity=".6" stroke-width=".7" stroke-dasharray="2 2.4"/>
+    <g transform="translate(${C} ${C + 1}) scale(.78) translate(-32 -32.5)"><path d="M20 38l-2-15 8.5 7 5.5-10 5.5 10 8.5-7-2 15zM20 41h24v3.5H20z" fill="url(#${id}t)" stroke="#7A4A00" stroke-width="1" stroke-linejoin="round"/>
+      <circle cx="32" cy="18.5" r="2.2" fill="#FF5A3C" stroke="#FFF4B0" stroke-width=".7"/></g>
+    <ellipse cx="24" cy="21" rx="9" ry="4" fill="#FFFFFF" fill-opacity=".22" transform="rotate(-35 24 21)"/>`;
+  return `<svg class="${halka ? "halka" : "kurucu-r"}" viewBox="-22 -22 108 108" width="${boy}" height="${boy}" aria-hidden="true" style="stroke:none;fill:none">${alev}${orta}` +
+    (halka ? "" : `<circle class="kor" cx="8" cy="2" r="1.4" fill="#FFD36B"/><circle class="kor k2" cx="58" cy="0" r="1.2" fill="#FF9A2E"/><circle class="kor k3" cx="32" cy="-14" r="1.3" fill="#FFE066"/>`) + `</svg>`;
+}
+const bas = ad => { const k = String(ad || "").trim().split(/\s+/).filter(Boolean); return ((k[0] || "?")[0] + (k.length > 1 ? k[k.length - 1][0] : "")).toLocaleUpperCase("tr"); };
+function profilBlok(ad, alt, n, foto, no) {   // isim yanında avatar + sağ altta rozet (kurucu: alev halkası)
+  n = etkinKitap(no, n); const ku = kurucuMu(no), v = rozetSev(n), c = v ? ROZ_RENK[v - 1] : null;
+  return `<div class="prof"><div class="avatar${ku ? " kurucu" : v === 15 ? " efs" : ""}" ${c ? `style="--rg:linear-gradient(135deg,${c[0]},${c[1]})"` : ""}>${ku ? kurucuSvg(120, true) : ""}${foto ? `<span class="foto" style="background-image:url('${e(foto)}')"></span>` : `<span>${e(bas(ad))}</span>`}${v && !ku ? `<div class="rzk" title="${e(rozetAd(n))}">${rozetSvg(v, true, v >= 14 ? 52 : v >= 4 ? 42 : 34)}</div>` : ""}</div><div><h2>${e(ad)}</h2>${ku ? '<div class="ku-etiket">KURUCU</div>' : ""}<p>${alt}</p></div></div>`;
+}
+function rozetKarti(n, no) {
+  n = etkinKitap(no, n); const ku = kurucuMu(no), rz = ku ? "Kurucu" : rozetAd(n), sn = sonrakiRozet(n);
   return `<div class="kart"><div class="yildiz">${rz ? "Rozetin: " + e(rz) : "Henüz rozetin yok"}</div>` +
     (sn ? `<small>${e(sn[1])} rozeti için ${sn[0] - n} kitap kaldı</small><progress max="${sn[0]}" value="${n}"></progress>` : "<small>Bütün rozetleri kazandın, tebrikler!</small>") +
+    (ku ? `<div class="ku-kutu">${kurucuSvg(104)}<div><b>Kurucu</b><small>Kütüphane uygulamasının kurucusu. Bu rozet özeldir, okuyarak kazanılmaz.</small></div></div>` : "") +
     `<div class="rzgrid">${ROZETLER.map((r, i) => `<div class="${n >= r[0] ? "" : "kil"}${i === 14 ? " b5" : ""}">${rozetSvg(i + 1, n >= r[0], i === 14 ? 64 : 52)}<b>${e(r[1])}</b><small>${r[0]} kitap</small></div>`).join("")}</div></div>`;
 }
 const bugun0 = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
@@ -543,12 +589,12 @@ function ogretmenCiz() {
     a.querySelectorAll("[data-sn]").forEach(x => x.onclick = () => { ovs = {sev: 1, sinif: x.dataset.sn, no: ""}; ogretmenCiz(); });
   } else if (ovs.sev === 1) {
     const l = OGR.filter(o => (o.sinif || "Sınıfsız") === ovs.sinif);
-    a.innerHTML = `${cik}<button id="gr" class="geri2">← Sınıflar</button><h2 style="margin-top:0">${e(ovs.sinif)}</h2>` + l.map(o => { const s = say(o.numara); return `<div class="kart kitap" data-no="${e(o.numara)}"><div><b>${rozetSev(s.oku) ? `<span class="mini">${rozetSvg(rozetSev(s.oku), true, 24)}</span>` : ""}${e(o.ad)}</b><small>No: ${e(o.numara)}${o.lakap ? " • " + e(o.lakap) : ""}</small>${rozetAd(s.oku) ? `<small>Rozet: ${e(rozetAd(s.oku))}</small>` : ""}</div><span class="chip">${s.oku} kitap • ${s.sayfa} sayfa</span></div>`; }).join("");
+    a.innerHTML = `${cik}<button id="gr" class="geri2">← Sınıflar</button><h2 style="margin-top:0">${e(ovs.sinif)}</h2>` + l.map(o => { const s = say(o.numara), ek = etkinKitap(o.numara, s.oku); return `<div class="kart kitap" data-no="${e(o.numara)}"><div><b>${rozetSev(ek) ? `<span class="mini">${rozetSvg(rozetSev(ek), true, 24)}</span>` : ""}${e(o.ad)}</b><small>No: ${e(o.numara)}${o.lakap ? " • " + e(o.lakap) : ""}</small>${(kurucuMu(o.numara) ? "Kurucu" : rozetAd(ek)) ? `<small>Rozet: ${e((kurucuMu(o.numara) ? "Kurucu" : rozetAd(ek)))}</small>` : ""}</div><span class="chip">${s.oku} kitap • ${s.sayfa} sayfa</span></div>`; }).join("");
     $("#gr").onclick = () => { ovs.sev = 0; ogretmenCiz(); };
     a.querySelectorAll("[data-no]").forEach(x => x.onclick = () => { ovs.no = x.dataset.no; ovs.sev = 2; ogretmenCiz(); });
   } else {
     const o = OGR.find(x => x.numara === ovs.no), s = say(ovs.no);
-    a.innerHTML = `${cik}<button id="gr" class="geri2">← ${e(ovs.sinif)}</button>${profilBlok(o.ad, `No: ${e(o.numara)} • ${s.oku} kitap, ${s.sayfa} sayfa okudu • Elinde: ${s.elde}`, s.oku)}` +
+    a.innerHTML = `${cik}<button id="gr" class="geri2">← ${e(ovs.sinif)}</button>${profilBlok(o.ad, `No: ${e(o.numara)} • ${s.oku} kitap, ${s.sayfa} sayfa okudu • Elinde: ${s.elde}`, s.oku, undefined, o.numara)}` +
       ((GEC[ovs.no] || []).filter(x => !x.iade || x.okudu !== false).map(x => `<div class="kart"><b>${e(x.baslik)}</b><br><small>${tr(x.verilis)} → ${x.iade ? tr(x.iade) : "-"}</small> <span class="chip ${x.iade ? "" : "o"}">${x.iade ? "Okudu" : "Şu an elinde"}</span></div>`).join("") || "<p>Henüz kitap yok.</p>");
     $("#gr").onclick = () => { ovs.sev = 1; ogretmenCiz(); };
   }
@@ -876,7 +922,7 @@ async function ogrenciOturum(no, ad, sinif, kayit) {
 function ogrenciCiz(mesaj) {
   const a = $("#ana");
   if (OGRC) {
-    a.innerHTML = `<button id="oc2" class="b geri2" style="float:right">Çıkış</button>${profilBlok(OGRC.ad, `${e(OGRC.sinif || "")} • No: ${e(OGRC.numara)}`, OGRC.okunan)}<div class="ozet">${OGRC.okunan} kitap, ${OGRC.sayfa} sayfa okudun</div>${rozetKarti(OGRC.okunan)}` +
+    a.innerHTML = `<button id="oc2" class="b geri2" style="float:right">Çıkış</button>${profilBlok(OGRC.ad, `${e(OGRC.sinif || "")} • No: ${e(OGRC.numara)}`, OGRC.okunan, undefined, OGRC.numara)}<div class="ozet">${OGRC.okunan} kitap, ${OGRC.sayfa} sayfa okudun</div>${rozetKarti(OGRC.okunan, OGRC.numara)}` +
       (OGRC.kitaplar.map(x => `<div class="kart"><b>${e(x.baslik)}</b><br><small>${tr(x.verilis)} → ${x.iade ? tr(x.iade) : "okuyorsun"}</small></div>`).join("") || "<p>Henüz kitap okumadın. Kütüphaneden bir kitap al!</p>");
     $("#oc2").onclick = () => { OGRC = null; delete localStorage.ogr; ogrenciCiz(); };
     profilFotoKur(a);
