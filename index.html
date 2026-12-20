@@ -8,47 +8,89 @@
 <title>Kütüphane</title>
 <meta name="claude:search" content="Okul kütüphanesi için telefon uyumlu web sayfası. Kitap arama, kitap ayrıntısı, yorum ve rezervasyon, duyurular ve okuma sıralamaları. Krem ve lacivert renkli, klasik görünümlü.">
 <style>
-:root{--l:#1B3A5C;--a:#C9A227;--z:#F1E9D6;--k:#FFFDF7;--c:#E0D4B8;--y:#2B2B2B;--g:#7A7160}
-@media(prefers-color-scheme:dark){:root{--z:#1d2530;--k:#26313f;--c:#3a4756;--y:#eee;--g:#aab3bf;--l:#9db9d9}}
+:root{--bg:#E5C25C;--bgg:linear-gradient(180deg,#EDCD6E 0%,#DFB644 100%);--kart:#fff;--yazi:#17202E;--soluk:#4A5260;--cizgi:#E4E8EE;--ana:#1F3A5F;--btn:#1F3A5F;--vurgu:#C9A227;
+--ok:#1B7F3B;--okbg:#E3F4E8;--uy:#9A5B00;--uybg:#FDEBCB;--hata:#C62828;--hbg:#FBE0E0;--chipbg:#E8EDF4;
+--golge:0 1px 2px rgba(16,24,40,.05),0 8px 24px rgba(16,24,40,.07);--r:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#6B5416;--bgg:linear-gradient(180deg,#7A5F1B 0%,#5E4912 100%);--kart:#172130;--yazi:#E8EDF4;--soluk:#D3D9E3;--cizgi:#25324A;--ana:#A9C8F2;--btn:#3A69A6;
+--okbg:#17392A;--ok:#6FD39A;--uy:#F0B45A;--uybg:#3E2E12;--hata:#FF8A80;--hbg:#44201F;--chipbg:#22324A;--golge:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--bgg);color:var(--yazi);font:16px/1.5 "Segoe UI",Roboto,system-ui,-apple-system,sans-serif;font-variant-numeric:lining-nums;
+padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 button,.kitap,.kare,.sira,nav,.alt,.chip,header,#soz{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 input,textarea{user-select:text;-webkit-user-select:text}
-button:focus,button:focus-visible{outline:none}
-.kitap:active,.kare:active{filter:brightness(.95)}
-.kareler{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.kare{aspect-ratio:1/1;background:var(--k);border:1px solid var(--c);border-radius:12px;padding:8px;text-align:center;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:3px}
-.kare b{font:700 30px "Palatino Linotype","Book Antiqua","Noto Serif",serif;color:var(--l)}.kare small{color:var(--g)}.kare span{font-weight:700;font-size:13px}
-.geri2{width:auto;padding:8px 16px;margin:0 0 8px}
-body{margin:0;background:var(--z);color:var(--y);font:16px/1.45 "Segoe UI",Roboto,system-ui,Calibri,sans-serif;font-variant-numeric:lining-nums;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
-header{background:#1F3A5F;color:#fff;text-align:center;padding:calc(12px + env(safe-area-inset-top)) 10px 10px;border-bottom:2px solid #142840}
-header b{font:700 15px "Palatino Linotype","Book Antiqua","Noto Serif",serif;letter-spacing:.5px}header i{display:block;color:#B9C6D8;font:italic 13px "Palatino Linotype","Book Antiqua","Noto Serif",serif}
-#soz{background:#F7F4EA;color:#222;text-align:center;font:15px "Palatino Linotype","Book Antiqua","Noto Serif",serif;padding:10px 16px;border-bottom:1px solid var(--c)}#soz b{display:block;color:#1B3A5C;font:700 13px Candara,Calibri,sans-serif;margin-top:3px}
-main{padding:12px;max-width:760px;margin:auto}
-.kart{background:var(--k);border:1px solid var(--c);border-radius:12px;padding:12px;margin:8px 0}
-.kitap{display:flex;justify-content:space-between;gap:8px;align-items:center;cursor:pointer}
-.kitap b{font-family:"Palatino Linotype","Book Antiqua","Noto Serif",serif;color:var(--l)}.kitap small{color:var(--g);display:block}
-.chip{font-size:12px;font-weight:700;border-radius:10px;padding:3px 9px;white-space:nowrap;background:#DCEFE0;color:#1B7F3B}
-.chip.o{background:#F6E3C2;color:#B26A00}.chip.g{background:#F5D0D5;color:#B00020}
-input,select,textarea,button{font:inherit;border:1px solid var(--c);border-radius:10px;padding:10px;background:#fff;color:#222;width:100%;margin:4px 0}
-button{background:#1B3A5C;color:#fff;border:0;font-weight:700;cursor:pointer}button.b{background:#B26A00}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#1B3A5C;padding-bottom:env(safe-area-inset-bottom)}
-nav button{background:none;border-radius:0;margin:0;padding:14px 1px;font-size:13.5px;color:#D6E0EE;flex:1}nav button.on{color:#C9A227;border-top:3px solid #C9A227}
-.alt{display:flex;gap:6px;overflow-x:auto;margin-bottom:6px}.alt button{width:auto;white-space:nowrap;background:#E4D8BA;color:#1B3A5C;padding:8px 14px}.alt button.on{background:#1B3A5C;color:#fff}
-.sira{display:flex;gap:10px;padding:9px 4px;border-bottom:1px solid var(--c)}.sira span:first-child{width:28px;color:var(--a);font-weight:700}.sira small{color:var(--g)}
-#detay{position:fixed;inset:0;background:var(--z);overflow:auto;padding:0 12px calc(30px + env(safe-area-inset-bottom));z-index:5}
-#detay .geri{position:sticky;top:0;background:var(--z);padding:calc(10px + env(safe-area-inset-top)) 0 6px;width:auto}
-.kapak{float:left;width:42%;max-width:190px;border-radius:8px;margin:0 12px 8px 0}
-.rozet{display:inline-block;background:#EADFC2;color:#1B3A5C;font-weight:700;border-radius:8px;padding:3px 10px;margin:2px 4px 2px 0}
-.begen{width:auto;background:none;color:var(--g);border:0;padding:4px 0;margin:0}.begen.b{color:#B00020}.sabit{color:#8A6D2B;font-size:12px;font-weight:700}.yildiz{color:#C58F00;font-weight:700;font-size:18px}.yorum{border-bottom:1px solid var(--c);padding:8px 0}.yorum small{color:var(--g)}
-h2,h3{font-family:"Palatino Linotype","Book Antiqua","Noto Serif",serif;color:var(--l);margin:14px 0 6px}[hidden]{display:none!important}
+header{background:linear-gradient(135deg,#1F3A5F 0%,#2B5086 100%);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 20px 40px;border-radius:0 0 28px 28px}
+header b{display:block;font-size:17px;font-weight:700;letter-spacing:.2px}header span{display:block;margin-top:2px;font-size:13px;color:#BFD0E8}
+#soz{position:relative;margin:-24px 14px 6px;max-width:980px;background:var(--kart);border-radius:16px;box-shadow:var(--golge);padding:14px 18px 14px 22px;
+font:italic 15px/1.55 Georgia,"Noto Serif",serif;color:var(--yazi)}
+#soz::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:4px;background:var(--vurgu)}
+#soz b{display:block;margin-top:4px;font:700 13px "Segoe UI",Roboto,sans-serif;font-style:normal;color:var(--ana)}
+main{padding:14px;max-width:1000px;margin:auto}
+h2,h3{margin:18px 0 8px;color:var(--yazi);letter-spacing:-.2px}h2{font-size:22px}h3{font-size:17px}small,.soluk{color:var(--soluk)}
+.kart{background:var(--kart);border-radius:var(--r);padding:16px;margin:10px 0;box-shadow:var(--golge)}
+.kitap{display:flex;justify-content:space-between;gap:12px;align-items:center;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.kitap b{color:var(--yazi);font-size:16px}.kitap small{display:block;margin-top:2px}
+@media(hover:hover){.kitap:hover,.kare:hover{transform:translateY(-2px)}}
+.kitap:active,.kare:active{transform:scale(.985)}
+.chip{font-size:12px;font-weight:700;border-radius:999px;padding:4px 11px;white-space:nowrap;background:var(--okbg);color:var(--ok)}
+.chip.o{background:var(--uybg);color:var(--uy)}.chip.g{background:var(--hbg);color:var(--hata)}
+.rozet{display:inline-block;background:var(--chipbg);color:var(--ana);font-weight:600;font-size:13px;border-radius:999px;padding:4px 12px;margin:3px 6px 3px 0}
+input,select,textarea{width:100%;font:inherit;color:var(--yazi);background:var(--kart);border:1.5px solid var(--cizgi);border-radius:14px;padding:12px 14px;margin:5px 0;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--btn);box-shadow:0 0 0 4px rgba(58,105,166,.18)}
+button{width:100%;font:inherit;font-weight:600;color:#fff;background:var(--btn);border:0;border-radius:14px;padding:13px 16px;margin:5px 0;cursor:pointer;transition:transform .12s,filter .15s}
+button:hover{filter:brightness(1.08)}button:active{transform:scale(.97)}button:focus,button:focus-visible{outline:none}
+button.b{background:#B26A00}button.r{background:var(--hata)}
+.geri2,.geri{width:auto;padding:9px 18px;margin:0 0 10px;background:rgba(255,255,255,.55);color:var(--ana);border:1.5px solid rgba(23,32,46,.22);font-weight:600}
+.geri{position:sticky;top:0;z-index:2;padding-top:calc(10px + env(safe-area-inset-top))}
+.satir{display:flex;gap:8px;flex-wrap:wrap}.satir button{flex:1;width:auto}
+.alt{display:flex;gap:8px;overflow-x:auto;margin:4px 0 10px;padding-bottom:4px;scrollbar-width:none}.alt::-webkit-scrollbar{display:none}
+.alt button{width:auto;white-space:nowrap;background:var(--kart);color:var(--yazi);padding:9px 16px;margin:0;box-shadow:var(--golge);font-weight:600;font-size:14px}
+.alt button.on{background:var(--btn);color:#fff}
+.sira{display:flex;gap:12px;align-items:center;padding:11px 4px;border-bottom:1px solid var(--cizgi)}.sira:last-child{border:0}
+.sira span:first-child{min-width:32px;height:32px;border-radius:50%;background:var(--chipbg);color:var(--ana);display:grid;place-items:center;font-weight:700;font-size:14px}
+.sira small{display:block;color:var(--soluk)}
+.yildiz{color:#E0A100;font-weight:700;font-size:17px;margin:2px 0}
+.yorum{padding:12px 0;border-bottom:1px solid var(--cizgi)}.yorum small{color:var(--soluk)}.sabit{color:var(--vurgu);font-size:12px;font-weight:700;margin-bottom:2px}
+.begen{width:auto;background:none;color:var(--soluk);padding:4px 0;margin:4px 0 0;font-weight:600;font-size:14px}.begen.b{color:var(--hata);background:none}
+.kareler{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.kare{background:var(--kart);border-radius:var(--r);box-shadow:var(--golge);padding:16px 10px;text-align:center;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;min-height:132px;transition:transform .15s}
+.kare b{font-size:30px;color:var(--ana);line-height:1.1}.kare small{color:var(--soluk)}.kare span{font-weight:600;font-size:13px}
+.kare .ik{width:46px;height:46px;border-radius:14px;background:var(--chipbg);color:var(--ana);display:grid;place-items:center;margin-bottom:4px}
+.kare .ik svg{width:24px;height:24px}.kare .sayi{font-size:13px;font-weight:700;background:var(--hbg);color:var(--hata);border-radius:999px;padding:1px 10px}
+svg{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:4;display:flex;background:color-mix(in srgb,var(--kart) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+border-top:1px solid var(--cizgi);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;color:var(--soluk);padding:7px 2px;margin:0;border-radius:14px;font-size:11px;font-weight:600}
+nav button svg{width:23px;height:23px}nav button.on{color:var(--ana);background:var(--chipbg)}
+#detay{position:fixed;inset:0;z-index:6;background:var(--bg);overflow:auto;padding:0 16px calc(36px + env(safe-area-inset-bottom));animation:yukari .25s ease}
+@keyframes yukari{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.dbas{display:flex;gap:16px;align-items:flex-start;margin-bottom:8px}
+.kapak{width:38%;max-width:200px;border-radius:14px;box-shadow:0 8px 24px rgba(16,24,40,.25);flex:none}
+.dbas h2{margin-top:0}.onizle{max-width:140px;border-radius:10px;margin:6px 0;display:block}
+progress{width:100%;height:10px;accent-color:var(--btn)}
+.iskelet{height:74px;border-radius:var(--r);margin:10px 0;background:linear-gradient(90deg,var(--cizgi) 25%,var(--kart) 50%,var(--cizgi) 75%);background-size:200% 100%;animation:parilti 1.3s infinite}
+@keyframes parilti{to{background-position:-200% 0}}
+#toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-140%);z-index:20;max-width:92vw;background:#1F2937;color:#fff;border-radius:14px;padding:12px 18px;font-weight:600;font-size:14px;box-shadow:0 12px 32px rgba(0,0,0,.3);transition:transform .3s}
+#toast.goster{transform:translate(-50%,0)}#toast.hata{background:var(--hata)}
+[hidden]{display:none!important}
+@media(min-width:700px){#lst{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}#lst .kart{margin:0}.kareler{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){
+body{padding:0 0 0 252px}
+nav{top:0;right:auto;width:252px;flex-direction:column;justify-content:flex-start;gap:4px;padding:22px 14px;border-top:0;border-right:1px solid var(--cizgi);background:var(--kart);backdrop-filter:none}
+nav::before{content:"Kütüphane";display:block;font-size:20px;font-weight:800;color:var(--ana);padding:4px 12px 18px;letter-spacing:-.3px}
+nav button{flex:none;flex-direction:row;gap:12px;font-size:15px;padding:12px 14px;justify-content:flex-start}
+header{border-radius:0 0 32px 32px;padding-left:36px}#soz{margin-left:36px;margin-right:36px}main{padding:20px 36px}
+#detay{left:auto;width:min(580px,100%);padding:0 28px 40px;box-shadow:-24px 0 64px rgba(0,0,0,.28)}
+#toast{left:calc(50% + 126px)}}
 </style>
 </head>
 <body>
-<header><b>DURSUN ALİ KURT ANADOLU İMAM HATİP LİSESİ</b><i>Kütüphane</i></header>
+<header><b>Dursun Ali Kurt Anadolu İmam Hatip Lisesi</b><span>Kütüphane</span></header>
 <div id="soz"></div>
-<main id="ana">Yükleniyor...</main>
-<nav><button data-s="k" class="on">Kitaplar</button><button data-s="s">Sıralamalar</button><button data-s="d">Duyurular</button><button data-s="g">Öğrenci</button><button data-s="o">Öğretmen</button></nav>
+<main id="ana"><div class="iskelet"></div><div class="iskelet"></div><div class="iskelet"></div></main>
+<nav><button data-s="k" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2z"/><path d="M8 7h8"/></svg><span>Kitaplar</span></button><button data-s="s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span>Sıralamalar</span></button><button data-s="d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span>Duyurular</span></button><button data-s="g"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Öğrenci</span></button><button data-s="o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></svg><span>Personel</span></button></nav>
 <div id="detay" hidden></div>
+<div id="toast"></div>
 <script>
 // === AYAR: kendi Supabase adresiniz ve publishable anahtarınız ===
 const URL_ = "https://qkjuqxailmdpyihefycn.supabase.co";
@@ -60,14 +102,23 @@ const yildiz = p => { const n = Math.round(p); return "★".repeat(n) + "☆".re
 const tr = d => String(d).slice(0, 10).split("-").reverse().join(".");
 const gun = t => Math.max(0, Math.floor((Date.now() - new Date(t)) / 864e5));
 const $ = s => document.querySelector(s);
+function bildir(m, tur) {
+  const t = $("#toast"); t.textContent = m; t.className = "goster " + (tur || "");
+  clearTimeout(bildir.z); bildir.z = setTimeout(() => { t.className = ""; }, 3400);
+}
+const IK = {check: '<path d="M20 6L9 17l-5-5"/>', kod: '<path d="M3 5v14M7 5v14M11 5v14M15 5v10M19 5v14"/>', ekle: '<path d="M12 5v14M5 12h14"/>',
+  zil: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
+  saat: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', grup: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M17 4.5a3.5 3.5 0 0 1 0 7M22 20a6 6 0 0 0-4-5.6"/>'};
+const ikon = n => `<i class="ik"><svg viewBox="0 0 24 24" aria-hidden="true">${IK[n]}</svg></i>`;
+document.addEventListener("keydown", ev => { if (ev.key === "Escape") $("#detay").hidden = true; });
 const AYETLER = [["Yaratan Rabbinin adıyla oku!","Alak/1"],["Oku! Rabbin sonsuz cömertlik sahibidir. O, kalemle öğretendir; insana bilmediğini öğretendir.","Alak/3-5"],["De ki: Hiç bilenlerle bilmeyenler bir olur mu?","Zümer/9"],["De ki: Rabbim, ilmimi artır.","Taha/114"],["Allah, sizden iman edenleri ve kendilerine ilim verilenleri derecelerle yükseltir.","Mücadele/11"],["Allah'tan, kulları arasında ancak âlimler gereğince korkar.","Fatır/28"],["Allah hikmeti dilediğine verir; kime hikmet verilmişse ona çok hayır verilmiştir.","Bakara/269"],["Nûn. Kaleme ve yazdıklarına andolsun.","Kalem/1"],["Rahman, Kur'an'ı öğretti. İnsanı yarattı, ona beyanı öğretti.","Rahman/1-4"],["Bu misalleri insanlara veriyoruz; onları ancak bilenler anlar.","Ankebut/43"],["Bilmiyorsanız, ilim ehline sorun.","Nahl/43"],["Kur'an'ı ağır ağır, tane tane oku.","Müzzemmil/4"],["Dillerinizin ve renklerinizin farklı olması O'nun delillerindendir. Bunda bilenler için ibretler vardır.","Rum/22"],["Her ilim sahibinin üstünde (daha) bilen bir vardır.","Yusuf/76"],["Hayır, o (Kur'an), kendilerine ilim verilenlerin kalplerinde apaçık âyetlerdir.","Ankebut/49"],["Hakkında bilgin olmayan şeyin peşine düşme.","İsra/36"]];
 const KAT = ["Roman","Hikâye","Şiir","Masal","Destan","Tiyatro","Deneme","Anı","Gezi","Biyografi","Tarih","Din Bilgisi","Siyer","Tasavvuf","Felsefe","Psikoloji","Sosyoloji","Kişisel Gelişim","Bilim","Teknoloji","Matematik","Fizik","Kimya","Biyoloji","Coğrafya","Edebiyat","Dil Öğrenimi","Sanat","Spor","Sağlık","Polisiye","Macera","Bilim Kurgu","Fantastik","Klasikler","Gençlik","Sınav Hazırlık","Sözlük / Ansiklopedi","Dergi","Diğer"];
 let K = [], D = [], OG = [], SN = [], sek = "k", alt = "okunan", ara = "", kat = "";
 
-async function ag(url, secenek) {
+async function ag(url, secenek, n = 3) {
   for (let i = 0; ; i++) {
     try { return await fetch(url, secenek); }
-    catch (h) { if (i >= 2) throw h; await new Promise(r => setTimeout(r, 1500 * (i + 1))); }
+    catch (h) { if (i >= n - 1) throw h; await new Promise(r => setTimeout(r, 1500 * (i + 1))); }
   }
 }
 async function get(yol) {
@@ -94,17 +145,67 @@ function say(no) {
   const g = GEC[no] || [], ok = g.filter(x => x.iade && x.okudu !== false);
   return {oku: ok.length, sayfa: ok.reduce((u, x) => u + (x.sayfa || 0), 0), elde: g.filter(x => !x.iade).length};
 }
+let ROL = "o", yv = "menu", duz = null, bildirildi = false;
+async function rpcT(ad, g) {
+  const r = await ag(`${URL_}/rest/v1/rpc/${ad}`, {method: "POST", headers: {...H, Authorization: "Bearer " + TOKEN}, body: JSON.stringify(g || {})}, 1);
+  if (r.status === 401) { TOKEN = ""; throw new Error("oturum"); }
+  if (!r.ok) throw new Error(await r.text());
+  return r.json();
+}
+function ogretmenKayit(mesaj) {
+  $("#ana").innerHTML = `<button id="gl" class="geri2">← Giriş</button><div class="kart"><h3 style="margin-top:0">Öğretmen Başvurusu</h3>
+    <input id="ka1" placeholder="Ad Soyad"><input id="ka2" type="email" placeholder="E-posta" autocomplete="username">
+    <input id="ka3" type="password" placeholder="Şifre (en az 8 karakter)" autocomplete="new-password"><input id="ka4" type="password" placeholder="Şifre tekrar" autocomplete="new-password">
+    <button id="kab">Başvur</button><p id="kah" style="color:#B00020">${e(mesaj || "")}</p>
+    <small>Başvurunuz yöneticiye bildirilir. Onaylanana kadar bilgilere erişemezsiniz.</small></div>`;
+  $("#gl").onclick = () => ogretmenGiris();
+  $("#kab").onclick = async () => {
+    const ad = $("#ka1").value.trim(), em = $("#ka2").value.trim(), sf = $("#ka3").value;
+    try {
+      if (ad.length < 3 || !em) throw new Error("Ad soyad ve e-posta yazın.");
+      if (sf.length < 8) throw new Error("Şifre en az 8 karakter olmalı.");
+      if (sf !== $("#ka4").value) throw new Error("Şifreler aynı değil.");
+      const r = await fetch(`${URL_}/auth/v1/signup`, {method: "POST", headers: H, body: JSON.stringify({email: em, password: sf, data: {ad}})});
+      const j = await r.json();
+      if (!r.ok) throw new Error(/signup|not allowed/i.test(JSON.stringify(j)) ? "Kayıt şu an kapalı. Yönetici Supabase'de yeni kullanıcı kaydını açmalı." : (j.msg || j.message || j.error_description || "Kayıt yapılamadı."));
+      if (!j.access_token) throw new Error("Hesap oluşturuldu ama otomatik giriş olmadı. Personel girişinden giriş yapıp başvuruyu tamamlayın.");
+      TOKEN = j.access_token;
+      const d = await rpcT("ogretmen_basvur", {p_ad: ad}); TOKEN = "";
+      if (d !== "ok" && d !== "zaten") throw new Error("Başvuru kaydedilemedi: " + d);
+      ogretmenGiris("Başvurunuz yönetici onayına gönderildi. Onaylanınca giriş yapabilirsiniz.");
+    } catch (h) { TOKEN = ""; ogretmenKayit(h.message); }
+  };
+}
+function ogretmenTamamla() {
+  $("#ana").innerHTML = `<div class="kart"><h3 style="margin-top:0">Başvuruyu Tamamla</h3><p>Hesabınız var ama öğretmen başvurusu yapılmamış.</p><input id="tm" placeholder="Ad Soyad"><button id="tmb">Başvur</button></div>`;
+  $("#tmb").onclick = async () => {
+    try { const d = await rpcT("ogretmen_basvur", {p_ad: $("#tm").value.trim()}); TOKEN = ""; if (d !== "ok") throw new Error("Ad en az 3 harf olmalı."); ogretmenGiris("Başvurunuz yönetici onayına gönderildi."); }
+    catch (h) { bildir(h.message); }
+  };
+}
 function ogretmenGiris(mesaj) {
-  $("#ana").innerHTML = `<div class="kart"><h3 style="margin-top:0">Öğretmen Girişi</h3>
-    <input id="oe" type="email" placeholder="E-posta" value="${e(localStorage.ogrEposta || "")}" autocomplete="username">
+  const rol0 = localStorage.rol || "o";
+  $("#ana").innerHTML = `<div class="kart"><h3 style="margin-top:0">Personel Girişi</h3>
+    <select id="rol"><option value="o">Öğretmen</option><option value="y">Yönetici</option></select>
+    <input id="oe" type="email" placeholder="E-posta" value="${e(localStorage["ep_" + rol0] || "")}" autocomplete="username">
     <input id="os" type="password" placeholder="Şifre" autocomplete="current-password"><button id="og">Giriş Yap</button>
+    <button id="okay" class="b">Öğretmen olarak kaydol</button>
     <p id="hata" style="color:#B00020">${e(mesaj || "")}</p></div>`;
+  $("#okay").onclick = () => ogretmenKayit();
+  $("#rol").value = rol0;
+  $("#rol").onchange = () => { $("#oe").value = localStorage["ep_" + $("#rol").value] || ""; };
   $("#og").onclick = async () => {
     try {
+      ROL = $("#rol").value; localStorage.rol = ROL;
       const r = await fetch(`${URL_}/auth/v1/token?grant_type=password`, {method: "POST", headers: H, body: JSON.stringify({email: $("#oe").value.trim(), password: $("#os").value})});
       if (!r.ok) throw new Error("E-posta veya şifre yanlış.");
-      TOKEN = (await r.json()).access_token; localStorage.ogrEposta = $("#oe").value.trim();
+      TOKEN = (await r.json()).access_token; localStorage["ep_" + ROL] = $("#oe").value.trim();
       $("#ana").textContent = "Yükleniyor...";
+      const durum = await rpcT("hesap_durumu");
+      if (ROL === "y" && durum !== "yonetici") throw new Error("Bu hesap yönetici hesabı değil.");
+      if (ROL === "o" && durum === "bekliyor") throw new Error("Başvurunuz henüz yönetici tarafından onaylanmadı.");
+      if (ROL === "o" && durum === "yok") return ogretmenTamamla();
+      if (ROL === "y") { yv = "menu"; duz = null; bildirildi = false; await demirbasYukle(); return yonCiz(); }
       const [o, g] = await Promise.all([getT("ogrenciler?select=*&order=sinif,ad"), getT("gecmis?select=*&order=id.desc")]);
       OGR = o; GEC = {}; g.forEach(x => (GEC[x.ogrenci_no] ??= []).push(x));
       ovs = {sev: 0, sinif: "", no: ""}; ogretmenCiz();
@@ -131,6 +232,215 @@ function ogretmenCiz() {
     $("#gr").onclick = () => { ovs.sev = 1; ogretmenCiz(); };
   }
   if ($("#oc")) $("#oc").onclick = () => { TOKEN = ""; OGR = []; GEC = {}; ogretmenGiris(); };
+}
+async function demirbasYukle() {
+  const l = await getT("kitaplar?select=id,demirbas&demirbas=not.is.null&order=id"), m = {};
+  l.forEach(x => m[x.id] = x.demirbas);
+  K.forEach(b => { b.tum.forEach(c => { c.demirbas = m[c.id]; }); b.demir = b.tum.map(c => c.demirbas).filter(Boolean); });
+}
+async function kapakKucult(dosya) {
+  const bmp = await createImageBitmap(dosya, {imageOrientation: "from-image"});
+  const o = Math.min(1, 500 / bmp.width, 700 / bmp.height), c = document.createElement("canvas");
+  c.width = Math.round(bmp.width * o); c.height = Math.round(bmp.height * o);
+  c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+  return new Promise(r => c.toBlob(r, "image/jpeg", .85));
+}
+async function kapakYukle(dosya) {
+  const blob = await kapakKucult(dosya), ad = (crypto.randomUUID ? crypto.randomUUID().replace(/-/g, "") : String(Math.random()).slice(2) + Date.now()) + ".jpg";
+  const r = await ag(`${URL_}/storage/v1/object/kapaklar/${ad}`, {method: "POST", headers: {apikey: KEY, Authorization: "Bearer " + TOKEN, "Content-Type": "image/jpeg"}, body: blob}, 1);
+  if (!r.ok) throw new Error(await r.text());
+  return ad;
+}
+async function api(m, yol, g, prefer = "return=minimal") {
+  const r = await ag(`${URL_}/rest/v1/${yol}`, {method: m, headers: {...H, Authorization: "Bearer " + TOKEN, Prefer: prefer}, body: g === undefined ? undefined : JSON.stringify(g)}, m === "GET" ? 3 : 1);
+  if (r.status === 401) { TOKEN = ""; throw new Error("oturum"); }
+  if (!r.ok) throw new Error(await r.text());
+  const t = await r.text(); return t ? JSON.parse(t) : null;
+}
+const kopyalar = () => K.flatMap(b => b.tum.map(c => [b, c]));
+const hata = h => bildir(h.message === "oturum" ? "Oturum doldu, tekrar giriş yapın." : "Yapılamadı: " + String(h.message).slice(0, 200));
+const yGit = v => { yv = v; duz = null; yonCiz(); };
+async function yonCiz() {
+  const a = $("#ana"), geri = `<button id="gm" class="geri2">← Yönetici</button>`;
+  try {
+    if (yv === "menu") {
+      const [yy, ss, bb] = await Promise.all([api("GET", "yorumlar?select=id&onayli=eq.false"), api("GET", "siralar?select=id&onayli=eq.false"), api("GET", "ogretmen_basvurulari?select=user_id").catch(() => [])]);
+      if (bb.length && !bildirildi) { bildirildi = true; setTimeout(() => bildir(`${bb.length} yeni öğretmen başvurusu onay bekliyor. "Onay bekleyen" bölümünden onaylayabilirsiniz.`), 300); }
+      a.innerHTML = `<button id="yc" class="b geri2" style="float:right">Çıkış</button><h2 style="margin-top:0">Yönetici</h2><div class="kareler">
+        <div class="kare" data-v="onay">${ikon("check")}<span>Onaylar</span>${yy.length + ss.length + bb.length ? `<em class="sayi" style="font-style:normal">${yy.length + ss.length + bb.length} bekliyor</em>` : "<small>Bekleyen yok</small>"}</div>
+        <div class="kare" data-v="dem">${ikon("kod")}<span>Demirbaşla ödünç / iade</span></div>
+        <div class="kare" data-v="kitap">${ikon("ekle")}<span>Kitap ekle / düzenle</span></div>
+        <div class="kare" data-v="odunc">${ikon("saat")}<span>Ödünçteki kitaplar</span></div>
+        <div class="kare" data-v="ogr">${ikon("grup")}<span>Öğrenciler</span></div>
+        <div class="kare" data-v="duyuru">${ikon("zil")}<span>Duyurular</span></div></div>`;
+      a.querySelectorAll("[data-v]").forEach(x => x.onclick = () => yGit(x.dataset.v));
+      $("#yc").onclick = () => { TOKEN = ""; ogretmenGiris(); };
+    } else if (yv === "onay") await yonOnay(a, geri);
+    else if (yv === "dem") yonDem(a, geri);
+    else if (yv === "kitap") yonKitap(a, geri);
+    else if (yv === "duyuru") await yonDuyuru(a, geri);
+    else if (yv === "odunc") await yonOdunc(a, geri);
+    else if (yv === "ogr") await yonOgr(a, geri);
+    if ($("#gm")) $("#gm").onclick = () => yGit("menu");
+  } catch (h) {
+    if (h.message === "oturum") return ogretmenGiris("Oturum doldu, tekrar girin.");
+    a.innerHTML = `<div class="kart">Yüklenemedi: ${e(h.message)}</div>`;
+  }
+}
+async function yonOnay(a, geri) {
+  const [yy, ss, bb] = await Promise.all([api("GET", "yorumlar?select=*&onayli=eq.false&order=id"), api("GET", "siralar?select=id,kitap_id&onayli=eq.false"), api("GET", "ogretmen_basvurulari?select=*&order=tarih").catch(() => [])]);
+  const ad = id => (K.find(b => b.id === id) || {}).baslik || "?", say = {};
+  ss.forEach(x => say[x.kitap_id] = (say[x.kitap_id] || 0) + 1);
+  a.innerHTML = `${geri}<h2 style="margin-top:0">Onaylar</h2><h3>Öğretmen Başvuruları</h3>` +
+    (bb.map(x => `<div class="kart"><b>${e(x.ad)}</b><br><small>${e(x.eposta || "")} • ${e(String(x.tarih).slice(0, 16).replace("T", " "))}</small><button data-to="${x.user_id}">Öğretmen Yap</button><button class="b" data-tr="${x.user_id}">Reddet</button></div>`).join("") || "<p>Bekleyen başvuru yok.</p>") + `<h3>Yorumlar</h3>` +
+    (yy.map(y => `<div class="kart"><b>${e(ad(y.kitap_id))}</b><br><small>${e(y.okuyan)} [${e(y.statu)}] ${y.puan ? yildiz(y.puan) : ""}</small><p>${e(y.yorum)}</p><button data-yo="${y.id}">Onayla</button><button class="b" data-ys="${y.id}">Sil</button></div>`).join("") || "<p>Bekleyen yorum yok.</p>") +
+    `<h3>Kitap Rezervasyonları</h3>` +
+    (Object.keys(say).map(k => `<div class="kart"><b>${e(ad(+k))}</b><br>${say[k]} kişi onay bekliyor<button data-ro="${k}">Hepsini Onayla</button><button class="b" data-rs="${k}">Hepsini Reddet</button></div>`).join("") || "<p>Bekleyen rezervasyon yok.</p>");
+  const islem = (sel, fn) => a.querySelectorAll(sel).forEach(x => x.onclick = async () => { try { await fn(x.dataset); yonCiz(); } catch (h) { hata(h); } });
+  islem("[data-to]", d => api("POST", "rpc/ogretmen_onayla", {p_user: d.to, p_kabul: true}));
+  islem("[data-tr]", d => confirm("Başvuru reddedilsin ve hesap silinsin mi?") ? api("POST", "rpc/ogretmen_onayla", {p_user: d.tr, p_kabul: false}) : null);
+  islem("[data-yo]", d => api("PATCH", `yorumlar?id=eq.${d.yo}`, {onayli: true}));
+  islem("[data-ys]", d => api("DELETE", `yorumlar?id=eq.${d.ys}`));
+  islem("[data-ro]", d => api("PATCH", `siralar?kitap_id=eq.${d.ro}&onayli=eq.false`, {onayli: true}));
+  islem("[data-rs]", d => api("DELETE", `siralar?kitap_id=eq.${d.rs}&onayli=eq.false`));
+}
+function yonDem(a, geri) {
+  a.innerHTML = `${geri}<h2 style="margin-top:0">Demirbaşla Ödünç / İade</h2><div class="kart"><input id="dn" inputmode="numeric" placeholder="Demirbaş numarası"><button id="dbul">Bul</button></div><div id="dz"></div>`;
+  $("#dbul").onclick = () => {
+    const no = $("#dn").value.trim(), bul = kopyalar().filter(([b, c]) => no && String(c.demirbas || "").trim() === no), dz = $("#dz");
+    if (!bul.length) { dz.innerHTML = `<div class="kart">${e(no)} numaralı kitap bulunamadı.</div>`; return; }
+    if (bul.length > 1) {
+      dz.innerHTML = `<div class="kart">Bu numara ${bul.length} kayıtta var, hangisi?</div>` + bul.map(([b], i) => `<button data-i="${i}">${e(b.baslik)}</button>`).join("");
+      dz.querySelectorAll("[data-i]").forEach(x => x.onclick = () => demIslem(...bul[+x.dataset.i]));
+      return;
+    }
+    demIslem(...bul[0]);
+  };
+}
+async function demIslem(b, c) {
+  const dz = $("#dz");
+  try {
+    if (!c.durum) {
+      dz.innerHTML = `<div class="kart"><b>${e(b.baslik)}</b><br><small>Rafta • Demirbaş ${e(c.demirbas)}</small>
+        <input id="on" inputmode="numeric" placeholder="Okul numarası (yoksa boş bırakın)"><input id="oa" placeholder="Ad Soyad"><input id="os2" placeholder="Sınıf (örn. 9-A)"><input id="ol" placeholder="Lakap (isteğe bağlı)">
+        <label><input id="ok" type="checkbox" checked style="width:auto"> “En Çok Okuyanlar” sıralamasına katılsın</label><button id="ov">Ödünç Ver</button></div>`;
+      $("#ov").onclick = async () => {
+        const no = $("#on").value.trim(), ad = $("#oa").value.trim(), lakap = $("#ol").value.trim();
+        if (!ad) return bildir("Ad soyad yazın.");
+        try {
+          if (no) await api("POST", "ogrenciler?on_conflict=numara", {numara: no, ad, sinif: $("#os2").value.trim() || null, lakap: lakap || null, siralamada: $("#ok").checked}, "return=minimal,resolution=merge-duplicates");
+          await api("POST", "oduncler", {kitap_id: c.id, alan: lakap || ad, ogrenci_no: no || null});
+          bildir("Ödünç verildi."); yv = "menu"; await yukle();
+        } catch (h) { hata(h); }
+      };
+    } else {
+      const o = (await api("GET", `oduncler?select=alan,tarih&kitap_id=eq.${c.id}`))[0] || {};
+      dz.innerHTML = `<div class="kart"><b>${e(b.baslik)}</b><br><small>Ödünçte: ${e(o.alan || "?")} ${o.tarih ? "(" + tr(o.tarih) + ")" : ""}</small>
+        <select id="od"><option value="1">Kitabı okudu</option><option value="0">Okumadı</option></select>
+        <select id="op"><option value="">Puan yok</option>${[1, 2, 3, 4, 5].map(n => `<option value="${n}">${"★".repeat(n)}</option>`).join("")}</select><button id="oi">İade Al</button></div>`;
+      $("#oi").onclick = async () => {
+        try {
+          if ($("#od").value === "0") await api("PATCH", `gecmis?kopya_id=eq.${c.id}&iade=is.null`, {okudu: false});
+          else if ($("#op").value) await api("POST", "puanlar", {kitap_id: b.id, okuyan: o.alan || "", puan: +$("#op").value});
+          await api("DELETE", `oduncler?kitap_id=eq.${c.id}`);
+          bildir("İade alındı."); yv = "menu"; await yukle();
+        } catch (h) { hata(h); }
+      };
+    }
+  } catch (h) { hata(h); }
+}
+function yonKitap(a, geri) {
+  if (duz !== null) return kitapForm(a, geri);
+  a.innerHTML = `${geri}<h2 style="margin-top:0">Kitap Ekle / Düzenle</h2><button id="yk">+ Yeni Kitap</button><input id="ka" type="search" placeholder="Düzenlenecek kitabı ara (en az 2 harf)..."><div id="kl"></div>`;
+  $("#yk").onclick = () => { duz = {}; yonCiz(); };
+  $("#ka").oninput = x => {
+    const q = x.target.value.toLowerCase(), kl = $("#kl");
+    kl.innerHTML = q.length < 2 ? "" : K.filter(b => (b.baslik + " " + (b.yazar || "") + " " + b.demir.join(" ")).toLowerCase().includes(q)).slice(0, 15)
+      .map(b => `<div class="kart kitap" data-d="${b.id}"><div><b>${e(b.baslik)}</b><small>${e(b.yazar)}</small></div><span class="chip">Düzenle</span></div>`).join("");
+    kl.querySelectorAll("[data-d]").forEach(y => y.onclick = () => { duz = K.find(b => b.id === +y.dataset.d); yonCiz(); });
+  };
+}
+function kitapForm(a, geri) {
+  const b = duz, yeni = !b.id, sonraki = Math.max(0, ...K.flatMap(x => x.tum.map(c => parseInt(c.demirbas) || 0))) + 1;
+  a.innerHTML = `${geri}<h2 style="margin-top:0">${yeni ? "Yeni Kitap" : "Kitabı Düzenle"}</h2><div class="kart">
+    <input id="f1" placeholder="Kitap adı" value="${e(b.baslik || "")}"><input id="f2" placeholder="Yazar" value="${e(b.yazar || "")}">
+    <select id="f3">${KAT.map(c => `<option ${c === (b.kategori || "Diğer") ? "selected" : ""}>${e(c)}</option>`).join("")}</select>
+    <input id="f4" inputmode="numeric" placeholder="Sayfa sayısı" value="${b.sayfa || ""}"><input id="f5" placeholder="Yayınevi" value="${e(b.yayinevi || "")}">
+    <input id="f6" placeholder="Demirbaş no" value="${e(yeni ? (sonraki > 1 ? sonraki : "") : (b.demirbas || ""))}">
+    <textarea id="f7" rows="4" placeholder="Kısa özet">${e(b.ozet || "")}</textarea>
+    <label class="soluk">Kapak resmi (isteğe bağlı)</label><input id="f8" type="file" accept="image/*"><img id="f9" class="onizle" hidden>
+    <button id="fk">Kaydet</button>${yeni ? "" : '<button class="r" id="fs">Kitabı Sil</button>'}</div>`;
+  $("#f8").onchange = () => { const d = $("#f8").files[0]; if (d) { $("#f9").src = URL.createObjectURL(d); $("#f9").hidden = false; } };
+  if ($("#fs")) $("#fs").onclick = async () => {
+    if (!confirm(`'${b.baslik}' ve tüm adetleri silinsin mi? Geri alınamaz.`)) return;
+    const sifre = prompt("Özel SİLME ŞİFRESİ:"); if (!sifre) return;
+    try { await api("POST", "rpc/kitap_sil", {kid: b.id, sifre}); bildir("Kitap silindi."); yv = "menu"; duz = null; await yukle(); } catch (h) { hata(h); }
+  };
+  $("#fk").onclick = async () => {
+    const baslik = $("#f1").value.trim(), sayfa = $("#f4").value.trim(), dem = $("#f6").value.trim();
+    if (!baslik) return bildir("Kitap adı zorunludur.");
+    if (sayfa && !/^\d+$/.test(sayfa)) return bildir("Sayfa sayısı rakam olmalı.");
+    if (dem && kopyalar().some(([x, c]) => String(c.demirbas || "").trim() === dem && c.id !== b.id)) return bildir("Bu demirbaş numarası başka kayıtta var.");
+    const al = {baslik, yazar: $("#f2").value.trim(), kategori: $("#f3").value, sayfa: sayfa ? +sayfa : null, yayinevi: $("#f5").value.trim() || null, demirbas: dem || null, ozet: $("#f7").value.trim()};
+    try {
+      const dosya = $("#f8").files && $("#f8").files[0];
+      if (dosya) al.kapak = await kapakYukle(dosya);
+      yeni ? await api("POST", "kitaplar", al) : await api("PATCH", `kitaplar?id=eq.${b.id}`, al);
+      bildir("Kaydedildi."); yv = "menu"; duz = null; await yukle();
+    } catch (h) { hata(h); }
+  };
+}
+async function yonOdunc(a, geri) {
+  const [o, og] = await Promise.all([api("GET", "oduncler?select=*&order=tarih"), getT("ogrenciler?select=numara,ad,sinif&order=numara")]);
+  const ogm = {}, har = {};
+  og.forEach(x => ogm[x.numara] = x); kopyalar().forEach(([b, c]) => har[c.id] = [b, c]);
+  const l = o.map(x => { const [b, c] = har[x.kitap_id] || [{baslik: "?"}, {}]; return {b, c, x, s: ogm[x.ogrenci_no] || {}, g: gun(x.tarih)}; }).sort((p, q) => q.g - p.g);
+  a.innerHTML = `${geri}<h2 style="margin-top:0">Ödünçteki Kitaplar</h2><p class="soluk">Geçen günü en fazla olan en üstte. 15 günü aşanlar kırmızıdır.</p>` +
+    (l.map(r => `<div class="kart kitap"><div><b>${e(r.b.baslik)}</b><small>${e(r.s.ad || r.x.alan)}${r.x.ogrenci_no ? " • No " + e(r.x.ogrenci_no) : ""}${r.s.sinif ? " • " + e(r.s.sinif) : ""}</small><small>Demirbaş ${e(r.c.demirbas || "-")} • ${tr(r.x.tarih)}</small></div><span class="chip ${r.g > 15 ? "g" : "o"}">${r.g} gün</span></div>`).join("") || "<p>Ödünçte kitap yok.</p>");
+}
+async function yonOgr(a, geri) {
+  const og = await getT("ogrenciler?select=*&order=sinif,ad");
+  const kartlar = q => og.filter(o => !q || (o.numara + " " + o.ad + " " + (o.sinif || "") + " " + (o.lakap || "")).toLowerCase().includes(q)).slice(0, 100).map(o => {
+    const dis = o.siralamada === false;
+    return `<div class="kart"><b>${e(o.ad)}</b> <span class="chip ${dis ? "g" : ""}">${dis ? "Sıralamada değil" : "Sıralamada"}</span><br><small>No ${e(o.numara)} • ${e(o.sinif || "sınıfsız")}${o.lakap ? " • " + e(o.lakap) : ""} • ${o.kendi_kaydi ? "kendisi kaydoldu" : "yönetici ekledi"}</small>
+      <div class="satir"><button data-du="${e(o.numara)}">Düzenle</button><button class="b" data-si="${e(o.numara)}">${dis ? "Sıralamaya Ekle" : "Sıralamadan Çıkar"}</button><button class="r" data-sl="${e(o.numara)}">Sil</button></div></div>`;
+  }).join("") || "<p>Sonuç yok.</p>";
+  const bagla = () => {
+    const k = no => og.find(o => o.numara === no), yol = no => `ogrenciler?numara=eq.${encodeURIComponent(no)}`;
+    a.querySelectorAll("[data-du]").forEach(x => x.onclick = () => ogrDuzenle(a, geri, k(x.dataset.du)));
+    a.querySelectorAll("[data-si]").forEach(x => x.onclick = async () => { const o = k(x.dataset.si); try { await api("PATCH", yol(o.numara), {siralamada: o.siralamada === false}); yonCiz(); } catch (h) { hata(h); } });
+    a.querySelectorAll("[data-sl]").forEach(x => x.onclick = async () => {
+      const o = k(x.dataset.sl); if (!confirm(`${o.ad} silinsin mi? Okuma geçmişi de silinir.`)) return;
+      try { await api("DELETE", yol(o.numara)); yonCiz(); } catch (h) { hata(h); }
+    });
+  };
+  a.innerHTML = `${geri}<h2 style="margin-top:0">Öğrenciler</h2><input id="oa" type="search" placeholder="Ara (ad, numara, sınıf, lakap)..."><div id="ol">${kartlar("")}</div><small>İlk 100 sonuç gösterilir, aramayla daraltın.</small>`;
+  bagla();
+  $("#oa").oninput = x => { $("#ol").innerHTML = kartlar(x.target.value.toLowerCase()); const l = a; bagla(); };
+}
+function ogrDuzenle(a, geri, o) {
+  a.innerHTML = `${geri}<h2 style="margin-top:0">Öğrenciyi Düzenle</h2><div class="kart"><small>No ${e(o.numara)} (değiştirilemez)</small>
+    <input id="d1" placeholder="Ad Soyad" value="${e(o.ad)}"><input id="d2" placeholder="Sınıf" value="${e(o.sinif || "")}"><input id="d3" placeholder="Lakap" value="${e(o.lakap || "")}">
+    <label><input id="d4" type="checkbox" style="width:auto" ${o.siralamada === false ? "" : "checked"}> Sıralamada görünsün</label><button id="dk">Kaydet</button></div>`;
+  $("#dk").onclick = async () => {
+    const ad = $("#d1").value.trim(); if (ad.length < 3) return bildir("Ad en az 3 harf olmalı.", "hata");
+    try { await api("PATCH", `ogrenciler?numara=eq.${encodeURIComponent(o.numara)}`, {ad, sinif: $("#d2").value.trim() || null, lakap: $("#d3").value.trim() || null, siralamada: $("#d4").checked}); bildir("Kaydedildi."); yonCiz(); } catch (h) { hata(h); }
+  };
+}
+async function yonDuyuru(a, geri) {
+  const d = await get("duyurular?select=*&order=id.desc");
+  a.innerHTML = `${geri}<h2 style="margin-top:0">Duyurular</h2><div class="kart"><input id="db1" placeholder="Başlık" maxlength="100"><textarea id="db2" rows="4" maxlength="2000" placeholder="Duyuru metni"></textarea><button id="dy">Yayınla</button></div>` +
+    d.map(x => `<div class="kart"><b>${e(x.baslik)}</b> <small>${tr(x.tarih)}</small><p>${e(x.metin)}</p><button class="b" data-ds="${x.id}">Sil</button></div>`).join("");
+  const yenile = async () => { D = await get("duyurular?select=*&order=id.desc"); yonCiz(); };
+  $("#dy").onclick = async () => {
+    const t = $("#db1").value.trim(), m = $("#db2").value.trim();
+    if (!t || !m) return bildir("Başlık ve metin yazın.");
+    try { await api("POST", "duyurular", {baslik: t, metin: m}); await yenile(); } catch (h) { hata(h); }
+  };
+  a.querySelectorAll("[data-ds]").forEach(x => x.onclick = async () => {
+    if (!confirm("Duyuru silinsin mi?")) return;
+    try { await api("DELETE", `duyurular?id=eq.${x.dataset.ds}`); await yenile(); } catch (h) { hata(h); }
+  });
 }
 const rpc = (ad, g) => gonder("rpc/" + ad, g, true);
 async function ogrenciOturum(no, ad, sinif, kayit) {
@@ -165,13 +475,15 @@ async function gonder(yol, govde, temsil) {
 async function yukle() {
   try {
     const [k, p, y, s, z, d, og, sn] = await Promise.all([
-      get("kitaplar?select=*&order=baslik,id"), get("puanlar?select=kitap_id,puan&order=id"),
+      get("kitaplar?select=id,baslik,yazar,kategori,ozet,kapak,durum,odunc_tarih,odunc_sayisi,sayfa,yayinevi,ana_id&order=baslik,id"), get("puanlar?select=kitap_id,puan&order=id"),
       get("yorumlar?select=kitap_id,puan&onayli=eq.true&puan=not.is.null&order=id"),
       get("siralar?select=kitap_id&onayli=eq.true&order=id"), get("sozler?select=metin&order=id"),
       get("duyurular?select=*&order=id.desc"), gonder("rpc/ogrenci_siralamasi", {}, true).catch(() => []), gonder("rpc/sinif_siralamasi", {}, true).catch(() => [])]);
     const ana = {}, m = {}, pu = {}, yp = {}, sr = {};
     k.forEach(x => ana[x.id] = x.ana_id || x.id);
     const asil = k.filter(x => !x.ana_id);
+    const rakam = t => /^\d/.test(t.replace(/^[^\p{L}\p{N}]+/u, "")) ? 1 : 0;
+    asil.sort((x, y) => rakam(x.baslik) - rakam(y.baslik) || x.baslik.localeCompare(y.baslik, "tr"));
     asil.forEach(x => { x.tum = [x]; m[x.id] = x; });
     k.filter(x => x.ana_id && m[x.ana_id]).forEach(x => m[x.ana_id].tum.push(x));
     p.forEach(x => (pu[ana[x.kitap_id] || x.kitap_id] ??= []).push(x.puan));
@@ -190,6 +502,7 @@ async function yukle() {
       b.demir = b.tum.map(c => c.demirbas).filter(Boolean);
     });
     K = asil; D = d; OG = og || []; SN = sn || [];
+    if (TOKEN && ROL === "y") { try { await demirbasYukle(); } catch (h) {} }
     ciz();
   } catch (h) {
     $("#ana").innerHTML = `<div class="kart">Bağlantı kurulamadı. İnterneti kontrol edip sayfayı yenileyin.<br><small>${e(h.message)}</small></div>`;
@@ -201,15 +514,22 @@ const durumChip = b => b.rafta ? `<span class="chip">Rafta${b.adet > 1 ? ` (${b.
 
 function ciz() {
   const a = $("#ana");
-  if (sek === "o") { TOKEN ? ogretmenCiz() : ogretmenGiris(); return; }
+  window.onscroll = null;
+  if (sek === "o") { TOKEN ? (ROL === "y" ? yonCiz() : ogretmenCiz()) : ogretmenGiris(); return; }
   if (sek === "g") { ogrenciCiz(); return; }
   if (sek === "k") {
     const q = ara.toLowerCase();
     const liste = K.filter(b => (b.baslik + " " + (b.yazar || "") + " " + b.demir.join(" ")).toLowerCase().includes(q) && (!kat || b.kategori === kat));
     a.innerHTML = `<input id="ar" type="search" placeholder="Kitap, yazar veya demirbaş no ara..." value="${e(ara)}">
       <select id="kt"><option value="">Tüm kategoriler</option>${KAT.map(c => `<option ${c === kat ? "selected" : ""}>${e(c)}</option>`).join("")}</select>
-      <div id="lst">${liste.map(b => `<div class="kart kitap" data-id="${b.id}"><div><b>${e(b.baslik)}</b><small>${e(b.yazar)} • ${e(b.kategori)}</small></div>${durumChip(b)}</div>`).join("") || "<p>Sonuç yok.</p>"}
-      </div>`;
+      <div id="lst"></div><div id="son" style="height:1px"></div>`;
+    const kart = b => `<div class="kart kitap" data-id="${b.id}"><div><b>${e(b.baslik)}</b><small>${e(b.yazar)} • ${e(b.kategori)}</small></div>${durumChip(b)}</div>`;
+    let g = 0;
+    const daha = () => { const p = liste.slice(g, g + 60); g += p.length; $("#lst").insertAdjacentHTML("beforeend", p.map(kart).join("")); };
+    if (!liste.length) $("#lst").innerHTML = "<p>Sonuç yok.</p>";
+    daha();
+    const kontrol = () => { while (g < liste.length && document.body.offsetHeight < innerHeight + scrollY + 1500) daha(); };
+    kontrol(); window.onscroll = kontrol;
     let t; $("#ar").oninput = x => { clearTimeout(t); t = setTimeout(() => { ara = x.target.value; ciz(); $("#ar").focus(); const v = $("#ar"); v.setSelectionRange(v.value.length, v.value.length); }, 350); };
     $("#kt").onchange = x => { kat = x.target.value; ciz(); };
   } else if (sek === "s") {
@@ -227,20 +547,20 @@ function ciz() {
   } else {
     a.innerHTML = D.map(d => `<div class="kart"><h3 style="margin-top:0">${e(d.baslik)}</h3><small>${tr(d.tarih)}</small><p>${e(d.metin).replace(/\n/g, "<br>")}</p></div>`).join("") || "<p>Şu an duyuru yok.</p>";
   }
-  a.querySelectorAll("[data-id]").forEach(x => x.onclick = () => ac(+x.dataset.id));
+  a.onclick = ev => { const x = ev.target.closest("[data-id]"); if (x) ac(+x.dataset.id); };
 }
 
 async function ac(id) {
   const b = K.find(x => x.id === id), d = $("#detay");
   d.hidden = false; d.scrollTop = 0;
   const kapak = b.kapak ? `<img class="kapak" src="${URL_}/storage/v1/object/public/kapaklar/${e(b.kapak)}" alt="">` : "";
-  d.innerHTML = `<button class="geri" id="geri">← Geri</button>${kapak}
-    <h2 style="margin-top:0">${e(b.baslik)}</h2><i>${e(b.yazar)}</i><p>
-    <span class="rozet">${e(b.kategori || "Diğer")}</span><span class="rozet">Sayfa: ${b.sayfa || "-"}</span>${b.yayinevi ? `<span class="rozet">${e(b.yayinevi)}</span>` : ""}${b.demir.length ? `<span class="rozet">Demirbaş: ${e(b.demir.slice(0, 6).join(", "))}</span>` : ""}</p>
-    <p>${durumChip(b)} ${b.adet > 1 ? `<small>Toplam ${b.adet} adet</small>` : ""}</p>
-    <div style="clear:both"></div><p>${e(b.ozet)}</p>
-    <div class="yildiz">Okuyanlar: ${b.oy ? yildiz(b.puan) + " " + b.puan.toFixed(1) + ` (${b.oy})` : "henüz puan yok"}</div>
-    <div class="yildiz">Yorumlar: ${b.yo ? yildiz(b.yp) + " " + b.yp.toFixed(1) + ` (${b.yo})` : "henüz puan yok"}</div>
+  d.innerHTML = `<button class="geri" id="geri">← Geri</button>
+    <div class="dbas">${kapak}<div><h2>${e(b.baslik)}</h2><div class="soluk">${e(b.yazar)}</div><div style="margin-top:8px">
+    <span class="rozet">${e(b.kategori || "Diğer")}</span><span class="rozet">Sayfa: ${b.sayfa || "-"}</span>${b.yayinevi ? `<span class="rozet">${e(b.yayinevi)}</span>` : ""}${b.demir.length ? `<span class="rozet">Demirbaş: ${e(b.demir.slice(0, 6).join(", "))}</span>` : ""}</div>
+    <p>${durumChip(b)} ${b.adet > 1 ? `<small>Toplam ${b.adet} adet</small>` : ""}</p></div></div>
+    <div class="kart"><p style="margin:0">${e(b.ozet) || "<span class='soluk'>Bu kitap için özet eklenmemiş.</span>"}</p></div>
+    <div class="kart" style="padding:12px 16px"><div class="yildiz">Okuyanlar: ${b.oy ? yildiz(b.puan) + " " + b.puan.toFixed(1) + ` (${b.oy})` : "henüz puan yok"}</div>
+    <div class="yildiz">Yorumlar: ${b.yo ? yildiz(b.yp) + " " + b.yp.toFixed(1) + ` (${b.yo})` : "henüz puan yok"}</div></div>
     ${b.rafta ? "" : `<div class="kart"><b>${b.sira ? b.sira + " kişi rafa gelmesini bekliyor" : "Şu an bekleyen yok."}</b><button class="b" id="rez">Bu Kitabı Okumak İstiyorum (Rezervasyon)</button></div>`}
     <h3>Yorum Ekle</h3><div class="kart">
       <select id="st"><option>Öğrenci</option><option>Veli</option><option>Öğretmen</option><option>Anonim</option></select>
@@ -253,19 +573,19 @@ async function ac(id) {
   if ($("#rez")) $("#rez").onclick = async () => {
     const ad = OGRC ? OGRC.ad : prompt("Adın soyadın:"), no = OGRC ? OGRC.numara : ad && prompt("Okul numaran / telefon numaran:");
     if (!ad || !no) return;
-    try { await gonder("siralar", {kitap_id: id, isim: ad.trim().slice(0, 50), numara: no.trim().slice(0, 20)}); alert("Talebin alındı. Yönetici onaylayınca sıraya yazılırsın."); }
-    catch (h) { alert("Gönderilemedi: " + h.message); }
+    try { await gonder("siralar", {kitap_id: id, isim: ad.trim().slice(0, 50), numara: no.trim().slice(0, 20)}); bildir("Talebin alındı. Yönetici onaylayınca sıraya yazılırsın."); }
+    catch (h) { bildir("Gönderilemedi: " + h.message); }
   };
   $("#yg").onclick = async () => {
     const st = $("#st").value; let ad = $("#ad").value.trim(); const yo = $("#yo").value.trim();
     if (st === "Anonim") ad = ad || "Anonim";
-    if (!ad || !yo) return alert("Adını ve yorumunu yaz.");
-    if (Date.now() - (+localStorage.sonYorum || 0) < 30000) return alert("Lütfen biraz bekleyip tekrar dene.");
+    if (!ad || !yo) return bildir("Adını ve yorumunu yaz.");
+    if (Date.now() - (+localStorage.sonYorum || 0) < 30000) return bildir("Lütfen biraz bekleyip tekrar dene.");
     localStorage.sonYorum = Date.now();
     try {
       await gonder("yorumlar", {kitap_id: id, okuyan: ad, statu: st, yorum: yo, puan: +$("#pu").value || null, onayli: false});
-      $("#ad").value = $("#yo").value = ""; alert("Yorumun alındı. Yönetici onaylayınca görünecek.");
-    } catch (h) { localStorage.sonYorum = 0; alert("Gönderilemedi: " + h.message); }
+      $("#ad").value = $("#yo").value = ""; bildir("Yorumun alındı. Yönetici onaylayınca görünecek.");
+    } catch (h) { localStorage.sonYorum = 0; bildir("Gönderilemedi: " + h.message); }
   };
   try {
     const y = await get(`yorumlar?select=*&kitap_id=eq.${id}&onayli=eq.true&order=sabit.desc,begeni.desc,id.desc`);
@@ -276,7 +596,7 @@ async function ac(id) {
       const yid = +x.dataset.b, l = JSON.parse(localStorage.begenilen || "[]");
       if (l.includes(yid)) return;
       localStorage.cihaz ||= (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()).replace(/-/g, "");
-      try { await gonder("yorum_begeni", {yorum_id: yid, cihaz: localStorage.cihaz}); } catch (h) { if (!String(h.message).includes("23505")) return alert("Beğenilemedi."); }
+      try { await gonder("yorum_begeni", {yorum_id: yid, cihaz: localStorage.cihaz}); } catch (h) { if (!String(h.message).includes("23505")) return bildir("Beğenilemedi."); }
       l.push(yid); localStorage.begenilen = JSON.stringify(l); ac(id);
     });
   } catch (h) { $("#yl").textContent = "Yorumlar yüklenemedi."; }
