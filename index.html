@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1B3A5C">
+<meta name="theme-color" content="#1F3A5F">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Kütüphane | Okul Kütüphanesi Kitap Arama ve Ödünç Takibi</title>
 <meta name="description" content="Okul kütüphanesi: kitap arama, ödünç ve iade takibi, rezervasyon, yorumlar, duyurular ve okuma sıralamaları. Telefondan kolayca kullanın.">
@@ -53,11 +53,14 @@ h2,h3{margin:18px 0 8px;color:var(--yazi);letter-spacing:-.2px}h2{font-size:22px
 @keyframes alev{from{transform:scale(1,1) skewX(-3deg)}to{transform:scale(.86,1.2) skewX(3deg)}}
 .kor{animation:kor 2.2s ease-in infinite;opacity:0}.kor.k2{animation-delay:.7s}.kor.k3{animation-delay:1.4s}
 @keyframes kor{0%{opacity:0;transform:translateY(6px)}30%{opacity:1}100%{opacity:0;transform:translateY(-12px)}}
+.rzg{filter:drop-shadow(0 0 3px var(--gl))}
+.rzp{animation:glp 2s ease-in-out infinite alternate}
+@keyframes glp{to{filter:drop-shadow(0 0 8px var(--gl))}}
 .rz5{overflow:visible;filter:drop-shadow(0 0 5px rgba(255,120,20,.75));animation:ates 1.6s ease-in-out infinite alternate}
 @keyframes ates{from{filter:drop-shadow(0 0 3px rgba(255,120,20,.55))}to{filter:drop-shadow(0 0 9px rgba(255,150,40,.95))}}
 .avatar.efs{box-shadow:0 0 0 2px rgba(255,140,30,.55),0 0 22px rgba(255,110,10,.65)}
 .avatar>span.foto{background-size:cover;background-position:center;font-size:0}
-.rzgrid .b5 svg{max-width:80px}
+.rzgrid .b5 svg{max-width:84px}
 .rzgrid{align-items:end}
 @media(prefers-reduced-motion:reduce){.alev,.kor,.rz5{animation:none}}
 /* Rozet küre animasyonları */
@@ -68,8 +71,17 @@ h2,h3{margin:18px 0 8px;color:var(--yazi);letter-spacing:-.2px}h2{font-size:22px
 .rz3{filter:drop-shadow(0 0 3px rgba(255,200,60,.65))}
 .rz4{filter:drop-shadow(0 0 4px rgba(120,190,255,.7));animation:buz 2s ease-in-out infinite alternate}
 @keyframes buz{to{filter:drop-shadow(0 0 8px rgba(170,225,255,.95))}}
-@media(prefers-reduced-motion:reduce){.sw,.gm,.rz4{animation:none}}
+@media(prefers-reduced-motion:reduce){.sw,.gm,.rzp{animation:none}}
 .chip:not(.o):not(.g){box-shadow:0 0 0 1.5px #D4A017}
+/* Giriş sonrası menü kutuları ve geri tuşları: lacivert */
+.kare{position:relative;overflow:hidden;background:linear-gradient(135deg,#1F3A5F 0%,#2B5086 100%);color:#fff}
+.kare>*{position:relative;z-index:1}
+.kare b,.kare span{color:#fff}.kare small{color:#BFD0E8}
+.kare .ik{background:rgba(255,255,255,.16);color:#fff}
+.kare::after{content:"";position:absolute;z-index:2;pointer-events:none;width:250%;height:250%;left:-75%;top:-75%;background:linear-gradient(to bottom right,transparent 44%,rgba(255,255,255,.3) 50%,transparent 56%);transform:translate(-28%,-28%);animation:parla 5s ease-in-out infinite}
+.kare:nth-child(3n+2)::after{animation-delay:.6s}.kare:nth-child(3n)::after{animation-delay:1.2s}
+.geri2:not(.b),.geri{background:linear-gradient(135deg,#1F3A5F 0%,#2B5086 100%);color:#fff;border:0}
+@media(prefers-reduced-motion:reduce){.kare::after{animation:none;display:none}}
 /* Lacivert sıralama satırları */
 .sk{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#1F3A5F 0%,#2B5086 100%);color:#fff;border-radius:var(--r);padding:12px 14px;margin:8px 0;box-shadow:var(--golge)}
 .sk>*{position:relative;z-index:1}
@@ -142,7 +154,7 @@ html{background:var(--bg);max-width:100%;overflow-x:hidden}body{max-width:100%;o
 .avatar .rzk{position:absolute;right:-14px;bottom:-16px;line-height:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
 .rzgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:12px;text-align:center}
 .rzgrid>div{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
-.rzgrid svg{width:100%;max-width:58px;height:auto}.rzgrid b{font-size:10.5px;line-height:1.15;overflow-wrap:anywhere}.rzgrid small{font-size:10px;color:var(--soluk)}
+.rzgrid svg{width:100%;max-width:64px;height:auto}.rzgrid b{font-size:10.5px;line-height:1.15;overflow-wrap:anywhere}.rzgrid small{font-size:10px;color:var(--soluk)}
 .rzgrid .kil{opacity:.55}.rzgrid .kil b{color:var(--soluk);font-weight:600}
 .mini{display:inline-block;vertical-align:middle;line-height:0;margin-left:4px}
 .kitap b .mini{margin:0 6px 0 0}
@@ -180,7 +192,7 @@ body[data-yz=et] #ana>*:not(#et){display:none!important}
 <header><img class="logo" src="data:image/png;base64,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" alt=""><div><b>Dursun Ali Kurt Anadolu İmam Hatip Lisesi</b><span>Kütüphane</span></div></header>
 <div id="soz"></div>
 <main id="ana"><div class="iskelet"></div><div class="iskelet"></div><div class="iskelet"></div></main>
-<nav><button data-s="k" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2z"/><path d="M8 7h8"/></svg><span>Kitaplar</span></button><button data-s="s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span>Sıralamalar</span></button><button data-s="d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span>Duyurular</span></button><button data-s="g"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Öğrenci</span></button><button data-s="o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></svg><span>Personel</span></button></nav>
+<nav><button data-s="k" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2z"/><path d="M8 7h8"/></svg><span>Kitaplar</span></button><button data-s="s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span>Sıralamalar</span></button><button data-s="d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span>Duyurular</span></button><button data-s="g"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Öğrenci</span></button><button data-s="o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></svg><span>Öğretmen</span></button></nav>
 <div id="detay" hidden></div>
 <div id="toast"></div>
 <script>
@@ -204,10 +216,27 @@ const IK = {check: '<path d="M20 6L9 17l-5-5"/>', kod: '<path d="M3 5v14M7 5v14M
 IK.uyari = '<path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18h.01"/>';
 IK.kilit = '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>';
 IK.etiket = '<path d="M20 12l-8 8-9-9V4h7l10 8z"/><circle cx="7.5" cy="8.5" r="1"/>';
-const ROZETLER = [[1, "İlk Adım"], [5, "Kitap Dostu"], [10, "Kitap Kurdu"], [25, "Okuma Ustası"], [50, "Bilge Okur"]];
+const ROZETLER = [[1, "İlk Adım"], [3, "Meraklı Okur"], [5, "Kitap Dostu"], [7, "Sayfa Avcısı"], [10, "Kitap Kurdu"], [13, "Satır Gezgini"], [15, "Okuma Aşığı"], [20, "Kütüphane Yıldızı"], [25, "Okuma Ustası"], [30, "Hikâye Bekçisi"], [35, "Bilgelik Kanadı"], [40, "Kitap Şövalyesi"], [45, "Buz Bilgesi"], [50, "Bilge Okur"], [100, "Efsane Okur"]];
 const rozetAd = n => (ROZETLER.filter(r => n >= r[0]).pop() || [0, ""])[1];
 const sonrakiRozet = n => ROZETLER.find(r => n < r[0]);
-const ROZ_RENK = [["#F2B57A", "#B5651F", "#6B3A0C"], ["#F4F7FA", "#9AA6B4", "#4A5563"], ["#FFE88A", "#D19A12", "#7A5200"], ["#E6EEFF", "#8EA2D6", "#3B4A8A"], ["#FFD36B", "#E8590C", "#6E1600"]];
+const ROZP = [
+  {f: ["#F2B57A", "#B5651F", "#6B3A0C"], o: ["#F6C48A", "#8A4A12"], a: ["#F2B57A", "#B5651F", "#6B3A0C"], g: "#FFD9A8", orn: "", alt: "elmas", w: 3},
+  {f: ["#FFC38A", "#E07A2E", "#7A3A0C"], o: ["#FFB36B", "#B84E0E"], a: ["#FFC38A", "#E07A2E", "#7A3A0C"], g: "#FFE0B8", orn: "petal4", alt: "elmas", w: 3.5},
+  {f: ["#F4F7FA", "#9AA6B4", "#4A5563"], o: ["#D5D9E6", "#5B6378"], a: ["#F4F7FA", "#9AA6B4", "#4A5563"], g: "#FFFFFF", orn: "yaprak3", alt: "", w: 4},
+  {f: ["#D8F26B", "#6FAF1E", "#2F5A08"], o: ["#8FE05A", "#2E7A12"], a: ["#C7EE4E", "#4E9A12", "#2F5A08"], g: "#E8FF8A", orn: "yaprak", alt: "elmas", w: 4.5},
+  {f: ["#9DF2E4", "#22B8A8", "#0B5A55"], o: ["#53E0D0", "#0E7C7A"], a: ["#7DEBDD", "#16A596", "#0B5A55"], g: "#B8FFF4", orn: "yaprak", alt: "yildiz", w: 5},
+  {f: ["#CFE6FF", "#4F8FE8", "#1D3F96"], o: ["#6FB0FF", "#1F4FC0"], a: ["#A6D2FF", "#3F7FE0", "#1D3F96"], g: "#BFE3FF", orn: "petal", alt: "elmas", w: 5.5},
+  {f: ["#FF9A8A", "#D63030", "#6E0F12"], o: ["#FF6B5E", "#A81616"], a: ["#FF8272", "#C42828", "#6E0F12"], g: "#FFD0C8", orn: "petal", alt: "elmas", w: 5.5},
+  {f: ["#FFC2E6", "#E8509A", "#8A1F5C"], o: ["#FF86C0", "#B8327A"], a: ["#FFB0DC", "#E04890", "#8A1F5C"], g: "#FFE0F2", orn: "kanat", alt: "kalp", w: 6},
+  {f: ["#FFFFFF", "#C9D1DC", "#6C788A"], o: ["#F2F4F8", "#8E98A8"], a: ["#FFFFFF", "#DCE3EC", "#8A96A8"], g: "#FFFFFF", orn: "kanat", alt: "inci", w: 6},
+  {f: ["#FFE88A", "#E0A010", "#7A5200"], o: ["#FFD24A", "#E27B00"], a: ["#FFE070", "#D49A10", "#7A5200"], g: "#FFF3B0", orn: "kanat", alt: "yildiz", ust: "tac", w: 6.5},
+  {f: ["#C9A8FF", "#7B4BD0", "#3A1A80"], o: ["#A070F0", "#4A1E9A"], a: ["#8A5AD8", "#4E2A9A", "#2A1060"], g: "#E3D0FF", orn: "yarasa", alt: "hex", w: 6.5},
+  {f: ["#FFC06A", "#F0661A", "#8A2A00"], o: ["#FF9A3C", "#D2440A"], a: ["#FFB04A", "#E8591A", "#8A2A00"], g: "#FFE0A0", orn: "kanat", alt: "hex", alev: 1, w: 7},
+  {f: ["#EAF6FF", "#9CCBEA", "#3E7AA8"], o: ["#CFEAFF", "#5A93C4"], a: ["#F2FAFF", "#A8D4F0", "#3E7AA8"], g: "#FFFFFF", orn: "kar", alt: "", w: 7},
+  {f: ["#FFE88A", "#D19A12", "#7A5200"], o: ["#B060E8", "#4A1B7A"], a: ["#FFD36B", "#C98A10", "#6A4200"], g: "#E070FF", orn: "kilic", alt: "hex", ust: "tac", w: 7.5},
+  {f: ["#FFE27A", "#FF8A1A", "#7A1600"], o: ["#FFE27A", "#E8590C"], a: ["#FFD84A", "#F07810", "#7A1600"], g: "#FF4D4D", orn: "kanat", alt: "yildiz", ust: "tac", alev: 2, w: 8.5}
+];
+const ROZ_RENK = ROZP.map(p => p.f);
 const ROZ_SIM = [
   '<path d="M19 23h11c1.7 0 3 1 3 3v15c0-1.8-1.3-3-3-3H19zM45 23H34c-1.7 0-3 1-3 3v15c0-1.8 1.3-3 3-3h11z"/>',
   '<path d="M32 42s-11-6.5-11-14a6 6 0 0 1 11-3.2A6 6 0 0 1 43 28c0 7.5-11 14-11 14z"/>',
@@ -217,36 +246,60 @@ const ROZ_SIM = [
 ];
 let RZS = 0;
 const rozetSev = n => ROZETLER.filter(r => n >= r[0]).length;
-const ROZ_ORB = [["#F6C48A", "#8A4A12"], ["#D5D9E6", "#5B6378"], ["#FFD24A", "#E27B00"], ["#B9C7F2", "#4A5A9C"], ["#FFE27A", "#E8590C"]];
-const ROZ_GEM = ["#FFD9A8", "#FFFFFF", "#5AA9FF", "#3FD0FF", "#FF4D4D"];
-function rozetSvg(sev, acik = true, boy = 64) {   // sev: 1-5 (bronz, gümüş, altın, elmas, efsane) — parlak küre + metal çerçeve
-  const id = "rz" + (++RZS), C = 32, R = 25;
-  const [c1, c2, c3] = acik ? ROZ_RENK[sev - 1] : ["#E3E7EC", "#A2ABB6", "#7A838E"];
-  const [o1, o2] = acik ? ROZ_ORB[sev - 1] : ["#D5DAE1", "#8C95A1"];
-  const w = acik ? [3, 4.5, 6, 7, 8.5][sev - 1] : 3, rO = R - w, gem = ROZ_GEM[sev - 1];
-  const nok = (n, r, rad, cls) => Array.from({length: n}, (_, k) => { const a = (360 / n * k + 22.5) * Math.PI / 180;
-    return `<circle ${cls ? `class="${cls}" style="animation-delay:${(k * .27).toFixed(2)}s"` : ""} cx="${(C + r * Math.sin(a)).toFixed(2)}" cy="${(C - r * Math.cos(a)).toFixed(2)}" r="${rad}" fill="${sev === 2 ? "#FFFFFF" : gem}" stroke="#fff" stroke-opacity=".75" stroke-width=".5"/>`; }).join("");
-  const dis = (n, off, r0, r1, g) => Array.from({length: n}, (_, k) => `<path transform="rotate(${(360 / n * k + off).toFixed(2)} ${C} ${C})" d="M${C - g} ${C - r0} L${C} ${C - r1} L${C + g} ${C - r0}Z" fill="url(#${id})" stroke="${c3}" stroke-width=".8" stroke-linejoin="round"/>`).join("");
-  const yaprak = (a, s) => `<g transform="rotate(${a} ${C} ${C})"><path transform="rotate(${s} ${C} 9)" d="M${C} 10 C${C + 4.2} 5 ${C + 4.2} -2 ${C} -8 C${C - 4.2} -2 ${C - 4.2} 5 ${C} 10Z" fill="url(#${id})" stroke="${c3}" stroke-width=".7"/><path transform="rotate(${s} ${C} 9)" d="M${C} 9 L${C} -5" stroke="${c3}" stroke-opacity=".55" stroke-width=".6"/></g>`;
+function rozetSvg(sev, acik = true, boy = 64) {   // sev: 1-15 — parlak küre + oyun tarzı süslü çerçeve
+  const id = "rz" + (++RZS), C = 32, R = 25, P = ROZP[sev - 1];
+  const [c1, c2, c3] = acik ? P.f : ["#E3E7EC", "#A2ABB6", "#7A838E"];
+  const [o1, o2] = acik ? P.o : ["#D5DAE1", "#8C95A1"];
+  const [a1, a2, a3] = P.a, gem = P.g, w = acik ? P.w : 3, rO = R - w;
+  const nok = (n, r, rad, fill, cls) => Array.from({length: n}, (_, k) => { const a = (360 / n * k + 22.5) * Math.PI / 180;
+    return `<circle ${cls ? `class="${cls}" style="animation-delay:${(k * .27).toFixed(2)}s"` : ""} cx="${(C + r * Math.sin(a)).toFixed(2)}" cy="${(C - r * Math.cos(a)).toFixed(2)}" r="${rad}" fill="${fill}" stroke="#fff" stroke-opacity=".75" stroke-width=".5"/>`; }).join("");
+  const og = `fill="url(#${id}o)" stroke="${a3}" stroke-width=".7" stroke-linejoin="round"`;
+  const yp = (a, len, wid, base, tilt) => `<g transform="rotate(${a} ${C} ${C})"><path transform="rotate(${tilt} ${C} ${C - base})" d="M${C} ${C - base} C${C + wid} ${C - base - len * .3} ${C + wid} ${C - base - len * .72} ${C} ${C - base - len} C${C - wid} ${C - base - len * .72} ${C - wid} ${C - base - len * .3} ${C} ${C - base}Z" ${og}/><path transform="rotate(${tilt} ${C} ${C - base})" d="M${C} ${C - base - 1} L${C} ${C - base - len + 3}" stroke="${a3}" stroke-opacity=".5" stroke-width=".5"/></g>`;
+  const dis = (n, off, r0, r1, g) => Array.from({length: n}, (_, k) => `<path transform="rotate(${(360 / n * k + off).toFixed(2)} ${C} ${C})" d="M${C - g} ${C - r0} L${C} ${C - r1} L${C + g} ${C - r0}Z" ${og}/>`).join("");
   const alev = (a, o, d) => `<g transform="rotate(${a} ${C} ${C})"><path class="alev" style="animation-delay:${d}s" d="M${C - 6 * o} ${C - 22} C${C - 10 * o} ${C - 30 * o} ${C - 3 * o} ${C - 33 * o} ${C} ${C - 41 * o} C${C + 3 * o} ${C - 33 * o} ${C + 10 * o} ${C - 30 * o} ${C + 6 * o} ${C - 22}Z" fill="#FF7A1A"/><path class="alev" style="animation-delay:${(d + .15).toFixed(2)}s" d="M${C - 3 * o} ${C - 22} C${C - 5 * o} ${C - 27 * o} ${C - 1 * o} ${C - 29 * o} ${C} ${C - 34 * o} C${C + 1 * o} ${C - 29 * o} ${C + 5 * o} ${C - 27 * o} ${C + 3 * o} ${C - 22}Z" fill="#FFE066"/></g>`;
-  const kron = `<path d="M24.5 7.5 L26 -1 L29.6 3.6 L32 -4.5 L34.4 3.6 L38 -1 L39.5 7.5Z" fill="url(#${id})" stroke="${c3}" stroke-width=".8" stroke-linejoin="round"/><circle class="gm" cx="32" cy="2.6" r="2.1" fill="${sev === 5 ? "#6FD3FF" : gem}" stroke="#fff" stroke-opacity=".85" stroke-width=".6"/>`;
+  const kron = `<path d="M24.5 7.5 L26 -1 L29.6 3.6 L32 -4.5 L34.4 3.6 L38 -1 L39.5 7.5Z" fill="url(#${id})" stroke="${c3}" stroke-width=".8" stroke-linejoin="round"/><circle class="gm" cx="32" cy="2.6" r="2.1" fill="${sev === 15 ? "#6FD3FF" : gem}" stroke="#fff" stroke-opacity=".85" stroke-width=".6"/>`;
+  const yildiz = Array.from({length: 10}, (_, k) => { const r = k % 2 ? 3 : 7.2, a = k * 36 * Math.PI / 180; return (C + r * Math.sin(a)).toFixed(1) + "," + (58.5 - r * Math.cos(a)).toFixed(1); }).join(" ");
+  const AL = {
+    elmas: `<path d="M32 52 L37.5 57.5 L32 65 L26.5 57.5Z" fill="${gem}" stroke="${c3}" stroke-width=".9" stroke-linejoin="round"/><path d="M32 52 V65 M26.5 57.5 H37.5" stroke="#fff" stroke-opacity=".6" stroke-width=".6"/>`,
+    kalp: `<path d="M32 65 C23 58.5 24 51.5 29 51.5 C30.8 51.5 32 52.8 32 54 C32 52.8 33.2 51.5 35 51.5 C40 51.5 41 58.5 32 65Z" fill="${gem}" stroke="${c3}" stroke-width=".9" stroke-linejoin="round"/>`,
+    yildiz: `<polygon points="${yildiz}" fill="${gem}" stroke="${c3}" stroke-width=".9" stroke-linejoin="round"/>`,
+    hex: `<path d="M32 51.5 L37.5 54.7 V61 L32 64.5 L26.5 61 V54.7Z" fill="${gem}" stroke="${c3}" stroke-width=".9" stroke-linejoin="round"/><path d="M32 51.5 V64.5" stroke="#fff" stroke-opacity=".5" stroke-width=".6"/>`,
+    inci: `<circle cx="32" cy="58" r="4.8" fill="url(#${id}p)" stroke="${c3}" stroke-width=".9"/>`
+  };
   let arka = "", on = "", vb = [0, 0, 64, 64], cls = "";
-  if (acik && sev === 3) cls = "rz3";
-  if (acik && sev === 4) { vb = [-3, -7, 70, 72]; cls = "rz4"; arka = dis(8, 22.5, R - 3, 33, 4.6); on = nok(8, R - w / 2, 1.9, "gm") + kron; }
-  if (acik && sev === 5) {
-    vb = [-8, -16, 80, 84]; cls = "rz5";
-    arka = [[-72, .8, .1], [-46, .95, .3], [-20, 1.05, 0], [20, 1.05, .45], [46, .95, .2], [72, .8, .35]].map(x => alev(...x)).join("") +
-      [28, 52, 76, 100, 124, 148].map(a => yaprak(a, 20)).join("") + [-28, -52, -76, -100, -124, -148].map(a => yaprak(a, -20)).join("");
-    on = nok(8, R - w / 2, 2.1, "gm") + kron +
-      `<circle class="kor" cx="12" cy="4" r="1.3" fill="#FFD36B"/><circle class="kor k2" cx="52" cy="2" r="1.1" fill="#FF9A2E"/><circle class="kor k3" cx="32" cy="-12" r="1.2" fill="#FFE066"/>`;
+  if (acik) {
+    vb = sev === 15 ? [-12, -20, 88, 94] : sev >= 4 ? [-9, -15, 82, 86] : sev >= 2 ? [-5, -5, 74, 76] : [0, 0, 64, 66];
+    const kan = (L, sc, tilt) => { const A = [52, 66, 80, 94, 108], l = [11, 15, 18, 17, 13];
+      return A.map((a, i) => yp(a, l[i] * sc, 4.6, 20, -tilt)).join("") + A.map((a, i) => yp(-a, l[i] * sc, 4.6, 20, tilt)).join(""); };
+    const yarasa = `<path ${og} d="M45 27 C50 17 59 10 71 7 C66 13 67 18 69 23 C65 23 63 27 63 31 C60 30 57 32 56 36 C52 35 49 38 47 42Z"/><path ${og} transform="translate(64 0) scale(-1 1)" d="M45 27 C50 17 59 10 71 7 C66 13 67 18 69 23 C65 23 63 27 63 31 C60 30 57 32 56 36 C52 35 49 38 47 42Z"/>`;
+    if (P.alev === 2) arka += [-40, -18, 18, 40].map((a, i) => alev(a, 1.02, i * .13)).join("");
+    if (P.alev === 1) arka += [-28, 0, 28].map((a, i) => alev(a, .78, i * .2)).join("");
+    switch (P.orn) {
+      case "petal4": arka += [-50, -17, 17, 50].map(a => yp(a, 10, 4.2, 21, 0)).join(""); break;
+      case "yaprak3": arka += [40, 68, 96].map(a => yp(a, 12, 4, 21, 20)).join("") + [-40, -68, -96].map(a => yp(a, 12, 4, 21, -20)).join(""); break;
+      case "yaprak": { const n = sev === 4 ? 6 : 7, L = sev === 4 ? 15 : 17, A = Array.from({length: n}, (_, k) => 28 + k * (118 / (n - 1)));
+        arka += A.map(a => yp(a, L, 4.8, 21, 22)).join("") + A.map(a => yp(-a, L, 4.8, 21, -22)).join(""); break; }
+      case "petal": { const wd = sev === 7 ? 4.6 : 6;
+        arka += [-66, -44, -22, 0, 22, 44, 66].map(a => yp(a, 14 - Math.abs(a) / 12 + (sev === 7 ? 3 : 0), wd, 21, 0)).join("") + [-150, 150, 180].map(a => yp(a, 9, 5, 21, 0)).join(""); break; }
+      case "kanat": arka += kan(0, sev === 8 ? .75 : sev === 15 ? 1.18 : 1, 10); break;
+      case "yarasa": arka += yarasa; break;
+      case "kar": arka += dis(6, 0, 20, 41, 3.4) + dis(6, 30, 20, 34, 3); break;
+      case "kilic": arka += [40, -40].map(a => `<g transform="rotate(${a} ${C} ${C})"><rect x="${C - 1.5}" y="-8" width="3" height="32" rx="1.2" fill="#EEF2F8" stroke="${a3}" stroke-width=".7"/><rect x="${C - 5.5}" y="22" width="11" height="2.8" rx="1" ${og}/></g>`).join("") +
+        `<path ${og} d="M23 50 H41 V58 C41 63 36 66 32 68 C28 66 23 63 23 58Z"/>`; break;
+    }
+    if (sev >= 3) on += nok(8, R - w / 2, sev >= 10 ? 2.1 : 1.8, gem, "gm"); else if (sev === 2) on += nok(8, R - w / 2, .9, "#FFFFFF");
+    if (P.ust === "tac") on += kron;
+    on += AL[P.alt] || "";
+    if (sev === 15) on += `<circle class="kor" cx="12" cy="4" r="1.3" fill="#FFD36B"/><circle class="kor k2" cx="52" cy="2" r="1.1" fill="#FF9A2E"/><circle class="kor k3" cx="32" cy="-12" r="1.2" fill="#FFE066"/>`;
+    cls = sev === 15 ? "rz5" : sev >= 10 ? "rzg rzp" : sev >= 4 ? "rzg" : "";
   }
-  if (acik && sev === 3) on = nok(8, R - w / 2, 1.9, "gm");
-  if (acik && sev === 2) on = nok(8, R - w / 2, 0.9);
-  const sim = `<g transform="translate(0 2)" fill="${acik ? "#FFFFFF" : c3}" fill-opacity="${acik ? ".9" : "1"}" stroke="${o2}" stroke-opacity=".7" stroke-width=".7">${ROZ_SIM[sev - 1]}</g>`;
+  const sim = `<g transform="translate(0 2)" fill="${acik ? "#FFFFFF" : c3}" fill-opacity="${acik ? ".9" : "1"}" stroke="${o2}" stroke-opacity=".7" stroke-width=".7">${ROZ_SIM[Math.floor((sev - 1) / 3)]}</g>`;
   const h = Math.round(boy * vb[3] / vb[2]);
-  return `<svg${cls ? ` class="${cls}"` : ""} viewBox="${vb.join(" ")}" width="${boy}" height="${h}" aria-hidden="true" style="stroke:none;fill:none"><defs>
+  return `<svg${cls ? ` class="${cls}"` : ""} viewBox="${vb.join(" ")}" width="${boy}" height="${h}" aria-hidden="true" style="stroke:none;fill:none;--gl:${c2}"><defs>
     <linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset=".55" stop-color="${c2}"/><stop offset="1" stop-color="${c3}"/></linearGradient>
+    <linearGradient id="${id}o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a1}"/><stop offset=".55" stop-color="${a2}"/><stop offset="1" stop-color="${a3}"/></linearGradient>
     <radialGradient id="${id}f" cx=".36" cy=".28" r=".9"><stop offset="0" stop-color="${o1}"/><stop offset="1" stop-color="${o2}"/></radialGradient>
+    <radialGradient id="${id}p" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9D1DC"/></radialGradient>
     <clipPath id="${id}c"><circle cx="${C}" cy="${C}" r="${rO - 1}"/></clipPath></defs>
     ${arka}
     <circle cx="${C}" cy="${C}" r="${R}" fill="url(#${id})" stroke="${c3}" stroke-width="1.3"/>
@@ -255,20 +308,19 @@ function rozetSvg(sev, acik = true, boy = 64) {   // sev: 1-5 (bronz, gümüş, 
     <circle cx="${C}" cy="${C}" r="${rO + .3}" fill="${c3}"/>
     <circle cx="${C}" cy="${C}" r="${rO - 1}" fill="url(#${id}f)"/>
     ${sim}
-    <ellipse cx="25" cy="23" rx="10" ry="5.6" fill="#FFFFFF" fill-opacity=".5" transform="rotate(-32 25 23)"/>
-    <ellipse cx="40" cy="42" rx="6" ry="2.6" fill="#FFFFFF" fill-opacity=".18" transform="rotate(-32 40 42)"/>
+    <ellipse cx="25" cy="23" rx="${Math.max(6, rO - 7)}" ry="${Math.max(3.4, (rO - 7) * .56)}" fill="#FFFFFF" fill-opacity=".5" transform="rotate(-32 25 23)"/>
     ${acik ? `<g clip-path="url(#${id}c)"><g transform="rotate(28 ${C} ${C})"><rect class="sw" x="${C - 4.5}" y="${C - 30}" width="9" height="60" fill="#FFFFFF" fill-opacity=".38"/></g></g>` : ""}</svg>`;
 }
 const bas = ad => { const k = String(ad || "").trim().split(/\s+/).filter(Boolean); return ((k[0] || "?")[0] + (k.length > 1 ? k[k.length - 1][0] : "")).toLocaleUpperCase("tr"); };
 function profilBlok(ad, alt, n, foto) {   // isim yanında avatar + sağ altta rozet
   const v = rozetSev(n), c = v ? ROZ_RENK[v - 1] : null;
-  return `<div class="prof"><div class="avatar${v === 5 ? " efs" : ""}" ${c ? `style="--rg:linear-gradient(135deg,${c[0]},${c[1]})"` : ""}>${foto ? `<span class="foto" style="background-image:url('${e(foto)}')"></span>` : `<span>${e(bas(ad))}</span>`}${v ? `<div class="rzk" title="${e(rozetAd(n))}">${rozetSvg(v, true, v === 5 ? 50 : v === 4 ? 40 : 34)}</div>` : ""}</div><div><h2>${e(ad)}</h2><p>${alt}</p></div></div>`;
+  return `<div class="prof"><div class="avatar${v === 15 ? " efs" : ""}" ${c ? `style="--rg:linear-gradient(135deg,${c[0]},${c[1]})"` : ""}>${foto ? `<span class="foto" style="background-image:url('${e(foto)}')"></span>` : `<span>${e(bas(ad))}</span>`}${v ? `<div class="rzk" title="${e(rozetAd(n))}">${rozetSvg(v, true, v >= 14 ? 52 : v >= 4 ? 42 : 34)}</div>` : ""}</div><div><h2>${e(ad)}</h2><p>${alt}</p></div></div>`;
 }
 function rozetKarti(n) {
   const rz = rozetAd(n), sn = sonrakiRozet(n);
   return `<div class="kart"><div class="yildiz">${rz ? "Rozetin: " + e(rz) : "Henüz rozetin yok"}</div>` +
     (sn ? `<small>${e(sn[1])} rozeti için ${sn[0] - n} kitap kaldı</small><progress max="${sn[0]}" value="${n}"></progress>` : "<small>Bütün rozetleri kazandın, tebrikler!</small>") +
-    `<div class="rzgrid">${ROZETLER.map((r, i) => `<div class="${n >= r[0] ? "" : "kil"}${i === 4 ? " b5" : ""}">${rozetSvg(i + 1, n >= r[0], i === 4 ? 66 : 56)}<b>${e(r[1])}</b><small>${r[0]} kitap</small></div>`).join("")}</div></div>`;
+    `<div class="rzgrid">${ROZETLER.map((r, i) => `<div class="${n >= r[0] ? "" : "kil"}${i === 14 ? " b5" : ""}">${rozetSvg(i + 1, n >= r[0], i === 14 ? 64 : 52)}<b>${e(r[1])}</b><small>${r[0]} kitap</small></div>`).join("")}</div></div>`;
 }
 const bugun0 = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
 const tarihe = iso => { const [y, m, g] = String(iso).slice(0, 10).split("-").map(Number); return new Date(y, m - 1, g); };
@@ -448,7 +500,9 @@ async function personelAc() {   // giriş yapıldıktan (veya e-posta onay bağl
       ovs = {sev: 0, sinif: "", no: ""}; ogretmenCiz();
   } catch (h) { ogretmenGiris(h.message === "oturum" ? "Oturum doldu, tekrar girin." : h.message); }
 }
+function navAd() { const n = document.querySelector('nav [data-s="o"] span'); if (n) n.textContent = (TOKEN && ROL === "y") ? "Yönetici" : "Öğretmen"; }
 function ogretmenGiris(mesaj) {
+  navAd();
   const rol0 = localStorage.rol || "o";
   $("#ana").innerHTML = `<div class="kart"><h3 style="margin-top:0">Personel Girişi</h3>
     <select id="rol"><option value="o">Öğretmen</option><option value="y">Yönetici</option></select>
@@ -480,6 +534,7 @@ function ogretmenGiris(mesaj) {
   };
 }
 function ogretmenCiz() {
+  navAd();
   const a = $("#ana"), cik = `<button id="oc" class="b geri2" style="float:right">Çıkış</button>`;
   if (ovs.sev === 0) {
     const sn = {};
@@ -528,6 +583,7 @@ const kopyalar = () => K.flatMap(b => b.tum.map(c => [b, c]));
 const hata = h => bildir(h.message === "oturum" ? "Oturum doldu, tekrar giriş yapın." : "Yapılamadı: " + String(h.message).slice(0, 200));
 const yGit = v => { yv = v; duz = null; yonCiz(); };
 async function yonCiz() {
+  navAd();
   const a = $("#ana"), geri = `<button id="gm" class="geri2">← Yönetici</button>`;
   try {
     if (yv === "menu") {
@@ -906,6 +962,7 @@ const durumChip = b => b.rafta ? `<span class="chip">Rafta${b.adet > 1 ? ` (${b.
   : `<span class="chip o">Rafta yok</span>`;
 
 function ciz() {
+  navAd();
   const a = $("#ana");
   window.onscroll = null;
   if (sek === "o") { if (SIFIRLA) return sifreYeni(a);
