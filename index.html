@@ -39,6 +39,14 @@ h2,h3{margin:18px 0 8px;color:var(--yazi);letter-spacing:-.2px}h2{font-size:22px
 .kart{background:var(--kart);border-radius:var(--r);padding:16px;margin:10px 0;box-shadow:var(--golge)}
 .kitap{display:flex;justify-content:space-between;gap:12px;align-items:center;cursor:pointer;transition:transform .15s,box-shadow .15s}
 .kart.kitap{background:linear-gradient(135deg,#1F3A5F 0%,#2B5086 100%);color:#fff}.kitap b{color:#fff;font-size:16px}.kitap small{display:block;margin-top:2px;color:#BFD0E8}.kart.kitap .chip{background:rgba(255,255,255,.16);color:#fff}.kart.kitap .chip.o{background:#FDEBCB;color:#9A5B00}.kart.kitap .chip.g{background:#FBE0E0;color:#C62828}
+/* Kitap kartı: sağ üst çaprazdan sol alta kayan beyaz parlama */
+.kart.kitap{position:relative;overflow:hidden}
+.kart.kitap>*{position:relative;z-index:1}
+.kart.kitap::after{content:"";position:absolute;z-index:2;pointer-events:none;width:250%;height:250%;left:-75%;top:-75%;background:linear-gradient(to bottom left,transparent 44%,rgba(255,255,255,.38) 50%,transparent 56%);transform:translate(28%,-28%);animation:parla 5s ease-in-out infinite}
+.kart.kitap:nth-child(3n+2)::after{animation-delay:.6s}
+.kart.kitap:nth-child(3n)::after{animation-delay:1.2s}
+@keyframes parla{0%{transform:translate(28%,-28%)}35%,100%{transform:translate(-28%,28%)}}
+@media(prefers-reduced-motion:reduce){.kart.kitap::after{animation:none;display:none}}
 @media(hover:hover){.kitap:hover,.kare:hover{transform:translateY(-2px)}}
 .kitap:active,.kare:active{transform:scale(.985)}
 .chip{font-size:12px;font-weight:700;border-radius:999px;padding:4px 11px;white-space:nowrap;background:var(--okbg);color:var(--ok)}
@@ -562,7 +570,18 @@ function yonKitap(a, geri) {
 function yonKat(a, geri) {
   a.innerHTML = `${geri}<h2 style="margin-top:0">Kategorileri Otomatik Doldur</h2><div class="kart"><p class="soluk" style="margin-top:0">Kitap adına, yazara ve yayınevine bakarak kategori tahmin edilir. Tahmin %100 doğru olmaz; sonradan kitabı düzenleyerek değiştirebilirsiniz.</p>
     <select id="km"><option value="bos">Sadece kategorisi boş, "Diğer" veya listede olmayanlar</option><option value="hepsi">Bütün kitaplar (mevcut kategorileri de değiştirir)</option></select>
-    <button id="kon">Önizle</button></div><div id="kz"></div>`;
+    <button id="kon">Önizle</button></div>
+    <div class="kart"><p class="soluk" style="margin-top:0">Bütün kitapların kategorisini tek seferde kaldırır (hepsi "Diğer / Belirsiz" olur).</p>
+    <button id="ktemiz" class="r">Bütün kategorileri kaldır</button></div><div id="kz"></div>`;
+  $("#ktemiz").onclick = async () => {
+    if (!confirm("Bütün kitapların kategorisi kaldırılacak. Emin misiniz?")) return;
+    $("#ktemiz").disabled = true; $("#ktemiz").textContent = "Kaldırılıyor...";
+    try {
+      const idler = K.flatMap(b => b.tum.map(x => x.id));
+      for (let i = 0; i < idler.length; i += 150) await api("PATCH", `kitaplar?id=in.(${idler.slice(i, i + 150).join(",")})`, {kategori: "Diğer / Belirsiz"});
+      bildir("Bütün kategoriler kaldırıldı."); await yukle(); yGit("katdoldur");
+    } catch (h) { hata(h); yGit("katdoldur"); }
+  };
   $("#kon").onclick = () => {
     const hepsi = $("#km").value === "hepsi", gecerli = new Set(KAT);
     const is = K.filter(b => hepsi || !b.kategori || /^Diğer/.test(b.kategori) || !gecerli.has(b.kategori))
