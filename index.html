@@ -211,38 +211,23 @@ body[data-yz=et] #ana>*:not(#et){display:none!important}
 .geri2::after,.geri::after{content:"";position:absolute;z-index:2;pointer-events:none;width:250%;height:250%;left:-75%;top:-75%;background:linear-gradient(to bottom right,transparent 44%,rgba(255,255,255,.32) 50%,transparent 56%);transform:translate(-28%,-28%);animation:parla 5s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.geri2::after,.geri::after{animation:none;display:none}}
 
-/* ===== Rozete özel profil çerçeveleri (profil + sıralama) ===== */
-.av{position:relative;flex:none;width:46px;height:46px;border-radius:50%;padding:3px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
-.av>span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#1F3A5F,#2B5086);color:#fff;font-weight:800;font-size:14px;letter-spacing:.5px}
-.av>span.foto{background-size:cover;background-position:center;font-size:0}
-.fr{background:none}
-.fr>span{position:relative;z-index:1}
-.fr::before{content:"";position:absolute;inset:0;border-radius:50%;z-index:0;background:linear-gradient(135deg,var(--c1),var(--c2) 55%,var(--c3))}
-.av .halka{position:absolute;left:50%;top:50%;width:176%;height:176%;transform:translate(-50%,-50%);z-index:0;pointer-events:none;overflow:visible;filter:drop-shadow(0 0 6px rgba(255,110,20,.8))}
-.av[data-cr="k"]{margin:18px 14px 18px 18px}
-.sk-ku .av{width:52px;height:52px;margin:6px 14px 6px 8px}
-.sk-ku .av[data-cr="k"]{margin:24px 22px 24px 24px}.sk-ku .av .halka{width:196%;height:196%}
-.fr[data-cr="1"]{box-shadow:0 0 0 1.5px var(--c3),0 2px 8px rgba(0,0,0,.35)}
-.fr[data-cr="2"]{outline:2px dotted var(--c1);outline-offset:3px}
-.fr[data-cr="3"]{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--c2),0 3px 10px rgba(0,0,0,.35)}
-.fr[data-cr="4"]{outline:2px solid var(--c2);outline-offset:2px}.fr[data-cr="4"]::before{background:conic-gradient(var(--c1),var(--c3),var(--c1),var(--c3),var(--c1))}
-.fr[data-cr="5"]{box-shadow:0 0 12px 2px var(--c2)}
-.fr[data-cr="6"]{box-shadow:0 0 10px var(--c2)}.fr[data-cr="6"]::before{background:conic-gradient(var(--c1),var(--c3),var(--c2),var(--c1));animation:don 5s linear infinite}
-.fr[data-cr="7"]{animation:kalp 1.4s ease-in-out infinite alternate}
-.fr[data-cr="8"]{outline:2px dashed var(--c1);outline-offset:3px;box-shadow:0 0 0 1.5px var(--c3)}
-.fr[data-cr="9"]{box-shadow:0 0 12px 2px rgba(255,255,255,.7)}.fr[data-cr="9"]::before{background:linear-gradient(120deg,#fff,#C9D1DC,#fff,#DCE3EC,#fff);background-size:300% 100%;animation:inci 3s linear infinite}
-.fr[data-cr="10"]{outline:2px solid #FFD24A;outline-offset:2px;box-shadow:0 0 14px rgba(255,200,60,.85)}
-.fr[data-cr="11"]{box-shadow:0 0 14px 2px var(--c2)}.fr[data-cr="11"]::before{background:conic-gradient(var(--c1),var(--c3),var(--c2),var(--c1));animation:don 3.5s linear infinite}
-.fr[data-cr="12"]{animation:ates2 1s ease-in-out infinite alternate}
-.fr[data-cr="13"]{outline:2px dashed #CFEAFF;outline-offset:4px;box-shadow:0 0 0 2px #fff,0 0 14px 3px #9CCBEA}
-.fr[data-cr="14"]{outline:2px solid #FFD36B;outline-offset:2px;box-shadow:0 0 16px rgba(176,96,232,.7)}.fr[data-cr="14"]::before{background:conic-gradient(#FFE88A,#7B4BD0,#D19A12,#B060E8,#FFE88A);animation:don 4s linear infinite}
-.fr[data-cr="15"]{outline:2px solid #FFE27A;outline-offset:3px;animation:ates2 1s ease-in-out infinite alternate}.fr[data-cr="15"]::before{background:conic-gradient(#FFE27A,#FF8A1A,#B8300A,#FF4D4D,#FFE27A);animation:don 2.5s linear infinite}
-.fr[data-cr="k"]::before{background:conic-gradient(#FFE27A,#FF8A1A,#B8300A,#FF8A1A,#FFE27A)}
-@keyframes don{to{transform:rotate(360deg)}}
-@keyframes kalp{from{box-shadow:0 0 4px 0 var(--c2)}to{box-shadow:0 0 16px 4px var(--c2)}}
-@keyframes inci{to{background-position:-300% 0}}
-@keyframes ates2{from{box-shadow:0 0 6px 1px #FF8A1A,0 0 14px 2px rgba(255,80,0,.5)}to{box-shadow:0 0 14px 3px #FFC23A,0 0 26px 6px rgba(255,80,0,.7)}}
-@media(prefers-reduced-motion:reduce){.fr,.fr::before{animation:none!important}}
+/* ===== Ayet bandı: yavaş parlama (diğerlerinden 2 kat yavaş) ===== */
+#soz{overflow:hidden}
+#soz::after{content:"";position:absolute;z-index:2;pointer-events:none;width:250%;height:250%;left:-75%;top:-75%;background:linear-gradient(to bottom right,transparent 44%,rgba(255,255,255,.28) 50%,transparent 56%);transform:translate(-28%,-28%);animation:parla 11s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){#soz::after{animation:none;display:none}}
+
+/* ===== Rozete özel süslü çerçeve: rozet üstte, fotoğraf ortada ===== */
+.fx{--b:104px;position:relative;flex:none;width:var(--b);height:calc(var(--b)*.8)}
+.fx .fcv{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.fx .ph{position:absolute;left:50%;top:50%;width:calc(var(--b)*.4);height:calc(var(--b)*.4);transform:translate(-50%,-50%);border-radius:50%;z-index:1;display:grid;place-items:center;background:linear-gradient(135deg,#1F3A5F,#2B5086) center/cover;color:#fff;font-weight:800;font-size:calc(var(--b)*.13);letter-spacing:.5px;overflow:hidden}
+.fx .ph.foto{font-size:0}
+.fx .fbd{position:absolute;left:50%;top:16.5%;transform:translate(-50%,-62%);z-index:2;line-height:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))}
+.fx .fbd svg{width:calc(var(--b)*var(--bw,.34));height:auto;max-width:none}
+.sk .fx{--b:92px;margin:-4px 0 -4px -4px}.sk:has(.fx){gap:8px;padding-top:10px;padding-bottom:10px}
+.sk-ku .fx{--b:112px;margin:2px 6px 2px 0}
+.prof .fx{--b:156px;margin:0 6px 0 0}
+.yorum.yc{display:flex;gap:10px;align-items:flex-start}.yorum.yc .fx{--b:78px;margin-top:2px}.yorum.yc .yg{flex:1;min-width:0}
+@media(min-width:700px){.sk .fx{--b:104px}}
 .rzgrid .tikla,.ku-kutu.tikla{cursor:pointer}
 .rzgrid .tikla{border-radius:12px;padding:4px 2px;transition:transform .12s}.rzgrid .tikla:active{transform:scale(.94)}
 .rzgrid .sec{box-shadow:0 0 0 2px var(--vurgu);background:rgba(201,162,39,.14)}
@@ -315,7 +300,7 @@ const ROZ_SIM = [
 ];
 let RZS = 0;
 const rozetSev = n => ROZETLER.filter(r => n >= r[0]).length;
-function rozetSvg(sev, acik = true, boy = 64) {   // sev: 1-15 — parlak küre + oyun tarzı süslü çerçeve
+function rozetSvg(sev, acik = true, boy = 64, ci = false) {   // ci: çerçeve modu (süsler + halka, ortası boş)   // sev: 1-15 — parlak küre + oyun tarzı süslü çerçeve
   const id = "rz" + (++RZS), C = 32, R = 25, P = ROZP[sev - 1];
   const [c1, c2, c3] = acik ? P.f : ["#E3E7EC", "#A2ABB6", "#7A838E"];
   const [o1, o2] = acik ? P.o : ["#D5DAE1", "#8C95A1"];
@@ -357,14 +342,14 @@ function rozetSvg(sev, acik = true, boy = 64) {   // sev: 1-15 — parlak küre 
         `<path ${og} d="M23 50 H41 V58 C41 63 36 66 32 68 C28 66 23 63 23 58Z"/>`; break;
     }
     if (sev >= 3) on += nok(8, R - w / 2, sev >= 10 ? 2.1 : 1.8, gem, "gm"); else if (sev === 2) on += nok(8, R - w / 2, .9, "#FFFFFF");
-    if (P.ust === "tac") on += kron;
+    if (P.ust === "tac" && !ci) on += kron;
     on += AL[P.alt] || "";
     if (sev === 15) on += `<circle class="kor" cx="12" cy="4" r="1.3" fill="#FFD36B"/><circle class="kor k2" cx="52" cy="2" r="1.1" fill="#FF9A2E"/><circle class="kor k3" cx="32" cy="-12" r="1.2" fill="#FFE066"/>`;
     cls = sev === 15 ? "rz5" : sev >= 10 ? "rzg rzp" : sev >= 4 ? "rzg" : "";
   }
   const sim = `<g transform="translate(0 2)" fill="${acik ? "#FFFFFF" : c3}" fill-opacity="${acik ? ".9" : "1"}" stroke="${o2}" stroke-opacity=".7" stroke-width=".7">${ROZ_SIM[Math.floor((sev - 1) / 3)]}</g>`;
   const h = Math.round(boy * vb[3] / vb[2]);
-  return `<svg${cls ? ` class="${cls}"` : ""} viewBox="${vb.join(" ")}" width="${boy}" height="${h}" aria-hidden="true" style="stroke:none;fill:none;--gl:${c2}"><defs>
+  const kok = `<defs>
     <linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset=".55" stop-color="${c2}"/><stop offset="1" stop-color="${c3}"/></linearGradient>
     <linearGradient id="${id}o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a1}"/><stop offset=".55" stop-color="${a2}"/><stop offset="1" stop-color="${a3}"/></linearGradient>
     <radialGradient id="${id}f" cx=".36" cy=".28" r=".9"><stop offset="0" stop-color="${o1}"/><stop offset="1" stop-color="${o2}"/></radialGradient>
@@ -376,9 +361,10 @@ function rozetSvg(sev, acik = true, boy = 64) {   // sev: 1-15 — parlak küre 
     ${on}
     <circle cx="${C}" cy="${C}" r="${rO + .3}" fill="${c3}"/>
     <circle cx="${C}" cy="${C}" r="${rO - 1}" fill="url(#${id}f)"/>
-    ${sim}
-    <ellipse cx="25" cy="23" rx="${Math.max(6, rO - 7)}" ry="${Math.max(3.4, (rO - 7) * .56)}" fill="#FFFFFF" fill-opacity=".5" transform="rotate(-32 25 23)"/>
-    ${acik ? `<g clip-path="url(#${id}c)"><g transform="rotate(28 ${C} ${C})"><rect class="sw" x="${C - 4.5}" y="${C - 30}" width="9" height="60" fill="#FFFFFF" fill-opacity=".38"/></g></g>` : ""}</svg>`;
+    ${ci ? "" : sim}
+    ${ci ? "" : `<ellipse cx="25" cy="23" rx="${Math.max(6, rO - 7)}" ry="${Math.max(3.4, (rO - 7) * .56)}" fill="#FFFFFF" fill-opacity=".5" transform="rotate(-32 25 23)"/>`}
+    ${acik && !ci ? `<g clip-path="url(#${id}c)"><g transform="rotate(28 ${C} ${C})"><rect class="sw" x="${C - 4.5}" y="${C - 30}" width="9" height="60" fill="#FFFFFF" fill-opacity=".38"/></g></g>` : ""}`;
+  return ci ? kok : `<svg${cls ? ` class="${cls}"` : ""} viewBox="${vb.join(" ")}" width="${boy}" height="${h}" aria-hidden="true" style="stroke:none;fill:none;--gl:${c2}">${kok}</svg>`;
 }
 function alevHalkasi(id, R0, N) {   // merkezde (32,32), R0 yarıçaplı daire etrafında saat yönünde savrulan alev dilleri
   const C = 32, v = k => .78 + .3 * Math.abs(Math.sin(k * 2.39 + .7));
@@ -416,20 +402,49 @@ const bas = ad => { const k = String(ad || "").trim().split(/\s+/).filter(Boolea
 // ---- Rozet seçimi ve rozete özel çerçeve ----
 const KSEC = "kurucuRozet";
 const noEs = (x, y) => String(x ?? "").trim() === String(y ?? "").trim();
+const norm = t => String(t ?? "").trim().toLocaleLowerCase("tr");
+let PROFIL = {};   // norm(görünen ad) -> {rozet}: sıralamada kurucu satırını tanımak için
+const FOTO = {};   // norm(görünen ad) -> profil resmi (sıralama satırları için tembel yüklenir)
 const kurucuSunucu = no => KURUCULAR.find(x => noEs(x.numara, no));
-function kurucuSecim(no) {   // kurucunun seçtiği rozet: "k" (Kurucu) ya da 1-15
-  let sc = (kurucuSunucu(no) || {}).rozet;
+const kurucuDeger = v => { const n = Number(v); return n >= 1 && n <= 15 ? n : "k"; };   // "k" = Kurucu rozeti
+function kurucuSecim(no, sunucu) {   // kurucunun seçtiği rozet: "k" ya da 1-15
+  let sc = sunucu !== undefined ? sunucu : (kurucuSunucu(no) || {}).rozet;
   try { const y = JSON.parse(localStorage[KSEC] || "null"); if (y && noEs(y.no, no)) sc = y.s; } catch (h) {}
-  const n = Number(sc);
-  return n >= 1 && n <= 15 ? n : "k";
+  return kurucuDeger(sc);
 }
 const gorunenRozet = (no, n) => kurucuMu(no) ? kurucuSecim(no) : rozetSev(n);   // 0 = rozet yok
 const rozetAdi = g => g === "k" ? "Kurucu" : g ? ROZETLER[g - 1][1] : "";
 const rozetIkon = (g, boy) => g === "k" ? kurucuSvg(boy) : g ? rozetSvg(g, true, boy) : "";
-const crStil = g => { const c = g === "k" ? ["#FFE27A", "#FF8A1A", "#B8300A"] : g ? ROZ_RENK[g - 1] : ["#D5DAE1", "#A2ABB6", "#7A838E"]; return `--c1:${c[0]};--c2:${c[1]};--c3:${c[2]}`; };
-function sirAvatar(ad, foto, g) {   // sıralama satırı avatarı: profil resmi + rozete özel çerçeve
-  const ku = g === "k";
-  return `<div class="av fr" data-cr="${g || 0}" style="${crStil(g)}">${ku ? kurucuSvg(84, true) : ""}<span${foto ? ` class="foto" style="background-image:url('${e(foto)}')"` : ""}>${foto ? "" : e(bas(ad))}</span></div>`;
+function kurucuSatiri(o) {   // sıralama satırı kurucuya mı ait?
+  const n = norm(o.gorunen), k = kuruculer().find(x => norm(x.ad) === n), p = PROFIL[n];
+  return k || p ? {no: k ? k.numara : o.numara, rozet: p ? p.rozet : undefined} : null;
+}
+const siralamaRozeti = o => { const k = kurucuSatiri(o); return k ? kurucuSecim(k.no, k.rozet) : rozetSev(o.kitap); };
+
+function cerceveSvg(g) {   // viewBox -20 -6 140 112 • halkanın merkezi (50,50) • fotoğraf yarıçapı 28
+  const k = g === "k", sev = k ? 15 : g, id = "cf" + (++RZS);
+  let t = "";
+  if (k) t += `<g transform="translate(50 50) scale(1.25) translate(-32 -32)">${alevHalkasi(id, 30, 14)}</g>`;   // alev halkası
+  if (sev) t += `<g transform="translate(50 50) scale(1.5) translate(-32 -32)">${rozetSvg(sev, true, 64, true)}</g>`;
+  else t += `<defs><linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9EDF2"/><stop offset=".55" stop-color="#A2ABB6"/><stop offset="1" stop-color="#6E7783"/></linearGradient></defs>` +
+    `<circle cx="50" cy="50" r="33" fill="none" stroke="url(#${id}g)" stroke-width="7"/><circle cx="50" cy="50" r="36.8" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".8"/><circle cx="50" cy="50" r="29.6" fill="none" stroke="#5B6573" stroke-width="1"/>`;
+  const cls = sev === 15 ? "rz5" : sev >= 10 ? "rzg rzp" : sev >= 4 ? "rzg" : "", gl = sev ? ROZP[sev - 1].f[1] : "#A2ABB6";
+  return `<svg class="fcv${cls ? " " + cls : ""}" viewBox="-20 -6 140 112" aria-hidden="true" style="stroke:none;fill:none;--gl:${gl}">${t}</svg>`;
+}
+function fxHtml(ad, foto, g, ek) {   // fotoğraf + süslü çerçeve + üstte rozet
+  const bw = g === "k" ? .36 : g >= 14 ? .46 : g >= 4 ? .38 : .32;
+  return `<div class="fx" data-cr="${g || 0}"${ek || ""}>${cerceveSvg(g)}<span class="ph${foto ? " foto" : ""}"${foto ? ` style="background-image:url('${e(foto)}')"` : ""}>${foto ? "" : e(bas(ad))}</span>${g ? `<div class="fbd" style="--bw:${bw}" title="${e(rozetAdi(g))}">${rozetIkon(g, 64)}</div>` : ""}</div>`;
+}
+const sirAvatar = (ad, foto, g, tembel = true) => fxHtml(ad, foto, g, tembel ? ` data-gr="${e(ad)}"` : "");
+async function fotoDoldur(kok) {   // sıralamadaki satırların resimlerini yalnızca görünenler için çeker
+  const el = [...kok.querySelectorAll(".fx[data-gr]")];
+  const yok = [...new Set(el.map(x => x.dataset.gr))].filter(n => !(norm(n) in FOTO));
+  if (yok.length) {
+    try { (await rpc("profil_fotolari", {p_isimler: yok})).forEach(r => { FOTO[norm(r.gorunen)] = r.foto || ""; }); } catch (h) {}
+    yok.forEach(n => { FOTO[norm(n)] ??= ""; });
+  }
+  el.forEach(x => { const f = FOTO[norm(x.dataset.gr)], ph = x.querySelector(".ph");
+    if (f && ph && !ph.classList.contains("foto")) { ph.classList.add("foto"); ph.style.backgroundImage = `url('${f}')`; ph.textContent = ""; } });
 }
 async function kurucuRozetSec(sc) {
   try { localStorage[KSEC] = JSON.stringify({no: OGRC.numara, s: sc}); } catch (h) {}
@@ -437,9 +452,9 @@ async function kurucuRozetSec(sc) {
   ogrenciCiz();
   try { await rpc("rozet_sec", {p_no: OGRC.numara, p_ad: OGRC.ad, p_rozet: String(sc)}); } catch (h) {}   // sunucuda varsa herkes görür
 }
-function profilBlok(ad, alt, n, foto, no) {   // isim yanında avatar + sağ altta rozet (kurucu "Kurucu" seçiliyse alev halkası)
-  n = etkinKitap(no, n); const ku = kurucuMu(no), g = gorunenRozet(no, n), halka = g === "k";
-  return `<div class="prof"><div class="avatar fr${halka ? " kurucu" : g === 15 ? " efs" : ""}" data-cr="${g || 0}" style="${crStil(g)}">${halka ? kurucuSvg(120, true) : ""}${foto ? `<span class="foto" style="background-image:url('${e(foto)}')"></span>` : `<span>${e(bas(ad))}</span>`}${g && !halka ? `<div class="rzk" title="${e(rozetAdi(g))}">${rozetSvg(g, true, g >= 14 ? 52 : g >= 4 ? 42 : 34)}</div>` : ""}</div><div><h2>${e(ad)}</h2>${ku ? '<div class="ku-etiket">KURUCU</div>' : ""}<p>${alt}</p></div></div>`;
+function profilBlok(ad, alt, n, foto, no) {   // isim yanında süslü çerçeveli avatar, rozet çerçevenin üstünde
+  n = etkinKitap(no, n); const ku = kurucuMu(no), g = gorunenRozet(no, n);
+  return `<div class="prof">${fxHtml(ad, foto, g)}<div><h2>${e(ad)}</h2>${ku ? '<div class="ku-etiket">KURUCU</div>' : ""}<p>${alt}</p></div></div>`;
 }
 function rozetKarti(n, no) {
   n = etkinKitap(no, n); const ku = kurucuMu(no), g = ku ? kurucuSecim(no) : 0, rz = ku ? rozetAdi(g) : rozetAd(n), sn = sonrakiRozet(n);
@@ -1002,7 +1017,7 @@ async function ogrenciOturum(no, ad, sinif, kayit) {
 }
 function kurucuSirasi() {   // "Okuyanlar" sıralamasının en üstünde herkese görünen kurucu kartı (seçtiği rozet ve çerçeveyle)
   return kuruculer().map(k => { const srv = kurucuSunucu(k.numara) || {}, g = kurucuSecim(k.numara);
-    return `<div class="sk-ku">${sirAvatar(k.ad, srv.foto || k.foto, g)}<div class="ort"><b>${e(k.ad)}<span class="mini" title="${e(rozetAdi(g))}">${rozetIkon(g, 22)}</span></b><span class="ku-etiket">KURUCU</span><small>${k.sinif ? e(k.sinif) + " • " : ""}Kütüphane uygulamasının kurucusu</small></div></div>`; }).join("");
+    return `<div class="sk-ku">${sirAvatar(k.ad, srv.foto || k.foto, g, false)}<div class="ort"><b>${e(k.ad)}</b><span class="ku-etiket">KURUCU</span><small>${k.sinif ? e(k.sinif) + " • " : ""}Kütüphane uygulamasının kurucusu</small></div></div>`; }).join("");
 }
 function ogrenciCiz(mesaj) {
   const a = $("#ana");
@@ -1034,8 +1049,8 @@ async function profilFotoKur(a) {   // tek "Ekle" tuşu: resmi seçince yönetic
   kutu.innerHTML = `<button id="pfe" style="width:auto;padding:10px 28px;margin:0">Ekle</button><small id="pfd" class="soluk" style="margin-left:10px"></small><input id="pfd2" type="file" accept="image/*" hidden>`;
   const hedef = a.querySelector(".ozet"); if (hedef) hedef.after(kutu); else a.appendChild(kutu);
   const goster = d => {
-    if (!d) return; const sp = a.querySelector(".avatar>span");
-    if (d.foto && sp) { sp.className = "foto"; sp.style.backgroundImage = `url('${d.foto}')`; sp.textContent = ""; }
+    if (!d) return; const sp = a.querySelector(".fx .ph");
+    if (d.foto && sp) { sp.className = "ph foto"; sp.style.backgroundImage = `url('${d.foto}')`; sp.textContent = ""; }
     $("#pfd").textContent = d.bekleyen ? "Onay bekliyor" : "";
   };
   try { goster(await rpc("profil_durum", {p_no: OGRC.numara, p_ad: OGRC.ad})); } catch (h) {}
@@ -1055,11 +1070,11 @@ async function gonder(yol, govde, temsil) {
 
 async function yukle() {
   try {
-    const [k, p, y, s, z, d, og, sn, kl] = await Promise.all([
+    const [k, p, y, s, z, d, og, sn, kl, pr] = await Promise.all([
       get("kitaplar?select=id,baslik,yazar,kategori,ozet,kapak,durum,odunc_tarih,odunc_sayisi,sayfa,yayinevi,ana_id&order=baslik,id"), get("puanlar?select=kitap_id,puan&order=id"),
       get("yorumlar?select=kitap_id,puan&onayli=eq.true&puan=not.is.null&order=id"),
       get("siralar?select=kitap_id&onayli=eq.true&order=id"), get("sozler?select=metin&order=id"),
-      get("duyurular?select=*&order=id.desc"), gonder("rpc/ogrenci_siralamasi", {}, true).catch(() => []), gonder("rpc/sinif_siralamasi", {}, true).catch(() => []), gonder("rpc/kurucu_listesi", {}, true).catch(() => [])]);
+      get("duyurular?select=*&order=id.desc"), gonder("rpc/ogrenci_siralamasi", {}, true).catch(() => []), gonder("rpc/sinif_siralamasi", {}, true).catch(() => []), gonder("rpc/kurucu_listesi", {}, true).catch(() => []), gonder("rpc/ogrenci_profilleri", {}, true).catch(() => [])]);
     const ana = {}, m = {}, pu = {}, yp = {}, sr = {};
     k.forEach(x => ana[x.id] = x.ana_id || x.id);
     const asil = k.filter(x => !x.ana_id);
@@ -1083,6 +1098,7 @@ async function yukle() {
       b.demir = b.tum.map(c => c.demirbas).filter(Boolean);
     });
     K = asil; D = d; OG = og || []; SN = sn || []; KURUCULAR = Array.isArray(kl) ? kl : [];
+    PROFIL = {}; (Array.isArray(pr) ? pr : []).forEach(x => { PROFIL[norm(x.gorunen)] = x; });
     if (TOKEN && ROL === "y") { try { await demirbasYukle(); } catch (h) {} }
     ciz();
   } catch (h) {
@@ -1121,15 +1137,16 @@ function ciz() {
     let s = [];
     if (alt === "okunan") s = K.filter(b => b.okunma).sort((x, y) => y.okunma - x.okunma).map(b => [b.baslik, b.yazar, b.okunma + " kez", b.id]);
     if (alt === "begen") s = K.filter(b => b.skor).sort((x, y) => y.skor - x.skor || (y.oy + y.yo) - (x.oy + x.yo)).map(b => [b.baslik, b.yazar, yildiz(b.skor) + " " + b.skor.toFixed(1), b.id]);
-    if (alt === "ok" && okt === "kitap") s = [...OG].sort((x, y) => y.kitap - x.kitap || y.sayfa - x.sayfa).map(o => [o.gorunen, o.sayfa + " sayfa", o.kitap + " kitap", null, gorunenRozet(o.numara, o.kitap), o]);
-    if (alt === "ok" && okt === "sayfa") s = [...OG].sort((x, y) => y.sayfa - x.sayfa || y.kitap - x.kitap).map(o => [o.gorunen, o.kitap + " kitap", o.sayfa + " sayfa", null, gorunenRozet(o.numara, o.kitap), o]);
+    if (alt === "ok" && okt === "kitap") s = [...OG].sort((x, y) => y.kitap - x.kitap || y.sayfa - x.sayfa).map(o => [o.gorunen, o.sayfa + " sayfa", o.kitap + " kitap", null, siralamaRozeti(o), o]);
+    if (alt === "ok" && okt === "sayfa") s = [...OG].sort((x, y) => y.sayfa - x.sayfa || y.kitap - x.kitap).map(o => [o.gorunen, o.kitap + " kitap", o.sayfa + " sayfa", null, siralamaRozeti(o), o]);
     if (alt === "ok_n") s = [...SN].sort((x, y) => y.kitap - x.kitap || y.sayfa - x.sayfa).map(o => [o.sinif, o.ogrenci + " öğrenci • " + o.sayfa + " sayfa", o.kitap + " kitap"]);
     if (alt === "yeni") s = [...K].sort((x, y) => y.id - x.id).slice(0, 40).map(b => [b.baslik, b.yazar, b.rafta ? "Rafta" : "Rafta yok", b.id]);
     a.innerHTML = `<div class="alt">${sek_.map(([k, t]) => `<button data-a="${k}" class="${k === alt ? "on" : ""}">${t}</button>`).join("")}</div>` +
-      (alt === "ok" ? `<div class="alt ikinci">${[["kitap", "Kitap sayısı"], ["sayfa", "Sayfa sayısı"]].map(([k, t]) => `<button data-t="${k}" class="${k === okt ? "on" : ""}">${t}</button>`).join("")}</div>` + kurucuSirasi() : "") +
-      (s.slice(0, 100).map((r, i) => `<div class="sk${i < 3 ? " s" + (i + 1) : ""}" ${r[3] ? `data-id="${r[3]}" style="cursor:pointer"` : ""}><span class="no">${i + 1}</span>${r[5] ? sirAvatar(r[5].gorunen, r[5].foto || r[5].profil_foto, r[4]) : ""}<span class="ort"><b>${e(r[0])}</b>${r[4] ? `<span class="mini" title="${e(rozetAdi(r[4]))}">${rozetIkon(r[4], 22)}</span>` : ""}<small>${e(r[1])}</small></span><span class="deg">${e(r[2])}</span></div>`).join("") || "<p>Henüz veri yok.</p>");
+      (alt === "ok" ? `<div class="alt ikinci">${[["kitap", "Kitap sayısı"], ["sayfa", "Sayfa sayısı"]].map(([k, t]) => `<button data-t="${k}" class="${k === okt ? "on" : ""}">${t}</button>`).join("")}</div>` : "") +
+      (s.slice(0, 100).map((r, i) => `<div class="sk${i < 3 ? " s" + (i + 1) : ""}" ${r[3] ? `data-id="${r[3]}" style="cursor:pointer"` : ""}><span class="no">${i + 1}</span>${r[5] ? sirAvatar(r[5].gorunen, r[5].foto || r[5].profil_foto, r[4]) : ""}<span class="ort"><b>${e(r[0])}</b><small>${e(r[1])}</small></span><span class="deg">${e(r[2])}</span></div>`).join("") || "<p>Henüz veri yok.</p>");
     a.querySelectorAll("[data-a]").forEach(b => b.onclick = () => { alt = b.dataset.a; ciz(); });
     a.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { okt = b.dataset.t; ciz(); });
+    if (alt === "ok") fotoDoldur(a);
   } else {
     a.innerHTML = D.map(d => `<div class="kart duyuru"><h3>${e(d.baslik)}</h3><small>${tr(d.tarih)}</small><p>${e(d.metin).replace(/\n/g, "<br>")}</p></div>`).join("") || "<p>Şu an duyuru yok.</p>";
   }
@@ -1177,15 +1194,22 @@ async function ac(id) {
     if (Date.now() - (+localStorage.sonYorum || 0) < 30000) return bildir("Lütfen biraz bekleyip tekrar dene.");
     localStorage.sonYorum = Date.now();
     try {
-      await gonder("yorumlar", {kitap_id: id, okuyan: ad, statu: st, yorum: yo, puan: +$("#pu").value || null, onayli: false});
+      const pu = +$("#pu").value || null, duz = () => gonder("yorumlar", {kitap_id: id, okuyan: ad, statu: st, yorum: yo, puan: pu, onayli: false});
+      if (OGRC && st === "Öğrenci") {   // giriş yapmış öğrenci: yorum profiline bağlanır (resim + rozet çerçevesi)
+        try { await rpc("yorum_yap", {p_kitap: id, p_ad: ad, p_statu: st, p_yorum: yo, p_puan: pu, p_no: OGRC.numara, p_ogr_ad: OGRC.ad, p_okunan: OGRC.okunan}); }
+        catch (h) { if (!/yorum_yap|PGRST202|404/i.test(h.message)) throw h; await duz(); }
+      } else await duz();
       $("#ad").value = $("#yo").value = ""; bildir("Yorumun alındı. Yönetici onaylayınca görünecek.");
     } catch (h) { localStorage.sonYorum = 0; bildir("Gönderilemedi: " + h.message); }
   };
   try {
     const y = await get(`yorumlar?select=*&kitap_id=eq.${id}&onayli=eq.true&order=sabit.desc,begeni.desc,id.desc`);
     window.YY = y;
+    const pf = {};
+    if (y.length) { try { (await rpc("yorum_profilleri", {p_idler: y.map(c => c.id)})).forEach(r => { pf[r.yorum_id] = r; }); } catch (h) {} }
     const begenen = JSON.parse(localStorage.begenilen || "[]");
-    $("#yl").innerHTML = y.map(c => `<div class="yorum">${c.sabit ? '<div class="sabit">▲ Sabitlenmiş yorum</div>' : ""}<b>${e(c.okuyan)}</b> [${e(c.statu)}] <span class="yildiz" style="font-size:14px">${c.puan ? yildiz(c.puan) : ""}</span> <small>${tr(c.tarih)}</small><br>${e(c.yorum)}<br><button class="begen ${begenen.includes(c.id) ? "b" : ""}" data-b="${c.id}">♥ ${begenen.includes(c.id) ? "Beğendin" : "Beğen"} · ${c.begeni || 0}</button></div>`).join("") || "Henüz yorum yok. İlk yorumu sen yap!";
+    $("#yl").innerHTML = y.map(c => { const q = pf[c.id] || {}, g = q.rozet ? kurucuDeger(q.rozet) : q.okunan != null ? rozetSev(q.okunan) : 0;
+      return `<div class="yorum yc">${fxHtml(c.okuyan, q.foto, g)}<div class="yg">${c.sabit ? '<div class="sabit">▲ Sabitlenmiş yorum</div>' : ""}<b>${e(c.okuyan)}</b> [${e(c.statu)}] <span class="yildiz" style="font-size:14px">${c.puan ? yildiz(c.puan) : ""}</span> <small>${tr(c.tarih)}</small><br>${e(c.yorum)}<br><button class="begen ${begenen.includes(c.id) ? "b" : ""}" data-b="${c.id}">♥ ${begenen.includes(c.id) ? "Beğendin" : "Beğen"} · ${c.begeni || 0}</button></div></div>`; }).join("") || "Henüz yorum yok. İlk yorumu sen yap!";
     $("#yl").querySelectorAll("[data-b]").forEach(x => x.onclick = async () => {
       const yid = +x.dataset.b, l = JSON.parse(localStorage.begenilen || "[]");
       if (l.includes(yid)) return;
