@@ -68,6 +68,12 @@ h2,h3{margin:18px 0 8px;color:var(--yazi);letter-spacing:-.2px}h2{font-size:22px
 .avatar .halka{position:absolute;left:50%;top:50%;width:192%;height:192%;transform:translate(-50%,-50%);z-index:0;pointer-events:none;overflow:visible;filter:drop-shadow(0 0 6px rgba(255,110,20,.8))}
 .avatar.kurucu .rzk{z-index:2}
 .ku-etiket{display:inline-block;margin:3px 0 1px;padding:2px 10px;border-radius:999px;font:800 11px/1.5 "Segoe UI",Roboto,sans-serif;letter-spacing:1.5px;color:#FFF4B0;background:linear-gradient(135deg,#B8300A,#FF8A1A);box-shadow:0 0 10px rgba(255,110,20,.55)}
+.sk-ku{display:flex;align-items:center;gap:6px;margin:10px 0 14px;padding:8px 16px 8px 8px;border-radius:16px;background:linear-gradient(135deg,#1C0D08 0%,#4A1608 100%);box-shadow:inset 0 0 0 1.5px rgba(255,160,40,.5),0 4px 14px rgba(0,0,0,.25)}
+.sk-ku .kav{position:relative;flex:none;width:52px;height:52px;margin:24px 22px 24px 24px}
+.sk-ku .kav>span{position:absolute;inset:0;z-index:1;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,#2B5086,#12233B);box-shadow:0 0 0 2px #FFD36B}
+.sk-ku .kav svg{position:absolute;left:50%;top:50%;width:196%;height:196%;transform:translate(-50%,-50%);overflow:visible;pointer-events:none;filter:drop-shadow(0 0 6px rgba(255,110,20,.8))}
+.sk-ku .ort{min-width:0}.sk-ku b{display:block;color:#FFD36B;font-size:17px;overflow-wrap:anywhere}.sk-ku small{display:block;margin-top:3px;color:#FFE9C0;line-height:1.35}
+@media print{.sk-ku{display:none}}
 .ku-kutu{display:flex;align-items:center;gap:14px;margin:14px 0 6px;padding:10px 14px;border-radius:16px;background:linear-gradient(135deg,#1C0D08 0%,#4A1608 100%);box-shadow:inset 0 0 0 1.5px rgba(255,160,40,.45)}
 .ku-kutu svg{flex:none;overflow:visible;filter:drop-shadow(0 0 6px rgba(255,110,20,.8))}
 .ku-kutu b{display:block;font-size:18px;color:#FFD36B;letter-spacing:.5px}.ku-kutu small{display:block;margin-top:3px;color:#FFE9C0;line-height:1.4}
@@ -228,8 +234,10 @@ IK.etiket = '<path d="M20 12l-8 8-9-9V4h7l10 8z"/><circle cx="7.5" cy="8.5" r="1
 const ROZETLER = [[1, "İlk Adım"], [3, "Meraklı Okur"], [5, "Kitap Dostu"], [7, "Sayfa Avcısı"], [10, "Kitap Kurdu"], [13, "Satır Gezgini"], [15, "Okuma Aşığı"], [20, "Kütüphane Yıldızı"], [25, "Okuma Ustası"], [30, "Hikâye Bekçisi"], [35, "Bilgelik Kanadı"], [40, "Kitap Şövalyesi"], [45, "Buz Bilgesi"], [50, "Bilge Okur"], [100, "Efsane Okur"]];
 const rozetAd = n => (ROZETLER.filter(r => n >= r[0]).pop() || [0, ""])[1];
 const sonrakiRozet = n => ROZETLER.find(r => n < r[0]);
-const KURUCU = ["1034"];   // Kurucu rozetli öğrenci numaraları
-const kurucuMu = no => KURUCU.includes(String(no ?? "").trim());
+const KURUCU_BILGI = [{numara: "1034", ad: "Ahmet Miraç Geldi", sinif: "10/B"}];   // sunucu listesi gelmese de tanınır
+let KURUCULAR = [];   // veritabanındaki kurucu_listesi() sonucu
+const kuruculer = () => [...KURUCU_BILGI, ...KURUCULAR.filter(k => !KURUCU_BILGI.some(x => x.numara === String(k.numara)))];
+const kurucuMu = no => kuruculer().some(k => String(k.numara) === String(no ?? "").trim());
 const SON_ESIK = ROZETLER[ROZETLER.length - 1][0];
 const etkinKitap = (no, n) => kurucuMu(no) ? Math.max(n, SON_ESIK) : n;   // kurucu: bütün rozetler açık
 const ROZP = [
@@ -919,6 +927,9 @@ async function ogrenciOturum(no, ad, sinif, kayit) {
   if (!o) throw new Error("Numara ve ad eşleşmedi. İlk kez geliyorsan Kaydol'a bas.");
   OGRC = o; localStorage.ogr = JSON.stringify({no, ad});
 }
+function kurucuSirasi() {   // "Okuyanlar" sıralamasının en üstünde herkese görünen kurucu kartı
+  return kuruculer().map(k => `<div class="sk-ku"><div class="kav"><span>${e(bas(k.ad))}</span>${kurucuSvg(84, true)}</div><div class="ort"><b>${e(k.ad)}</b><span class="ku-etiket">KURUCU</span><small>${k.sinif ? e(k.sinif) + " • " : ""}Kütüphane uygulamasının kurucusu</small></div></div>`).join("");
+}
 function ogrenciCiz(mesaj) {
   const a = $("#ana");
   if (OGRC) {
@@ -969,11 +980,11 @@ async function gonder(yol, govde, temsil) {
 
 async function yukle() {
   try {
-    const [k, p, y, s, z, d, og, sn] = await Promise.all([
+    const [k, p, y, s, z, d, og, sn, kl] = await Promise.all([
       get("kitaplar?select=id,baslik,yazar,kategori,ozet,kapak,durum,odunc_tarih,odunc_sayisi,sayfa,yayinevi,ana_id&order=baslik,id"), get("puanlar?select=kitap_id,puan&order=id"),
       get("yorumlar?select=kitap_id,puan&onayli=eq.true&puan=not.is.null&order=id"),
       get("siralar?select=kitap_id&onayli=eq.true&order=id"), get("sozler?select=metin&order=id"),
-      get("duyurular?select=*&order=id.desc"), gonder("rpc/ogrenci_siralamasi", {}, true).catch(() => []), gonder("rpc/sinif_siralamasi", {}, true).catch(() => [])]);
+      get("duyurular?select=*&order=id.desc"), gonder("rpc/ogrenci_siralamasi", {}, true).catch(() => []), gonder("rpc/sinif_siralamasi", {}, true).catch(() => []), gonder("rpc/kurucu_listesi", {}, true).catch(() => [])]);
     const ana = {}, m = {}, pu = {}, yp = {}, sr = {};
     k.forEach(x => ana[x.id] = x.ana_id || x.id);
     const asil = k.filter(x => !x.ana_id);
@@ -996,7 +1007,7 @@ async function yukle() {
       b.sira = sr[b.id] || 0;
       b.demir = b.tum.map(c => c.demirbas).filter(Boolean);
     });
-    K = asil; D = d; OG = og || []; SN = sn || [];
+    K = asil; D = d; OG = og || []; SN = sn || []; KURUCULAR = Array.isArray(kl) ? kl : [];
     if (TOKEN && ROL === "y") { try { await demirbasYukle(); } catch (h) {} }
     ciz();
   } catch (h) {
@@ -1040,7 +1051,7 @@ function ciz() {
     if (alt === "ok_n") s = [...SN].sort((x, y) => y.kitap - x.kitap || y.sayfa - x.sayfa).map(o => [o.sinif, o.ogrenci + " öğrenci • " + o.sayfa + " sayfa", o.kitap + " kitap"]);
     if (alt === "yeni") s = [...K].sort((x, y) => y.id - x.id).slice(0, 40).map(b => [b.baslik, b.yazar, b.rafta ? "Rafta" : "Rafta yok", b.id]);
     a.innerHTML = `<div class="alt">${sek_.map(([k, t]) => `<button data-a="${k}" class="${k === alt ? "on" : ""}">${t}</button>`).join("")}</div>` +
-      (alt === "ok" ? `<div class="alt ikinci">${[["kitap", "Kitap sayısı"], ["sayfa", "Sayfa sayısı"]].map(([k, t]) => `<button data-t="${k}" class="${k === okt ? "on" : ""}">${t}</button>`).join("")}</div>` : "") +
+      (alt === "ok" ? `<div class="alt ikinci">${[["kitap", "Kitap sayısı"], ["sayfa", "Sayfa sayısı"]].map(([k, t]) => `<button data-t="${k}" class="${k === okt ? "on" : ""}">${t}</button>`).join("")}</div>` + kurucuSirasi() : "") +
       (s.slice(0, 100).map((r, i) => `<div class="sk${i < 3 ? " s" + (i + 1) : ""}" ${r[3] ? `data-id="${r[3]}" style="cursor:pointer"` : ""}><span class="no">${i + 1}</span><span class="ort"><b>${e(r[0])}</b>${r[4] ? `<span class="mini" title="${e(r[4])}">${rozetSvg(ROZETLER.findIndex(x => x[1] === r[4]) + 1, true, 22)}</span>` : ""}<small>${e(r[1])}</small></span><span class="deg">${e(r[2])}</span></div>`).join("") || "<p>Henüz veri yok.</p>");
     a.querySelectorAll("[data-a]").forEach(b => b.onclick = () => { alt = b.dataset.a; ciz(); });
     a.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { okt = b.dataset.t; ciz(); });
