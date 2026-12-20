@@ -30,7 +30,7 @@ button,.kitap,.kare,.sira,nav,.alt,.chip,header,#soz{user-select:none;-webkit-us
 input,textarea{user-select:text;-webkit-user-select:text}
 header{background:linear-gradient(135deg,#1F3A5F 0%,#2B5086 100%);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 20px 40px;border-radius:0 0 28px 28px}
 header b{display:block;font-size:17px;font-weight:700;letter-spacing:.2px}header span{display:block;margin-top:2px;font-size:13px;color:#BFD0E8}
-#soz{position:relative;margin:-24px 14px 6px;max-width:980px;background:linear-gradient(135deg,#1F3A5F 0%,#2B5086 100%);border-radius:16px;box-shadow:var(--golge);padding:14px 18px 14px 22px;
+#soz{position:relative;margin:-24px 14px 6px;max-width:980px;background:linear-gradient(135deg,#0F4C5C 0%,#1B7A8C 100%);border-radius:16px;box-shadow:var(--golge);padding:14px 18px 14px 22px;
 font:italic 15px/1.55 Georgia,"Noto Serif",serif;color:#fff}
 #soz::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:4px;background:var(--vurgu)}
 #soz b{display:block;margin-top:4px;font:700 13px "Segoe UI",Roboto,sans-serif;font-style:normal;color:#FFD27A}
@@ -57,9 +57,19 @@ h2,h3{margin:18px 0 8px;color:var(--yazi);letter-spacing:-.2px}h2{font-size:22px
 @keyframes ates{from{filter:drop-shadow(0 0 3px rgba(255,120,20,.55))}to{filter:drop-shadow(0 0 9px rgba(255,150,40,.95))}}
 .avatar.efs{box-shadow:0 0 0 2px rgba(255,140,30,.55),0 0 22px rgba(255,110,10,.65)}
 .avatar>span.foto{background-size:cover;background-position:center;font-size:0}
-.rzgrid .b5 svg{max-width:74px}
+.rzgrid .b5 svg{max-width:80px}
 .rzgrid{align-items:end}
 @media(prefers-reduced-motion:reduce){.alev,.kor,.rz5{animation:none}}
+/* Rozet küre animasyonları */
+.sw{animation:sw 3.2s ease-in-out infinite}
+@keyframes sw{0%{transform:translateX(-34px)}45%,100%{transform:translateX(34px)}}
+.gm{animation:gm 2.2s ease-in-out infinite}
+@keyframes gm{50%{opacity:.4}}
+.rz3{filter:drop-shadow(0 0 3px rgba(255,200,60,.65))}
+.rz4{filter:drop-shadow(0 0 4px rgba(120,190,255,.7));animation:buz 2s ease-in-out infinite alternate}
+@keyframes buz{to{filter:drop-shadow(0 0 8px rgba(170,225,255,.95))}}
+@media(prefers-reduced-motion:reduce){.sw,.gm,.rz4{animation:none}}
+.chip:not(.o):not(.g){box-shadow:0 0 0 1.5px #D4A017}
 /* Lacivert sıralama satırları */
 .sk{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#1F3A5F 0%,#2B5086 100%);color:#fff;border-radius:var(--r);padding:12px 14px;margin:8px 0;box-shadow:var(--golge)}
 .sk>*{position:relative;z-index:1}
@@ -197,7 +207,7 @@ IK.etiket = '<path d="M20 12l-8 8-9-9V4h7l10 8z"/><circle cx="7.5" cy="8.5" r="1
 const ROZETLER = [[1, "İlk Adım"], [5, "Kitap Dostu"], [10, "Kitap Kurdu"], [25, "Okuma Ustası"], [50, "Bilge Okur"]];
 const rozetAd = n => (ROZETLER.filter(r => n >= r[0]).pop() || [0, ""])[1];
 const sonrakiRozet = n => ROZETLER.find(r => n < r[0]);
-const ROZ_RENK = [["#F2B57A", "#B5651F", "#6B3A0C"], ["#F4F7FA", "#9AA6B4", "#4A5563"], ["#FFE88A", "#D19A12", "#7A5200"], ["#8FE3FF", "#2B7BD0", "#0B2F66"], ["#FFD36B", "#E8590C", "#6E1600"]];
+const ROZ_RENK = [["#F2B57A", "#B5651F", "#6B3A0C"], ["#F4F7FA", "#9AA6B4", "#4A5563"], ["#FFE88A", "#D19A12", "#7A5200"], ["#E6EEFF", "#8EA2D6", "#3B4A8A"], ["#FFD36B", "#E8590C", "#6E1600"]];
 const ROZ_SIM = [
   '<path d="M19 23h11c1.7 0 3 1 3 3v15c0-1.8-1.3-3-3-3H19zM45 23H34c-1.7 0-3 1-3 3v15c0-1.8 1.3-3 3-3h11z"/>',
   '<path d="M32 42s-11-6.5-11-14a6 6 0 0 1 11-3.2A6 6 0 0 1 43 28c0 7.5-11 14-11 14z"/>',
@@ -207,35 +217,52 @@ const ROZ_SIM = [
 ];
 let RZS = 0;
 const rozetSev = n => ROZETLER.filter(r => n >= r[0]).length;
-function rozetSvg(sev, acik = true, boy = 64) {   // sev: 1-5 (bronz, gümüş, altın, elmas, efsane)
-  const id = "rz" + (++RZS), [c1, c2, c3] = acik ? ROZ_RENK[sev - 1] : ["#E3E7EC", "#A2ABB6", "#7A838E"];
-  const w = [2.5, 4, 5.5, 6.5, 8][sev - 1], R = 26, ri = R - w, cx = 32, cy = 29;
-  const dis = (n, r0, r1, g, f) => Array.from({length: n}, (_, k) => `<path transform="rotate(${(360 / n * k).toFixed(2)} ${cx} ${cy})" d="M${cx - g} ${cy - r0} L${cx} ${cy - r1} L${cx + g} ${cy - r0}Z" fill="${f}"/>`).join("");
-  const tik = n => Array.from({length: n}, (_, k) => `<path transform="rotate(${(360 / n * k).toFixed(2)} ${cx} ${cy})" d="M${cx} ${cy - R + 0.8} v${Math.min(w - 1.6, 3.2)}" stroke="${c3}" stroke-width="1.5" stroke-linecap="round"/>`).join("");
-  let alt = "", ust = "", vb = "0 0 64 72", cls = "";
-  if (acik && sev >= 4) alt += dis(sev === 4 ? 16 : 12, R - 1, R + (sev === 4 ? 3.2 : 4.6), sev === 4 ? 2.3 : 3.2, c2);
+const ROZ_ORB = [["#F6C48A", "#8A4A12"], ["#D5D9E6", "#5B6378"], ["#FFD24A", "#E27B00"], ["#B9C7F2", "#4A5A9C"], ["#FFE27A", "#E8590C"]];
+const ROZ_GEM = ["#FFD9A8", "#FFFFFF", "#5AA9FF", "#3FD0FF", "#FF4D4D"];
+function rozetSvg(sev, acik = true, boy = 64) {   // sev: 1-5 (bronz, gümüş, altın, elmas, efsane) — parlak küre + metal çerçeve
+  const id = "rz" + (++RZS), C = 32, R = 25;
+  const [c1, c2, c3] = acik ? ROZ_RENK[sev - 1] : ["#E3E7EC", "#A2ABB6", "#7A838E"];
+  const [o1, o2] = acik ? ROZ_ORB[sev - 1] : ["#D5DAE1", "#8C95A1"];
+  const w = acik ? [3, 4.5, 6, 7, 8.5][sev - 1] : 3, rO = R - w, gem = ROZ_GEM[sev - 1];
+  const nok = (n, r, rad, cls) => Array.from({length: n}, (_, k) => { const a = (360 / n * k + 22.5) * Math.PI / 180;
+    return `<circle ${cls ? `class="${cls}" style="animation-delay:${(k * .27).toFixed(2)}s"` : ""} cx="${(C + r * Math.sin(a)).toFixed(2)}" cy="${(C - r * Math.cos(a)).toFixed(2)}" r="${rad}" fill="${sev === 2 ? "#FFFFFF" : gem}" stroke="#fff" stroke-opacity=".75" stroke-width=".5"/>`; }).join("");
+  const dis = (n, off, r0, r1, g) => Array.from({length: n}, (_, k) => `<path transform="rotate(${(360 / n * k + off).toFixed(2)} ${C} ${C})" d="M${C - g} ${C - r0} L${C} ${C - r1} L${C + g} ${C - r0}Z" fill="url(#${id})" stroke="${c3}" stroke-width=".8" stroke-linejoin="round"/>`).join("");
+  const yaprak = (a, s) => `<g transform="rotate(${a} ${C} ${C})"><path transform="rotate(${s} ${C} 9)" d="M${C} 10 C${C + 4.2} 5 ${C + 4.2} -2 ${C} -8 C${C - 4.2} -2 ${C - 4.2} 5 ${C} 10Z" fill="url(#${id})" stroke="${c3}" stroke-width=".7"/><path transform="rotate(${s} ${C} 9)" d="M${C} 9 L${C} -5" stroke="${c3}" stroke-opacity=".55" stroke-width=".6"/></g>`;
+  const alev = (a, o, d) => `<g transform="rotate(${a} ${C} ${C})"><path class="alev" style="animation-delay:${d}s" d="M${C - 6 * o} ${C - 22} C${C - 10 * o} ${C - 30 * o} ${C - 3 * o} ${C - 33 * o} ${C} ${C - 41 * o} C${C + 3 * o} ${C - 33 * o} ${C + 10 * o} ${C - 30 * o} ${C + 6 * o} ${C - 22}Z" fill="#FF7A1A"/><path class="alev" style="animation-delay:${(d + .15).toFixed(2)}s" d="M${C - 3 * o} ${C - 22} C${C - 5 * o} ${C - 27 * o} ${C - 1 * o} ${C - 29 * o} ${C} ${C - 34 * o} C${C + 1 * o} ${C - 29 * o} ${C + 5 * o} ${C - 27 * o} ${C + 3 * o} ${C - 22}Z" fill="#FFE066"/></g>`;
+  const kron = `<path d="M24.5 7.5 L26 -1 L29.6 3.6 L32 -4.5 L34.4 3.6 L38 -1 L39.5 7.5Z" fill="url(#${id})" stroke="${c3}" stroke-width=".8" stroke-linejoin="round"/><circle class="gm" cx="32" cy="2.6" r="2.1" fill="${sev === 5 ? "#6FD3FF" : gem}" stroke="#fff" stroke-opacity=".85" stroke-width=".6"/>`;
+  let arka = "", on = "", vb = [0, 0, 64, 64], cls = "";
+  if (acik && sev === 3) cls = "rz3";
+  if (acik && sev === 4) { vb = [-3, -7, 70, 72]; cls = "rz4"; arka = dis(8, 22.5, R - 3, 33, 4.6); on = nok(8, R - w / 2, 1.9, "gm") + kron; }
   if (acik && sev === 5) {
-    vb = "0 -12 64 84"; cls = ' class="rz5"';
-    const alev = (a, o, d) => `<g transform="rotate(${a} ${cx} ${cy})"><path class="alev" style="animation-delay:${d}s" d="M${cx - 6 * o} ${cy - 22} C${cx - 10 * o} ${cy - 30 * o} ${cx - 3 * o} ${cy - 33 * o} ${cx} ${cy - 41 * o} C${cx + 3 * o} ${cy - 33 * o} ${cx + 10 * o} ${cy - 30 * o} ${cx + 6 * o} ${cy - 22}Z" fill="#FF7A1A"/><path class="alev" style="animation-delay:${d + .15}s" d="M${cx - 3 * o} ${cy - 22} C${cx - 5 * o} ${cy - 27 * o} ${cx - 1 * o} ${cy - 29 * o} ${cx} ${cy - 34 * o} C${cx + 1 * o} ${cy - 29 * o} ${cx + 5 * o} ${cy - 27 * o} ${cx + 3 * o} ${cy - 22}Z" fill="#FFE066"/></g>`;
-    alt = alev(-62, .8, .1) + alev(-34, .95, .3) + alev(0, 1.12, 0) + alev(34, .95, .45) + alev(62, .8, .2) + alt;
-    ust = `<circle class="kor" cx="18" cy="2" r="1.3" fill="#FFD36B"/><circle class="kor k2" cx="47" cy="0" r="1.1" fill="#FF9A2E"/><circle class="kor k3" cx="32" cy="-6" r="1.2" fill="#FFE066"/>`;
+    vb = [-8, -16, 80, 84]; cls = "rz5";
+    arka = [[-72, .8, .1], [-46, .95, .3], [-20, 1.05, 0], [20, 1.05, .45], [46, .95, .2], [72, .8, .35]].map(x => alev(...x)).join("") +
+      [28, 52, 76, 100, 124, 148].map(a => yaprak(a, 20)).join("") + [-28, -52, -76, -100, -124, -148].map(a => yaprak(a, -20)).join("");
+    on = nok(8, R - w / 2, 2.1, "gm") + kron +
+      `<circle class="kor" cx="12" cy="4" r="1.3" fill="#FFD36B"/><circle class="kor k2" cx="52" cy="2" r="1.1" fill="#FF9A2E"/><circle class="kor k3" cx="32" cy="-12" r="1.2" fill="#FFE066"/>`;
   }
-  const sim = acik && sev === 5 ? `<g fill="#FFF3C4" stroke="${c3}" stroke-width=".8" transform="translate(0 -1)">${ROZ_SIM[4]}</g>` : `<g fill="${c3}" stroke="none" transform="translate(0 -1)">${ROZ_SIM[sev - 1]}</g>`;
-  const yuz = acik && sev === 5 ? `<radialGradient id="${id}f" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#FF9A3C"/><stop offset="1" stop-color="#7A1D00"/></radialGradient>` : `<radialGradient id="${id}f" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".85"/><stop offset="1" stop-color="${c1}"/></radialGradient>`;
-  const h = Math.round(boy * (sev === 5 && acik ? 84 : 72) / 64);
-  return `<svg${cls} viewBox="${vb}" width="${boy}" height="${h}" aria-hidden="true" stroke="none" fill="none"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset=".55" stop-color="${c2}"/><stop offset="1" stop-color="${c3}"/></linearGradient>${yuz}</defs>
-    ${alt}<path d="M19 45l-7 22 9-4 4 7 5-24z" fill="${c2}"/><path d="M45 45l7 22-9-4-4 7-5-24z" fill="${c3}"/>
-    <circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#${id})" stroke="${c3}" stroke-width="1.4"/>
-    ${acik && sev >= 3 ? tik(sev === 3 ? 12 : 20) : ""}
-    <circle cx="${cx}" cy="${cy}" r="${ri}" fill="url(#${id}f)" stroke="${c3}" stroke-width="1.2"/>
-    <circle cx="${cx}" cy="${cy}" r="${ri - 3.2}" fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.1" stroke-dasharray="2 2.6"/>
+  if (acik && sev === 3) on = nok(8, R - w / 2, 1.9, "gm");
+  if (acik && sev === 2) on = nok(8, R - w / 2, 0.9);
+  const sim = `<g transform="translate(0 2)" fill="${acik ? "#FFFFFF" : c3}" fill-opacity="${acik ? ".9" : "1"}" stroke="${o2}" stroke-opacity=".7" stroke-width=".7">${ROZ_SIM[sev - 1]}</g>`;
+  const h = Math.round(boy * vb[3] / vb[2]);
+  return `<svg${cls ? ` class="${cls}"` : ""} viewBox="${vb.join(" ")}" width="${boy}" height="${h}" aria-hidden="true" style="stroke:none;fill:none"><defs>
+    <linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset=".55" stop-color="${c2}"/><stop offset="1" stop-color="${c3}"/></linearGradient>
+    <radialGradient id="${id}f" cx=".36" cy=".28" r=".9"><stop offset="0" stop-color="${o1}"/><stop offset="1" stop-color="${o2}"/></radialGradient>
+    <clipPath id="${id}c"><circle cx="${C}" cy="${C}" r="${rO - 1}"/></clipPath></defs>
+    ${arka}
+    <circle cx="${C}" cy="${C}" r="${R}" fill="url(#${id})" stroke="${c3}" stroke-width="1.3"/>
+    <circle cx="${C}" cy="${C}" r="${R - 1.4}" fill="none" stroke="#FFFFFF" stroke-opacity=".5" stroke-width=".7"/>
+    ${on}
+    <circle cx="${C}" cy="${C}" r="${rO + .3}" fill="${c3}"/>
+    <circle cx="${C}" cy="${C}" r="${rO - 1}" fill="url(#${id}f)"/>
     ${sim}
-    <ellipse cx="22" cy="15" rx="9" ry="4.5" fill="#FFFFFF" fill-opacity=".3" transform="rotate(-35 22 15)"/>${ust}</svg>`;
+    <ellipse cx="25" cy="23" rx="10" ry="5.6" fill="#FFFFFF" fill-opacity=".5" transform="rotate(-32 25 23)"/>
+    <ellipse cx="40" cy="42" rx="6" ry="2.6" fill="#FFFFFF" fill-opacity=".18" transform="rotate(-32 40 42)"/>
+    ${acik ? `<g clip-path="url(#${id}c)"><g transform="rotate(28 ${C} ${C})"><rect class="sw" x="${C - 4.5}" y="${C - 30}" width="9" height="60" fill="#FFFFFF" fill-opacity=".38"/></g></g>` : ""}</svg>`;
 }
 const bas = ad => { const k = String(ad || "").trim().split(/\s+/).filter(Boolean); return ((k[0] || "?")[0] + (k.length > 1 ? k[k.length - 1][0] : "")).toLocaleUpperCase("tr"); };
 function profilBlok(ad, alt, n, foto) {   // isim yanında avatar + sağ altta rozet
   const v = rozetSev(n), c = v ? ROZ_RENK[v - 1] : null;
-  return `<div class="prof"><div class="avatar${v === 5 ? " efs" : ""}" ${c ? `style="--rg:linear-gradient(135deg,${c[0]},${c[1]})"` : ""}>${foto ? `<span class="foto" style="background-image:url('${e(foto)}')"></span>` : `<span>${e(bas(ad))}</span>`}${v ? `<div class="rzk" title="${e(rozetAd(n))}">${rozetSvg(v, true, v === 5 ? 44 : 34)}</div>` : ""}</div><div><h2>${e(ad)}</h2><p>${alt}</p></div></div>`;
+  return `<div class="prof"><div class="avatar${v === 5 ? " efs" : ""}" ${c ? `style="--rg:linear-gradient(135deg,${c[0]},${c[1]})"` : ""}>${foto ? `<span class="foto" style="background-image:url('${e(foto)}')"></span>` : `<span>${e(bas(ad))}</span>`}${v ? `<div class="rzk" title="${e(rozetAd(n))}">${rozetSvg(v, true, v === 5 ? 50 : v === 4 ? 40 : 34)}</div>` : ""}</div><div><h2>${e(ad)}</h2><p>${alt}</p></div></div>`;
 }
 function rozetKarti(n) {
   const rz = rozetAd(n), sn = sonrakiRozet(n);
@@ -814,22 +841,23 @@ function fotoKucult(dosya) {   // seçilen resmi 160x160 kare JPEG'e çevirir
     im.src = u;
   });
 }
-async function profilFotoKur(a) {   // öğrencinin kendi profil fotoğrafı: yönetici onaylayınca görünür
-  const kutu = document.createElement("div"); kutu.className = "kart";
-  kutu.innerHTML = `<b>Profil fotoğrafı</b><p class="soluk" style="margin:4px 0 8px">Fotoğrafını seç, yönetici onaylayınca profilinde görünür.</p><div id="pfd"></div><input id="pfd2" type="file" accept="image/*"><button id="pfg" hidden>Onaya Gönder</button>`;
+async function profilFotoKur(a) {   // tek "Ekle" tuşu: resmi seçince yönetici onayına gider
+  const kutu = document.createElement("div"); kutu.style.margin = "0 0 12px";
+  kutu.innerHTML = `<button id="pfe" style="width:auto;padding:10px 28px;margin:0">Ekle</button><small id="pfd" class="soluk" style="margin-left:10px"></small><input id="pfd2" type="file" accept="image/*" hidden>`;
   const hedef = a.querySelector(".ozet"); if (hedef) hedef.after(kutu); else a.appendChild(kutu);
-  let yeni = null;
   const goster = d => {
     if (!d) return; const sp = a.querySelector(".avatar>span");
     if (d.foto && sp) { sp.className = "foto"; sp.style.backgroundImage = `url('${d.foto}')`; sp.textContent = ""; }
-    $("#pfd").innerHTML = d.bekleyen ? `<div class="pf-onay"><img src="${e(d.bekleyen)}" alt=""><small>Yeni fotoğrafın yönetici onayını bekliyor.</small></div>` : "";
+    $("#pfd").textContent = d.bekleyen ? "Onay bekliyor" : "";
   };
   try { goster(await rpc("profil_durum", {p_no: OGRC.numara, p_ad: OGRC.ad})); } catch (h) {}
-  $("#pfd2").onchange = async x => { const f = x.target.files[0]; if (!f) return; try { yeni = await fotoKucult(f); $("#pfd").innerHTML = `<div class="pf-onay"><img src="${yeni}" alt=""><small>Önizleme</small></div>`; $("#pfg").hidden = false; } catch (h) { bildir(h.message, "hata"); } };
-  $("#pfg").onclick = async () => { if (!yeni) return; $("#pfg").disabled = true;
-    try { await rpc("profil_gonder", {p_no: OGRC.numara, p_ad: OGRC.ad, p_foto: yeni}); bildir("Fotoğrafın yönetici onayına gönderildi."); $("#pfg").hidden = true; $("#pfd2").value = ""; goster({bekleyen: yeni}); }
+  $("#pfe").onclick = () => $("#pfd2").click();
+  $("#pfd2").onchange = async x => {
+    const f = x.target.files[0]; if (!f) return; $("#pfe").disabled = true;
+    try { const yeni = await fotoKucult(f); await rpc("profil_gonder", {p_no: OGRC.numara, p_ad: OGRC.ad, p_foto: yeni}); bildir("Fotoğrafın yönetici onayına gönderildi."); $("#pfd").textContent = "Onay bekliyor"; }
     catch (h) { bildir("Gönderilemedi. Yönetici kurulumu tamamlamamış olabilir.", "hata"); }
-    $("#pfg").disabled = false; };
+    $("#pfe").disabled = false; $("#pfd2").value = "";
+  };
 }
 async function gonder(yol, govde, temsil) {
   const r = await fetch(`${URL_}/rest/v1/${yol}`, {method: "POST", headers: {...H, Prefer: temsil ? "return=representation" : "return=minimal"}, body: JSON.stringify(govde)});
