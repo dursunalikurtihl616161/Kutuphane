@@ -74,6 +74,14 @@ h2,h3{margin:18px 0 8px;color:var(--yazi);letter-spacing:-.2px}h2{font-size:22px
 /* Profil fotoğrafı */
 .pf-onay{display:flex;gap:12px;align-items:center}.pf-onay img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
 @media print{.sk{background:#fff!important;color:#000;border:.3mm solid #999}.sk b,.sk small,.sk .deg{color:#000!important}.sk::after{display:none}}
+/* Alt menü: sol üstten sağ alta kayan beyaz parlama */
+nav button{position:relative;overflow:hidden;background:color-mix(in srgb,var(--chipbg) 55%,transparent)}
+nav button.on{background:var(--chipbg)}
+nav button>*{position:relative;z-index:1}
+nav button::after{content:"";position:absolute;z-index:2;pointer-events:none;width:250%;height:250%;left:-75%;top:-75%;background:linear-gradient(to bottom right,transparent 42%,rgba(255,255,255,.75) 50%,transparent 58%);transform:translate(-28%,-28%);animation:parlaNav 4.5s ease-in-out infinite}
+nav button:nth-child(2)::after{animation-delay:.5s}nav button:nth-child(3)::after{animation-delay:1s}nav button:nth-child(4)::after{animation-delay:1.5s}nav button:nth-child(5)::after{animation-delay:2s}
+@keyframes parlaNav{0%{transform:translate(-28%,-28%)}35%,100%{transform:translate(28%,28%)}}
+@media(prefers-reduced-motion:reduce){nav button::after{animation:none;display:none}}
 @media(hover:hover){.kitap:hover,.kare:hover{transform:translateY(-2px)}}
 .kitap:active,.kare:active{transform:scale(.985)}
 .chip{font-size:12px;font-weight:700;border-radius:999px;padding:4px 11px;white-space:nowrap;background:var(--okbg);color:var(--ok)}
@@ -909,7 +917,15 @@ function ciz() {
   } else {
     a.innerHTML = D.map(d => `<div class="kart duyuru"><h3>${e(d.baslik)}</h3><small>${tr(d.tarih)}</small><p>${e(d.metin).replace(/\n/g, "<br>")}</p></div>`).join("") || "<p>Şu an duyuru yok.</p>";
   }
-  a.onclick = ev => { const x = ev.target.closest("[data-id]"); if (x) ac(+x.dataset.id); };
+  a.onclick = ev => { const x = ev.target.closest("[data-id]"); if (!x) return;
+    if (sek === "k" && TOKEN && ROL === "y") {   // yönetici: kitaba basınca doğrudan düzenleme formu
+      const b = K.find(k => k.id === +x.dataset.id); if (!b) return;
+      window.onscroll = null; duz = b; window.scrollTo(0, 0);
+      kitapForm(a, `<button id="gm" class="geri2">← Kitaplar</button>`);
+      $("#gm").onclick = () => { duz = null; ciz(); };
+      return;
+    }
+    ac(+x.dataset.id); };
 }
 
 async function ac(id) {
