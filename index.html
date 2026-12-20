@@ -709,6 +709,7 @@ document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
 { const [m, r] = AYETLER[Math.floor(Date.now() / 864e5) % AYETLER.length]; $("#soz").innerHTML = e(m) + `<b>— ${e(r)}</b>`; }
 (async () => { try { const v = JSON.parse(localStorage.ogr || "null"); if (v) await ogrenciOturum(v.no, v.ad, "", false); } catch (h) {} })();
 yukle();
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 </script>
 </body>
 </html>
