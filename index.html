@@ -5,8 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1B3A5C">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Kütüphane</title>
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Kütüphane | Okul Kütüphanesi Kitap Arama ve Ödünç Takibi</title>
+<meta name="description" content="Okul kütüphanesi: kitap arama, ödünç ve iade takibi, rezervasyon, yorumlar, duyurular ve okuma sıralamaları. Telefondan kolayca kullanın.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kütüphane | Okul Kütüphanesi">
+<meta property="og:description" content="Kitap arama, ödünç ve iade takibi, rezervasyon ve okuma sıralamaları.">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="icon-512.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Kütüphane">
 <meta name="claude:search" content="Okul kütüphanesi için telefon uyumlu web sayfası. Kitap arama, kitap ayrıntısı, yorum ve rezervasyon, duyurular ve okuma sıralamaları. Krem ve lacivert renkli, klasik görünümlü.">
 <style>
@@ -128,6 +135,7 @@ const IK = {check: '<path d="M20 6L9 17l-5-5"/>', kod: '<path d="M3 5v14M7 5v14M
   zil: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
   saat: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', grup: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M17 4.5a3.5 3.5 0 0 1 0 7M22 20a6 6 0 0 0-4-5.6"/>'};
 IK.uyari = '<path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18h.01"/>';
+IK.kilit = '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>';
 IK.etiket = '<path d="M20 12l-8 8-9-9V4h7l10 8z"/><circle cx="7.5" cy="8.5" r="1"/>';
 const ROZETLER = [[1, "İlk Adım"], [5, "Kitap Dostu"], [10, "Kitap Kurdu"], [25, "Okuma Ustası"], [50, "Bilge Okur"]];
 const rozetAd = n => (ROZETLER.filter(r => n >= r[0]).pop() || [0, ""])[1];
@@ -205,6 +213,47 @@ function say(no) {
   return {oku: ok.length, sayfa: ok.reduce((u, x) => u + (x.sayfa || 0), 0), elde: g.filter(x => !x.iade).length};
 }
 let ROL = "o", yv = "menu", duz = null, bildirildi = false;
+let EP = "", SIFIRLA = false;
+async function sifreAl(yeni) {
+  const r = await fetch(`${URL_}/auth/v1/user`, {method: "PUT", headers: {...H, Authorization: "Bearer " + TOKEN}, body: JSON.stringify({password: yeni})});
+  if (!r.ok) {
+    const j = await r.json().catch(() => ({})), m = j.msg || j.message || j.error_description || "";
+    throw new Error(/different from the old/i.test(m) ? "Yeni şifre eskisiyle aynı olamaz." : /at least|weak|short/i.test(m) ? "Şifre çok kısa veya zayıf." : "Şifre değiştirilemedi.");
+  }
+}
+function sifreForm(a, geri, don) {
+  a.innerHTML = `${geri}<h2 style="margin-top:0">Şifre Değiştir</h2><div class="kart">
+    <input id="s0" type="password" placeholder="Mevcut şifre" autocomplete="current-password">
+    <input id="s1" type="password" placeholder="Yeni şifre (en az 6 karakter)" autocomplete="new-password">
+    <input id="s2" type="password" placeholder="Yeni şifre (tekrar)" autocomplete="new-password">
+    <button id="sk">Şifreyi Değiştir</button></div>`;
+  $("#sk").onclick = async () => {
+    const o = $("#s0").value, y = $("#s1").value, t = $("#s2").value;
+    if (!o) return bildir("Mevcut şifreyi yazın.", "hata");
+    if (y.length < 6) return bildir("Yeni şifre en az 6 karakter olmalı.", "hata");
+    if (y !== t) return bildir("Yeni şifreler aynı değil.", "hata");
+    try {
+      const r = await fetch(`${URL_}/auth/v1/token?grant_type=password`, {method: "POST", headers: H, body: JSON.stringify({email: EP, password: o})});
+      if (!r.ok) throw new Error("Mevcut şifre yanlış.");
+      TOKEN = (await r.json()).access_token;
+      await sifreAl(y);
+      bildir("Şifre değiştirildi."); don();
+    } catch (h) { bildir(h.message, "hata"); }
+  };
+}
+function sifreYeni(a) {   // e-postadaki sıfırlama bağlantısından gelince
+  a.innerHTML = `<h2 style="margin-top:0">Yeni Şifre Belirle</h2><div class="kart">
+    <input id="s1" type="password" placeholder="Yeni şifre (en az 6 karakter)" autocomplete="new-password">
+    <input id="s2" type="password" placeholder="Yeni şifre (tekrar)" autocomplete="new-password">
+    <button id="sk">Şifreyi Kaydet</button></div>`;
+  $("#sk").onclick = async () => {
+    const y = $("#s1").value, t = $("#s2").value;
+    if (y.length < 6) return bildir("Yeni şifre en az 6 karakter olmalı.", "hata");
+    if (y !== t) return bildir("Şifreler aynı değil.", "hata");
+    try { await sifreAl(y); TOKEN = ""; SIFIRLA = false; ogretmenGiris("Şifre değişti. Yeni şifrenle giriş yapabilirsin."); }
+    catch (h) { bildir(h.message, "hata"); }
+  };
+}
 async function rpcT(ad, g) {
   const r = await ag(`${URL_}/rest/v1/rpc/${ad}`, {method: "POST", headers: {...H, Authorization: "Bearer " + TOKEN}, body: JSON.stringify(g || {})}, 1);
   if (r.status === 401) { TOKEN = ""; throw new Error("oturum"); }
@@ -249,8 +298,18 @@ function ogretmenGiris(mesaj) {
     <input id="oe" type="email" placeholder="E-posta" value="${e(localStorage["ep_" + rol0] || "")}" autocomplete="username">
     <input id="os" type="password" placeholder="Şifre" autocomplete="current-password"><button id="og">Giriş Yap</button>
     <button id="okay" class="b">Öğretmen olarak kaydol</button>
+    <button id="osu" class="geri2" style="width:100%">Şifremi unuttum</button>
     <p id="hata" style="color:#B00020">${e(mesaj || "")}</p></div>`;
   $("#okay").onclick = () => ogretmenKayit();
+  $("#osu").onclick = async () => {
+    const em = $("#oe").value.trim();
+    if (!em) return bildir("Önce e-posta adresini yaz.", "hata");
+    try {
+      const r = await fetch(`${URL_}/auth/v1/recover?redirect_to=${encodeURIComponent(location.href.split("#")[0])}`, {method: "POST", headers: H, body: JSON.stringify({email: em})});
+      if (!r.ok) throw new Error();
+      bildir("Şifre sıfırlama bağlantısı e-postana gönderildi.");
+    } catch (h) { bildir("Gönderilemedi. Biraz bekleyip tekrar dene.", "hata"); }
+  };
   $("#rol").value = rol0;
   $("#rol").onchange = () => { $("#oe").value = localStorage["ep_" + $("#rol").value] || ""; };
   $("#og").onclick = async () => {
@@ -258,7 +317,7 @@ function ogretmenGiris(mesaj) {
       ROL = $("#rol").value; localStorage.rol = ROL;
       const r = await fetch(`${URL_}/auth/v1/token?grant_type=password`, {method: "POST", headers: H, body: JSON.stringify({email: $("#oe").value.trim(), password: $("#os").value})});
       if (!r.ok) throw new Error("E-posta veya şifre yanlış.");
-      TOKEN = (await r.json()).access_token; localStorage["ep_" + ROL] = $("#oe").value.trim();
+      TOKEN = (await r.json()).access_token; EP = $("#oe").value.trim(); localStorage["ep_" + ROL] = EP;
       $("#ana").textContent = "Yükleniyor...";
       const durum = await rpcT("hesap_durumu");
       if (ROL === "y" && durum !== "yonetici") throw new Error("Bu hesap yönetici hesabı değil.");
@@ -276,7 +335,7 @@ function ogretmenCiz() {
   if (ovs.sev === 0) {
     const sn = {};
     OGR.forEach(o => { const s = say(o.numara), v = sn[o.sinif || "Sınıfsız"] ??= {n: 0, oku: 0}; v.n++; v.oku += s.oku; });
-    a.innerHTML = `${cik}<h2 style="margin-top:0">Sınıflar</h2><div class="kareler">${Object.keys(sn).sort().map(k => `<div class="kare" data-sn="${e(k)}"><b>${e(k)}</b><small>${sn[k].n} öğrenci</small><span>${sn[k].oku} kitap okundu</span></div>`).join("")}</div>${OGR.length ? "" : "<p>Henüz kayıtlı öğrenci yok.</p>"}`;
+    a.innerHTML = `${cik}<button id="osf" class="geri2" style="float:right;margin-right:8px">Şifre</button><h2 style="margin-top:0">Sınıflar</h2><div class="kareler">${Object.keys(sn).sort().map(k => `<div class="kare" data-sn="${e(k)}"><b>${e(k)}</b><small>${sn[k].n} öğrenci</small><span>${sn[k].oku} kitap okundu</span></div>`).join("")}</div>${OGR.length ? "" : "<p>Henüz kayıtlı öğrenci yok.</p>"}`;
     a.querySelectorAll("[data-sn]").forEach(x => x.onclick = () => { ovs = {sev: 1, sinif: x.dataset.sn, no: ""}; ogretmenCiz(); });
   } else if (ovs.sev === 1) {
     const l = OGR.filter(o => (o.sinif || "Sınıfsız") === ovs.sinif);
@@ -290,6 +349,7 @@ function ogretmenCiz() {
       ((GEC[ovs.no] || []).filter(x => !x.iade || x.okudu !== false).map(x => `<div class="kart"><b>${e(x.baslik)}</b><br><small>${tr(x.verilis)} → ${x.iade ? tr(x.iade) : "-"}</small> <span class="chip ${x.iade ? "" : "o"}">${x.iade ? "Okudu" : "Şu an elinde"}</span></div>`).join("") || "<p>Henüz kitap yok.</p>");
     $("#gr").onclick = () => { ovs.sev = 1; ogretmenCiz(); };
   }
+  if ($("#osf")) $("#osf").onclick = () => { sifreForm(a, '<button id="sg" class="geri2">← Geri</button>', ogretmenCiz); $("#sg").onclick = ogretmenCiz; };
   if ($("#oc")) $("#oc").onclick = () => { TOKEN = ""; OGR = []; GEC = {}; ogretmenGiris(); };
 }
 async function demirbasYukle() {
@@ -327,13 +387,14 @@ async function yonCiz() {
       if (bb.length && !bildirildi) { bildirildi = true; setTimeout(() => bildir(`${bb.length} yeni öğretmen başvurusu onay bekliyor. "Onay bekleyen" bölümünden onaylayabilirsiniz.`), 300); }
       a.innerHTML = `<button id="yc" class="b geri2" style="float:right">Çıkış</button><h2 style="margin-top:0">Yönetici</h2><div class="kareler">
         <div class="kare" data-v="onay">${ikon("check")}<span>Onaylar</span>${yy.length + ss.length + bb.length ? `<em class="sayi" style="font-style:normal">${yy.length + ss.length + bb.length} bekliyor</em>` : "<small>Bekleyen yok</small>"}</div>
-        <div class="kare" data-v="dem">${ikon("kod")}<span>Demirbaşla ödünç / iade</span></div>
+        <div class="kare" data-v="dem">${ikon("kod")}<span>Ödünç ver / iade al</span></div>
         <div class="kare" data-v="kitap">${ikon("ekle")}<span>Kitap ekle / düzenle</span></div>
         <div class="kare" data-v="odunc">${ikon("saat")}<span>Ödünçteki kitaplar</span></div>
         <div class="kare" data-v="ogr">${ikon("grup")}<span>Öğrenciler</span></div>
         <div class="kare" data-v="hat">${ikon("uyari")}<span>Hatırlatma listesi</span></div>
         <div class="kare" data-v="etiket">${ikon("etiket")}<span>Barkod etiketleri</span></div>
-        <div class="kare" data-v="duyuru">${ikon("zil")}<span>Duyurular</span></div></div>`;
+        <div class="kare" data-v="duyuru">${ikon("zil")}<span>Duyurular</span></div>
+        <div class="kare" data-v="sifre">${ikon("kilit")}<span>Şifre değiştir</span></div></div>`;
       a.querySelectorAll("[data-v]").forEach(x => x.onclick = () => yGit(x.dataset.v));
       $("#yc").onclick = () => { TOKEN = ""; ogretmenGiris(); };
     } else if (yv === "onay") await yonOnay(a, geri);
@@ -343,6 +404,7 @@ async function yonCiz() {
     else if (yv === "odunc") await yonOdunc(a, geri);
     else if (yv === "hat") await yonHat(a, geri);
     else if (yv === "etiket") yonEtiket(a, geri);
+    else if (yv === "sifre") sifreForm(a, geri, () => yGit("menu"));
     else if (yv === "ogr") await yonOgr(a, geri);
     if ($("#gm")) $("#gm").onclick = () => yGit("menu");
   } catch (h) {
@@ -368,7 +430,15 @@ async function yonOnay(a, geri) {
   islem("[data-rs]", d => api("DELETE", `siralar?kitap_id=eq.${d.rs}&onayli=eq.false`));
 }
 function yonDem(a, geri) {
-  a.innerHTML = `${geri}<h2 style="margin-top:0">Demirbaşla Ödünç / İade</h2><div class="kart"><input id="dn" inputmode="numeric" placeholder="Demirbaş numarası"><button id="dbul">Bul</button><button id="dtara" class="b">Kamerayla Tara</button></div><div id="dz"></div>`;
+  a.innerHTML = `${geri}<h2 style="margin-top:0">Ödünç Ver / İade Al</h2><div class="kart"><b>Kitap adıyla</b><input id="dk" placeholder="Kitap adının bir kısmını yazın"><div id="dkl"></div></div><div class="kart"><b>Demirbaş numarasıyla</b><input id="dn" inputmode="numeric" placeholder="Demirbaş numarası"><button id="dbul">Bul</button><button id="dtara" class="b">Kamerayla Tara</button></div><div id="dz"></div>`;
+  const norm = x => String(x || "").toLocaleLowerCase("tr");
+  $("#dk").oninput = () => {
+    const q = norm($("#dk").value.trim()), l = $("#dkl");
+    if (q.length < 2) { l.innerHTML = ""; return; }
+    const bul = kopyalar().filter(([b]) => norm(b.baslik).includes(q)).slice(0, 25);
+    l.innerHTML = bul.length ? bul.map(([b, c], i) => `<button data-k="${i}" class="${c.durum ? "b" : ""}" style="text-align:left">${e(b.baslik)}<br><small style="color:#fff;opacity:.85;display:block">${c.demirbas ? "No " + e(c.demirbas) + " • " : ""}${c.durum ? "Ödünçte → İade al" : "Rafta → Ödünç ver"}</small></button>`).join("") : '<p class="soluk">Bulunamadı.</p>';
+    l.querySelectorAll("[data-k]").forEach(x => x.onclick = () => { demIslem(...bul[+x.dataset.k]); $("#dz").scrollIntoView({behavior: "smooth"}); });
+  };
   $("#dtara").onclick = () => tara(no => { $("#dn").value = no; $("#dbul").click(); });
   $("#dbul").onclick = () => {
     const no = $("#dn").value.trim(), bul = kopyalar().filter(([b, c]) => no && String(c.demirbas || "").trim() === no), dz = $("#dz");
@@ -615,7 +685,7 @@ const durumChip = b => b.rafta ? `<span class="chip">Rafta${b.adet > 1 ? ` (${b.
 function ciz() {
   const a = $("#ana");
   window.onscroll = null;
-  if (sek === "o") { TOKEN ? (ROL === "y" ? yonCiz() : ogretmenCiz()) : ogretmenGiris(); return; }
+  if (sek === "o") { if (SIFIRLA) return sifreYeni(a); TOKEN ? (ROL === "y" ? yonCiz() : ogretmenCiz()) : ogretmenGiris(); return; }
   if (sek === "g") { ogrenciCiz(); return; }
   if (sek === "k") {
     const q = ara.toLowerCase();
@@ -708,6 +778,13 @@ document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
 });
 { const [m, r] = AYETLER[Math.floor(Date.now() / 864e5) % AYETLER.length]; $("#soz").innerHTML = e(m) + `<b>— ${e(r)}</b>`; }
 (async () => { try { const v = JSON.parse(localStorage.ogr || "null"); if (v) await ogrenciOturum(v.no, v.ad, "", false); } catch (h) {} })();
+{ const hp = new URLSearchParams(location.hash.slice(1));
+  if (hp.get("type") === "recovery" && hp.get("access_token")) {
+    TOKEN = hp.get("access_token"); SIFIRLA = true; sek = "o";
+    document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x.dataset.s === "o"));
+    history.replaceState(null, "", location.pathname + location.search);
+  } else if (hp.get("error_code")) { setTimeout(() => bildir("Bağlantının süresi dolmuş. Şifremi unuttum ile yeniden iste.", "hata"), 600); history.replaceState(null, "", location.pathname + location.search); }
+}
 yukle();
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 </script>
