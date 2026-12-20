@@ -47,6 +47,33 @@ h2,h3{margin:18px 0 8px;color:var(--yazi);letter-spacing:-.2px}h2{font-size:22px
 .kart.kitap:nth-child(3n)::after{animation-delay:1.2s}
 @keyframes parla{0%{transform:translate(28%,-28%)}35%,100%{transform:translate(-28%,28%)}}
 @media(prefers-reduced-motion:reduce){.kart.kitap::after{animation:none;display:none}}
+
+/* Rozet efektleri */
+.alev{transform-box:fill-box;transform-origin:50% 100%;animation:alev .7s ease-in-out infinite alternate}
+@keyframes alev{from{transform:scale(1,1) skewX(-3deg)}to{transform:scale(.86,1.2) skewX(3deg)}}
+.kor{animation:kor 2.2s ease-in infinite;opacity:0}.kor.k2{animation-delay:.7s}.kor.k3{animation-delay:1.4s}
+@keyframes kor{0%{opacity:0;transform:translateY(6px)}30%{opacity:1}100%{opacity:0;transform:translateY(-12px)}}
+.rz5{overflow:visible;filter:drop-shadow(0 0 5px rgba(255,120,20,.75));animation:ates 1.6s ease-in-out infinite alternate}
+@keyframes ates{from{filter:drop-shadow(0 0 3px rgba(255,120,20,.55))}to{filter:drop-shadow(0 0 9px rgba(255,150,40,.95))}}
+.avatar.efs{box-shadow:0 0 0 2px rgba(255,140,30,.55),0 0 22px rgba(255,110,10,.65)}
+.avatar>span.foto{background-size:cover;background-position:center;font-size:0}
+.rzgrid .b5 svg{max-width:74px}
+.rzgrid{align-items:end}
+@media(prefers-reduced-motion:reduce){.alev,.kor,.rz5{animation:none}}
+/* Lacivert sıralama satırları */
+.sk{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#1F3A5F 0%,#2B5086 100%);color:#fff;border-radius:var(--r);padding:12px 14px;margin:8px 0;box-shadow:var(--golge)}
+.sk>*{position:relative;z-index:1}
+.sk .no{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;background:rgba(255,255,255,.16);color:#fff}
+.sk.s1 .no{background:linear-gradient(135deg,#FFE88A,#D19A12);color:#5A3B00}.sk.s2 .no{background:linear-gradient(135deg,#F4F7FA,#9AA6B4);color:#2E3744}.sk.s3 .no{background:linear-gradient(135deg,#F2B57A,#B5651F);color:#4A2605}
+.sk.s1{box-shadow:0 0 0 1.5px rgba(255,214,102,.55),var(--golge)}
+.sk .ort{flex:1;min-width:0}.sk b{color:#fff;font-size:15.5px;overflow-wrap:anywhere}.sk small{display:block;margin-top:2px;color:#BFD0E8}
+.sk .deg{flex:none;font-weight:700;font-size:14px;color:#FFD27A;white-space:nowrap}
+.sk::after{content:"";position:absolute;z-index:2;pointer-events:none;width:250%;height:250%;left:-75%;top:-75%;background:linear-gradient(to bottom left,transparent 44%,rgba(255,255,255,.3) 50%,transparent 56%);transform:translate(28%,-28%);animation:parla 5s ease-in-out infinite}
+.sk:nth-child(3n+2)::after{animation-delay:.6s}.sk:nth-child(3n)::after{animation-delay:1.2s}
+.alt.ikinci{margin-top:-2px}.alt.ikinci button{font-size:13px;padding:7px 14px}
+/* Profil fotoğrafı */
+.pf-onay{display:flex;gap:12px;align-items:center}.pf-onay img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
+@media print{.sk{background:#fff!important;color:#000;border:.3mm solid #999}.sk b,.sk small,.sk .deg{color:#000!important}.sk::after{display:none}}
 @media(hover:hover){.kitap:hover,.kare:hover{transform:translateY(-2px)}}
 .kitap:active,.kare:active{transform:scale(.985)}
 .chip{font-size:12px;font-weight:700;border-radius:999px;padding:4px 11px;white-space:nowrap;background:var(--okbg);color:var(--ok)}
@@ -163,7 +190,7 @@ IK.etiket = '<path d="M20 12l-8 8-9-9V4h7l10 8z"/><circle cx="7.5" cy="8.5" r="1
 const ROZETLER = [[1, "İlk Adım"], [5, "Kitap Dostu"], [10, "Kitap Kurdu"], [25, "Okuma Ustası"], [50, "Bilge Okur"]];
 const rozetAd = n => (ROZETLER.filter(r => n >= r[0]).pop() || [0, ""])[1];
 const sonrakiRozet = n => ROZETLER.find(r => n < r[0]);
-const ROZ_RENK = [["#F2B57A", "#B5651F", "#6B3A0C"], ["#EEF2F6", "#8E9AA8", "#4A5563"], ["#FFE88A", "#D19A12", "#7A5200"], ["#8FCBFF", "#2B6CB0", "#0F3D73"], ["#DDB4FF", "#7B3FC4", "#4B1D80"]];
+const ROZ_RENK = [["#F2B57A", "#B5651F", "#6B3A0C"], ["#F4F7FA", "#9AA6B4", "#4A5563"], ["#FFE88A", "#D19A12", "#7A5200"], ["#8FE3FF", "#2B7BD0", "#0B2F66"], ["#FFD36B", "#E8590C", "#6E1600"]];
 const ROZ_SIM = [
   '<path d="M19 23h11c1.7 0 3 1 3 3v15c0-1.8-1.3-3-3-3H19zM45 23H34c-1.7 0-3 1-3 3v15c0-1.8 1.3-3 3-3h11z"/>',
   '<path d="M32 42s-11-6.5-11-14a6 6 0 0 1 11-3.2A6 6 0 0 1 43 28c0 7.5-11 14-11 14z"/>',
@@ -173,25 +200,41 @@ const ROZ_SIM = [
 ];
 let RZS = 0;
 const rozetSev = n => ROZETLER.filter(r => n >= r[0]).length;
-function rozetSvg(sev, acik = true, boy = 64) {   // sev: 1-5
+function rozetSvg(sev, acik = true, boy = 64) {   // sev: 1-5 (bronz, gümüş, altın, elmas, efsane)
   const id = "rz" + (++RZS), [c1, c2, c3] = acik ? ROZ_RENK[sev - 1] : ["#E3E7EC", "#A2ABB6", "#7A838E"];
-  return `<svg viewBox="0 0 64 72" width="${boy}" height="${Math.round(boy * 72 / 64)}" aria-hidden="true" stroke="none" fill="none"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
-    <path d="M19 45l-7 22 9-4 4 7 5-24z" fill="${c2}" stroke="none"/><path d="M45 45l7 22-9-4-4 7-5-24z" fill="${c3}" stroke="none"/>
-    <circle cx="32" cy="29" r="26" fill="url(#${id})" stroke="${c3}" stroke-width="1.6"/>
-    <circle cx="32" cy="29" r="21" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.4" stroke-dasharray="2 2.6"/>
-    <g fill="${c3}" stroke="none" transform="translate(0 -1)">${ROZ_SIM[sev - 1]}</g>
-    <ellipse cx="22" cy="15" rx="9" ry="4.5" fill="#FFFFFF" fill-opacity=".35" stroke="none" transform="rotate(-35 22 15)"/></svg>`;
+  const w = [2.5, 4, 5.5, 6.5, 8][sev - 1], R = 26, ri = R - w, cx = 32, cy = 29;
+  const dis = (n, r0, r1, g, f) => Array.from({length: n}, (_, k) => `<path transform="rotate(${(360 / n * k).toFixed(2)} ${cx} ${cy})" d="M${cx - g} ${cy - r0} L${cx} ${cy - r1} L${cx + g} ${cy - r0}Z" fill="${f}"/>`).join("");
+  const tik = n => Array.from({length: n}, (_, k) => `<path transform="rotate(${(360 / n * k).toFixed(2)} ${cx} ${cy})" d="M${cx} ${cy - R + 0.8} v${Math.min(w - 1.6, 3.2)}" stroke="${c3}" stroke-width="1.5" stroke-linecap="round"/>`).join("");
+  let alt = "", ust = "", vb = "0 0 64 72", cls = "";
+  if (acik && sev >= 4) alt += dis(sev === 4 ? 16 : 12, R - 1, R + (sev === 4 ? 3.2 : 4.6), sev === 4 ? 2.3 : 3.2, c2);
+  if (acik && sev === 5) {
+    vb = "0 -12 64 84"; cls = ' class="rz5"';
+    const alev = (a, o, d) => `<g transform="rotate(${a} ${cx} ${cy})"><path class="alev" style="animation-delay:${d}s" d="M${cx - 6 * o} ${cy - 22} C${cx - 10 * o} ${cy - 30 * o} ${cx - 3 * o} ${cy - 33 * o} ${cx} ${cy - 41 * o} C${cx + 3 * o} ${cy - 33 * o} ${cx + 10 * o} ${cy - 30 * o} ${cx + 6 * o} ${cy - 22}Z" fill="#FF7A1A"/><path class="alev" style="animation-delay:${d + .15}s" d="M${cx - 3 * o} ${cy - 22} C${cx - 5 * o} ${cy - 27 * o} ${cx - 1 * o} ${cy - 29 * o} ${cx} ${cy - 34 * o} C${cx + 1 * o} ${cy - 29 * o} ${cx + 5 * o} ${cy - 27 * o} ${cx + 3 * o} ${cy - 22}Z" fill="#FFE066"/></g>`;
+    alt = alev(-62, .8, .1) + alev(-34, .95, .3) + alev(0, 1.12, 0) + alev(34, .95, .45) + alev(62, .8, .2) + alt;
+    ust = `<circle class="kor" cx="18" cy="2" r="1.3" fill="#FFD36B"/><circle class="kor k2" cx="47" cy="0" r="1.1" fill="#FF9A2E"/><circle class="kor k3" cx="32" cy="-6" r="1.2" fill="#FFE066"/>`;
+  }
+  const sim = acik && sev === 5 ? `<g fill="#FFF3C4" stroke="${c3}" stroke-width=".8" transform="translate(0 -1)">${ROZ_SIM[4]}</g>` : `<g fill="${c3}" stroke="none" transform="translate(0 -1)">${ROZ_SIM[sev - 1]}</g>`;
+  const yuz = acik && sev === 5 ? `<radialGradient id="${id}f" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#FF9A3C"/><stop offset="1" stop-color="#7A1D00"/></radialGradient>` : `<radialGradient id="${id}f" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".85"/><stop offset="1" stop-color="${c1}"/></radialGradient>`;
+  const h = Math.round(boy * (sev === 5 && acik ? 84 : 72) / 64);
+  return `<svg${cls} viewBox="${vb}" width="${boy}" height="${h}" aria-hidden="true" stroke="none" fill="none"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset=".55" stop-color="${c2}"/><stop offset="1" stop-color="${c3}"/></linearGradient>${yuz}</defs>
+    ${alt}<path d="M19 45l-7 22 9-4 4 7 5-24z" fill="${c2}"/><path d="M45 45l7 22-9-4-4 7-5-24z" fill="${c3}"/>
+    <circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#${id})" stroke="${c3}" stroke-width="1.4"/>
+    ${acik && sev >= 3 ? tik(sev === 3 ? 12 : 20) : ""}
+    <circle cx="${cx}" cy="${cy}" r="${ri}" fill="url(#${id}f)" stroke="${c3}" stroke-width="1.2"/>
+    <circle cx="${cx}" cy="${cy}" r="${ri - 3.2}" fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.1" stroke-dasharray="2 2.6"/>
+    ${sim}
+    <ellipse cx="22" cy="15" rx="9" ry="4.5" fill="#FFFFFF" fill-opacity=".3" transform="rotate(-35 22 15)"/>${ust}</svg>`;
 }
 const bas = ad => { const k = String(ad || "").trim().split(/\s+/).filter(Boolean); return ((k[0] || "?")[0] + (k.length > 1 ? k[k.length - 1][0] : "")).toLocaleUpperCase("tr"); };
-function profilBlok(ad, alt, n) {   // isim yanında avatar + sağ altta rozet
+function profilBlok(ad, alt, n, foto) {   // isim yanında avatar + sağ altta rozet
   const v = rozetSev(n), c = v ? ROZ_RENK[v - 1] : null;
-  return `<div class="prof"><div class="avatar" ${c ? `style="--rg:linear-gradient(135deg,${c[0]},${c[1]})"` : ""}><span>${e(bas(ad))}</span>${v ? `<div class="rzk" title="${e(rozetAd(n))}">${rozetSvg(v, true, 34)}</div>` : ""}</div><div><h2>${e(ad)}</h2><p>${alt}</p></div></div>`;
+  return `<div class="prof"><div class="avatar${v === 5 ? " efs" : ""}" ${c ? `style="--rg:linear-gradient(135deg,${c[0]},${c[1]})"` : ""}>${foto ? `<span class="foto" style="background-image:url('${e(foto)}')"></span>` : `<span>${e(bas(ad))}</span>`}${v ? `<div class="rzk" title="${e(rozetAd(n))}">${rozetSvg(v, true, v === 5 ? 44 : 34)}</div>` : ""}</div><div><h2>${e(ad)}</h2><p>${alt}</p></div></div>`;
 }
 function rozetKarti(n) {
   const rz = rozetAd(n), sn = sonrakiRozet(n);
   return `<div class="kart"><div class="yildiz">${rz ? "Rozetin: " + e(rz) : "Henüz rozetin yok"}</div>` +
     (sn ? `<small>${e(sn[1])} rozeti için ${sn[0] - n} kitap kaldı</small><progress max="${sn[0]}" value="${n}"></progress>` : "<small>Bütün rozetleri kazandın, tebrikler!</small>") +
-    `<div class="rzgrid">${ROZETLER.map((r, i) => `<div class="${n >= r[0] ? "" : "kil"}">${rozetSvg(i + 1, n >= r[0], 56)}<b>${e(r[1])}</b><small>${r[0]} kitap</small></div>`).join("")}</div></div>`;
+    `<div class="rzgrid">${ROZETLER.map((r, i) => `<div class="${n >= r[0] ? "" : "kil"}${i === 4 ? " b5" : ""}">${rozetSvg(i + 1, n >= r[0], i === 4 ? 66 : 56)}<b>${e(r[1])}</b><small>${r[0]} kitap</small></div>`).join("")}</div></div>`;
 }
 const bugun0 = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
 const tarihe = iso => { const [y, m, g] = String(iso).slice(0, 10).split("-").map(Number); return new Date(y, m - 1, g); };
@@ -247,7 +290,7 @@ function kategoriBul(ad, yazar, yayin) {   // [kategori, yöntem] — kural taba
   return ["Diğer / Belirsiz", "Belirlenemedi"];
 }
 const katlar = () => [...new Set([...KAT, ...K.map(b => b.kategori).filter(Boolean)])];
-let K = [], D = [], OG = [], SN = [], sek = "k", alt = "okunan", ara = "", kat = "";
+let K = [], D = [], OG = [], SN = [], sek = "k", alt = "okunan", okt = "kitap", ara = "", kat = "";
 
 async function ag(url, secenek, n = 3) {
   for (let i = 0; ; i++) {
@@ -454,8 +497,9 @@ async function yonCiz() {
   const a = $("#ana"), geri = `<button id="gm" class="geri2">← Yönetici</button>`;
   try {
     if (yv === "menu") {
-      const [yy, ss, bb] = await Promise.all([api("GET", "yorumlar?select=id&onayli=eq.false"), api("GET", "siralar?select=id&onayli=eq.false"), api("GET", "ogretmen_basvurulari?select=user_id").catch(() => [])]);
-      if (bb.length && !bildirildi) { bildirildi = true; setTimeout(() => bildir(`${bb.length} yeni öğretmen başvurusu onay bekliyor. "Onay bekleyen" bölümünden onaylayabilirsiniz.`), 300); }
+      const [yy, ss, bb0, pf] = await Promise.all([api("GET", "yorumlar?select=id&onayli=eq.false"), api("GET", "siralar?select=id&onayli=eq.false"), api("GET", "ogretmen_basvurulari?select=user_id").catch(() => []), api("POST", "rpc/profil_bekleyen", {}).catch(() => [])]);
+      const bb = [...bb0, ...(pf || [])];
+      if (bb0.length && !bildirildi) { bildirildi = true; setTimeout(() => bildir(`${bb0.length} yeni öğretmen başvurusu onay bekliyor. "Onay bekleyen" bölümünden onaylayabilirsiniz.`), 300); }
       a.innerHTML = `<button id="yc" class="b geri2" style="float:right">Çıkış</button><h2 style="margin-top:0">Yönetici</h2><div class="kareler">
         <div class="kare" data-v="onay">${ikon("check")}<span>Onaylar</span>${yy.length + ss.length + bb.length ? `<em class="sayi" style="font-style:normal">${yy.length + ss.length + bb.length} bekliyor</em>` : "<small>Bekleyen yok</small>"}</div>
         <div class="kare" data-v="dem">${ikon("kod")}<span>Ödünç ver / iade al</span></div>
@@ -486,15 +530,18 @@ async function yonCiz() {
   }
 }
 async function yonOnay(a, geri) {
-  const [yy, ss, bb] = await Promise.all([api("GET", "yorumlar?select=*&onayli=eq.false&order=id"), api("GET", "siralar?select=id,kitap_id&onayli=eq.false"), api("GET", "ogretmen_basvurulari?select=*&order=tarih").catch(() => [])]);
+  const [yy, ss, bb, pp] = await Promise.all([api("GET", "yorumlar?select=*&onayli=eq.false&order=id"), api("GET", "siralar?select=id,kitap_id&onayli=eq.false"), api("GET", "ogretmen_basvurulari?select=*&order=tarih").catch(() => []), api("POST", "rpc/profil_bekleyen", {}).catch(() => [])]);
   const ad = id => (K.find(b => b.id === id) || {}).baslik || "?", say = {};
   ss.forEach(x => say[x.kitap_id] = (say[x.kitap_id] || 0) + 1);
-  a.innerHTML = `${geri}<h2 style="margin-top:0">Onaylar</h2><h3>Öğretmen Başvuruları</h3>` +
+  a.innerHTML = `${geri}<h2 style="margin-top:0">Onaylar</h2><h3>Profil Fotoğrafları</h3>` +
+    ((pp || []).map(x => `<div class="kart"><div class="pf-onay"><img src="${e(x.yeni_foto)}" alt=""><div><b>${e(x.ad || "")}</b><br><small>${e(x.sinif || "")} • No: ${e(x.numara)}</small></div></div><button data-po="${e(x.numara)}">Onayla</button><button class="b" data-ps="${e(x.numara)}">Reddet</button></div>`).join("") || "<p>Bekleyen profil fotoğrafı yok.</p>") + `<h3>Öğretmen Başvuruları</h3>` +
     (bb.map(x => `<div class="kart"><b>${e(x.ad)}</b><br><small>${e(x.eposta || "")} • ${e(String(x.tarih).slice(0, 16).replace("T", " "))}</small><button data-to="${x.user_id}">Öğretmen Yap</button><button class="b" data-tr="${x.user_id}">Reddet</button></div>`).join("") || "<p>Bekleyen başvuru yok.</p>") + `<h3>Yorumlar</h3>` +
     (yy.map(y => `<div class="kart"><b>${e(ad(y.kitap_id))}</b><br><small>${e(y.okuyan)} [${e(y.statu)}] ${y.puan ? yildiz(y.puan) : ""}</small><p>${e(y.yorum)}</p><button data-yo="${y.id}">Onayla</button><button class="b" data-ys="${y.id}">Sil</button></div>`).join("") || "<p>Bekleyen yorum yok.</p>") +
     `<h3>Kitap Rezervasyonları</h3>` +
     (Object.keys(say).map(k => `<div class="kart"><b>${e(ad(+k))}</b><br>${say[k]} kişi onay bekliyor<button data-ro="${k}">Hepsini Onayla</button><button class="b" data-rs="${k}">Hepsini Reddet</button></div>`).join("") || "<p>Bekleyen rezervasyon yok.</p>");
   const islem = (sel, fn) => a.querySelectorAll(sel).forEach(x => x.onclick = async () => { try { await fn(x.dataset); yonCiz(); } catch (h) { hata(h); } });
+  islem("[data-po]", d => api("POST", "rpc/profil_onayla", {p_no: d.po, p_kabul: true}));
+  islem("[data-ps]", d => api("POST", "rpc/profil_onayla", {p_no: d.ps, p_kabul: false}));
   islem("[data-to]", d => api("POST", "rpc/ogretmen_onayla", {p_user: d.to, p_kabul: true}));
   islem("[data-tr]", d => confirm("Başvuru reddedilsin ve hesap silinsin mi?") ? api("POST", "rpc/ogretmen_onayla", {p_user: d.tr, p_kabul: false}) : null);
   islem("[data-yo]", d => api("PATCH", `yorumlar?id=eq.${d.yo}`, {onayli: true}));
@@ -742,12 +789,40 @@ function ogrenciCiz(mesaj) {
     a.innerHTML = `<button id="oc2" class="b geri2" style="float:right">Çıkış</button>${profilBlok(OGRC.ad, `${e(OGRC.sinif || "")} • No: ${e(OGRC.numara)}`, OGRC.okunan)}<div class="ozet">${OGRC.okunan} kitap, ${OGRC.sayfa} sayfa okudun</div>${rozetKarti(OGRC.okunan)}` +
       (OGRC.kitaplar.map(x => `<div class="kart"><b>${e(x.baslik)}</b><br><small>${tr(x.verilis)} → ${x.iade ? tr(x.iade) : "okuyorsun"}</small></div>`).join("") || "<p>Henüz kitap okumadın. Kütüphaneden bir kitap al!</p>");
     $("#oc2").onclick = () => { OGRC = null; delete localStorage.ogr; ogrenciCiz(); };
+    profilFotoKur(a);
   } else {
     a.innerHTML = `<div class="kart"><h3 style="margin-top:0">Öğrenci Girişi</h3><input id="gn" inputmode="numeric" placeholder="Okul numaran"><input id="ga" placeholder="Adın soyadın"><input id="gs" placeholder="Sınıfın (kaydolurken, örn. 9-A)">
       <button id="gg">Giriş Yap</button><button id="gk" class="b">Kaydol</button><p id="gh" style="color:#B00020">${e(mesaj || "")}</p></div>`;
     const dene = async kayit => { try { await ogrenciOturum($("#gn").value.trim(), $("#ga").value.trim(), $("#gs").value.trim(), kayit); ogrenciCiz(); } catch (h) { $("#gh").textContent = h.message; } };
     $("#gg").onclick = () => dene(false); $("#gk").onclick = () => dene(true);
   }
+}
+
+function fotoKucult(dosya) {   // seçilen resmi 160x160 kare JPEG'e çevirir
+  return new Promise((res, rej) => {
+    const im = new Image(), u = URL.createObjectURL(dosya);
+    im.onload = () => { const m = Math.min(im.width, im.height), c = document.createElement("canvas"); c.width = c.height = 160;
+      c.getContext("2d").drawImage(im, (im.width - m) / 2, (im.height - m) / 2, m, m, 0, 0, 160, 160); URL.revokeObjectURL(u); res(c.toDataURL("image/jpeg", .8)); };
+    im.onerror = () => rej(new Error("Resim okunamadı."));
+    im.src = u;
+  });
+}
+async function profilFotoKur(a) {   // öğrencinin kendi profil fotoğrafı: yönetici onaylayınca görünür
+  const kutu = document.createElement("div"); kutu.className = "kart";
+  kutu.innerHTML = `<b>Profil fotoğrafı</b><p class="soluk" style="margin:4px 0 8px">Fotoğrafını seç, yönetici onaylayınca profilinde görünür.</p><div id="pfd"></div><input id="pfd2" type="file" accept="image/*"><button id="pfg" hidden>Onaya Gönder</button>`;
+  const hedef = a.querySelector(".ozet"); if (hedef) hedef.after(kutu); else a.appendChild(kutu);
+  let yeni = null;
+  const goster = d => {
+    if (!d) return; const sp = a.querySelector(".avatar>span");
+    if (d.foto && sp) { sp.className = "foto"; sp.style.backgroundImage = `url('${d.foto}')`; sp.textContent = ""; }
+    $("#pfd").innerHTML = d.bekleyen ? `<div class="pf-onay"><img src="${e(d.bekleyen)}" alt=""><small>Yeni fotoğrafın yönetici onayını bekliyor.</small></div>` : "";
+  };
+  try { goster(await rpc("profil_durum", {p_no: OGRC.numara, p_ad: OGRC.ad})); } catch (h) {}
+  $("#pfd2").onchange = async x => { const f = x.target.files[0]; if (!f) return; try { yeni = await fotoKucult(f); $("#pfd").innerHTML = `<div class="pf-onay"><img src="${yeni}" alt=""><small>Önizleme</small></div>`; $("#pfg").hidden = false; } catch (h) { bildir(h.message, "hata"); } };
+  $("#pfg").onclick = async () => { if (!yeni) return; $("#pfg").disabled = true;
+    try { await rpc("profil_gonder", {p_no: OGRC.numara, p_ad: OGRC.ad, p_foto: yeni}); bildir("Fotoğrafın yönetici onayına gönderildi."); $("#pfg").hidden = true; $("#pfd2").value = ""; goster({bekleyen: yeni}); }
+    catch (h) { bildir("Gönderilemedi. Yönetici kurulumu tamamlamamış olabilir.", "hata"); }
+    $("#pfg").disabled = false; };
 }
 async function gonder(yol, govde, temsil) {
   const r = await fetch(`${URL_}/rest/v1/${yol}`, {method: "POST", headers: {...H, Prefer: temsil ? "return=representation" : "return=minimal"}, body: JSON.stringify(govde)});
@@ -818,17 +893,19 @@ function ciz() {
     let t; $("#ar").oninput = x => { clearTimeout(t); t = setTimeout(() => { ara = x.target.value; ciz(); $("#ar").focus(); const v = $("#ar"); v.setSelectionRange(v.value.length, v.value.length); }, 350); };
     $("#kt").onchange = x => { kat = x.target.value; ciz(); };
   } else if (sek === "s") {
-    const sek_ = [["okunan", "En Çok Okunan"], ["begen", "En Beğenilen"], ["ok_k", "Okuyanlar (kitap)"], ["ok_s", "Okuyanlar (sayfa)"], ["ok_n", "Sınıflar"], ["yeni", "Yeni Gelenler"]];
+    const sek_ = [["okunan", "En Çok Okunan"], ["begen", "En Beğenilen"], ["ok", "Okuyanlar"], ["ok_n", "Sınıflar"], ["yeni", "Yeni Gelenler"]];
     let s = [];
     if (alt === "okunan") s = K.filter(b => b.okunma).sort((x, y) => y.okunma - x.okunma).map(b => [b.baslik, b.yazar, b.okunma + " kez", b.id]);
     if (alt === "begen") s = K.filter(b => b.skor).sort((x, y) => y.skor - x.skor || (y.oy + y.yo) - (x.oy + x.yo)).map(b => [b.baslik, b.yazar, yildiz(b.skor) + " " + b.skor.toFixed(1), b.id]);
-    if (alt === "ok_k") s = [...OG].sort((x, y) => y.kitap - x.kitap || y.sayfa - x.sayfa).map(o => [o.gorunen, o.sayfa + " sayfa", o.kitap + " kitap", null, rozetAd(o.kitap)]);
-    if (alt === "ok_s") s = [...OG].sort((x, y) => y.sayfa - x.sayfa || y.kitap - x.kitap).map(o => [o.gorunen, o.kitap + " kitap", o.sayfa + " sayfa", null, rozetAd(o.kitap)]);
+    if (alt === "ok" && okt === "kitap") s = [...OG].sort((x, y) => y.kitap - x.kitap || y.sayfa - x.sayfa).map(o => [o.gorunen, o.sayfa + " sayfa", o.kitap + " kitap", null, rozetAd(o.kitap)]);
+    if (alt === "ok" && okt === "sayfa") s = [...OG].sort((x, y) => y.sayfa - x.sayfa || y.kitap - x.kitap).map(o => [o.gorunen, o.kitap + " kitap", o.sayfa + " sayfa", null, rozetAd(o.kitap)]);
     if (alt === "ok_n") s = [...SN].sort((x, y) => y.kitap - x.kitap || y.sayfa - x.sayfa).map(o => [o.sinif, o.ogrenci + " öğrenci • " + o.sayfa + " sayfa", o.kitap + " kitap"]);
     if (alt === "yeni") s = [...K].sort((x, y) => y.id - x.id).slice(0, 40).map(b => [b.baslik, b.yazar, b.rafta ? "Rafta" : "Rafta yok", b.id]);
-    a.innerHTML = `<div class="alt">${sek_.map(([k, t]) => `<button data-a="${k}" class="${k === alt ? "on" : ""}">${t}</button>`).join("")}</div><div class="kart">
-      ${s.slice(0, 100).map((r, i) => `<div class="sira" ${r[3] ? `data-id="${r[3]}" style="cursor:pointer"` : ""}><span>${i + 1}</span><span style="flex:1"><b>${e(r[0])}</b>${r[4] ? `<span class="mini" title="${e(r[4])}">${rozetSvg(ROZETLER.findIndex(x => x[1] === r[4]) + 1, true, 22)}</span>` : ""}<br><small>${e(r[1])}</small></span><span class="yildiz" style="font-size:15px">${e(r[2])}</span></div>`).join("") || "<p>Henüz veri yok.</p>"}</div>`;
+    a.innerHTML = `<div class="alt">${sek_.map(([k, t]) => `<button data-a="${k}" class="${k === alt ? "on" : ""}">${t}</button>`).join("")}</div>` +
+      (alt === "ok" ? `<div class="alt ikinci">${[["kitap", "Kitap sayısı"], ["sayfa", "Sayfa sayısı"]].map(([k, t]) => `<button data-t="${k}" class="${k === okt ? "on" : ""}">${t}</button>`).join("")}</div>` : "") +
+      (s.slice(0, 100).map((r, i) => `<div class="sk${i < 3 ? " s" + (i + 1) : ""}" ${r[3] ? `data-id="${r[3]}" style="cursor:pointer"` : ""}><span class="no">${i + 1}</span><span class="ort"><b>${e(r[0])}</b>${r[4] ? `<span class="mini" title="${e(r[4])}">${rozetSvg(ROZETLER.findIndex(x => x[1] === r[4]) + 1, true, 22)}</span>` : ""}<small>${e(r[1])}</small></span><span class="deg">${e(r[2])}</span></div>`).join("") || "<p>Henüz veri yok.</p>");
     a.querySelectorAll("[data-a]").forEach(b => b.onclick = () => { alt = b.dataset.a; ciz(); });
+    a.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { okt = b.dataset.t; ciz(); });
   } else {
     a.innerHTML = D.map(d => `<div class="kart duyuru"><h3>${e(d.baslik)}</h3><small>${tr(d.tarih)}</small><p>${e(d.metin).replace(/\n/g, "<br>")}</p></div>`).join("") || "<p>Şu an duyuru yok.</p>";
   }
