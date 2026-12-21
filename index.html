@@ -314,6 +314,12 @@ details.ycd{margin-top:10px}details.ycd>summary{cursor:pointer;font-weight:700;c
 .yanit{padding:6px 0;font-size:14.5px}.yanit small{color:var(--soluk)}
 .yanit-form{margin-top:8px}.yanit-form input,.yanit-form textarea{width:100%;margin:4px 0}
 .begen.yan{margin-left:6px}
+.klogo{display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:16px;color:#fff;font-weight:800;letter-spacing:.5px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 2px 6px rgba(0,0,0,.25)}
+.kbas{display:flex;gap:12px;align-items:center}.kbas h2{margin:0}
+.krz{display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.krt{display:inline-flex;flex-direction:column;align-items:center;width:84px;padding:6px 4px;margin:4px;border-radius:12px;border:2px solid var(--cizgi);cursor:pointer;text-align:center;font-size:11px}
+.krt.on{border-color:var(--btn);background:var(--chipbg)}
+.krr{display:inline-block;width:36px;height:36px;border-radius:10px;margin:4px;cursor:pointer;border:3px solid transparent}.krr.on{border-color:var(--yazi)}
 </style>
 </head>
 <body>
@@ -1261,6 +1267,10 @@ function ogrenciCiz(mesaj) {
 
 /* ===== KULÜPLER ===== */
 let KUL = {sev: "liste", id: 0}, KULT = null;
+const KRENK = [["#1F3A5F","#2B5086"],["#8A1C2B","#C0392B"],["#1B6B3A","#2FA55F"],["#6A2C91","#9B59B6"],["#B26A00","#E0A020"],["#0F4C5C","#1B7A8C"],["#333B47","#6B7685"],["#B3204D","#E8688F"]];
+const kulupLogo = (k, boy = 52) => { const r = KRENK[k.renk] || KRENK[0], t = String(k.logo || String(k.ad).slice(0, 3)).toLocaleUpperCase("tr-TR");
+  return `<span class="klogo" style="width:${boy}px;height:${boy}px;background:linear-gradient(135deg,${r[0]},${r[1]});font-size:${Math.round(boy * (t.length > 2 ? .34 : .44))}px">${e(t)}</span>`; };
+const kulupRozetler = (k, boy = 30) => (k.rozetler || []).length ? `<div class="krz">${k.rozetler.map(i => ROZP[i - 1] ? rozetSvg(i, true, boy) : "").join("")}</div>` : "";
 const kulupDur = () => { if (KULT) { clearInterval(KULT); KULT = null; } };
 const kulupSaat = t => { const d = new Date(t); return isNaN(d) ? "" : d.toLocaleString("tr-TR", {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"}); };
 const kulupHata = h => bildir(String(h.message).includes("giris") ? "Oturum geçersiz, tekrar giriş yap." : "Yapılamadı, tekrar dene.", "hata");
@@ -1285,7 +1295,7 @@ async function kulupCiz() {
   try {
     const l = await kRpc("kulup_liste", {});
     const dur = {kurucu: "Kurucusun", uye: "Üyesin", istek: "İstek gönderildi"};
-    $("#kl").innerHTML = (l || []).map(k => `<div class="kart"><b>${e(k.ad)}</b><br><small>Kurucu: ${e(k.kurucu_ad)} • ${k.uye} üye</small>` +
+    $("#kl").innerHTML = (l || []).map(k => `<div class="kart"><div class="kbas">${kulupLogo(k)}<div><b>${e(k.ad)}</b><br><small>Kurucu: ${e(k.kurucu_ad)} • ${k.uye} üye</small></div></div>${kulupRozetler(k)}` +
       (k.benim === "kurucu" || k.benim === "uye" ? `<button data-ac="${k.id}">Kulübü Aç</button>` :
        k.benim === "istek" ? `<small class="soluk">${dur.istek}</small><button class="b" data-gc="${k.id}">İsteği Geri Çek</button>` :
        `<button data-is="${k.id}">Katılma İsteği Gönder</button>`) + `</div>`).join("") || "<p>Henüz kulüp yok. İlk kulübü sen kur!</p>";
@@ -1294,6 +1304,29 @@ async function kulupCiz() {
     islem("[data-is]", async d => { await kRpc("kulup_istek", {p_id: +d.is}); bildir("İstek gönderildi. Kurucu kabul edince üye olursun."); });
     islem("[data-gc]", d => kRpc("kulup_ayril", {p_id: +d.gc}));
   } catch (h) { $("#kl").innerHTML = '<div class="kart">Kulüpler yüklenemedi. Yönetici kulüp kurulumunu (SQL) yapmamış olabilir.</div>'; }
+}
+function kulupProfilForm(d) {
+  const n = etkinKitap(OGRC.numara, OGRC.okunan), sec = d.rozetler || [];
+  return `<details class="kart"><summary><b>Kulüp profilini düzenle</b></summary>
+    <p class="soluk" style="margin:8px 0 0">Logo (en fazla 3 harf veya rakam)</p><input id="pl" maxlength="3" value="${e(d.logo || "")}" placeholder="${e(String(d.ad).slice(0, 3))}" style="text-transform:uppercase">
+    <p class="soluk" style="margin:8px 0 0">Logo rengi</p><div id="prr">${KRENK.map((r, i) => `<span class="krr${(d.renk || 0) === i ? " on" : ""}" data-pr="${i}" style="background:linear-gradient(135deg,${r[0]},${r[1]})"></span>`).join("")}</div>
+    <p class="soluk" style="margin:8px 0 0">Rozetler (kazandıklarından en fazla 5 tane)</p><div id="prz">${ROZETLER.map((r, i) => n >= r[0] ? `<div class="krt${sec.includes(i + 1) ? " on" : ""}" data-pz="${i + 1}">${rozetSvg(i + 1, true, 40)}<span>${e(r[1])}</span></div>` : "").join("") || '<p class="soluk">Henüz rozetin yok.</p>'}</div>
+    <button id="pk">Profili Kaydet</button></details>`;
+}
+function kulupProfilKur(d, bitti) {
+  let renk = d.renk || 0;
+  $("#prr").querySelectorAll("[data-pr]").forEach(x => x.onclick = () => { renk = +x.dataset.pr; $("#prr").querySelectorAll(".krr").forEach(y => y.classList.toggle("on", y === x)); });
+  $("#prz").querySelectorAll("[data-pz]").forEach(x => x.onclick = () => {
+    if (!x.classList.contains("on") && $("#prz").querySelectorAll(".on").length >= 5) return bildir("En fazla 5 rozet seçebilirsin.", "hata");
+    x.classList.toggle("on"); });
+  $("#pk").onclick = async () => {
+    const logo = $("#pl").value.trim().toLocaleUpperCase("tr-TR"), roz = [...$("#prz").querySelectorAll(".on")].map(x => +x.dataset.pz);
+    if (logo && !/^[A-Za-zÇĞİÖŞÜçğıöşü0-9]{1,3}$/.test(logo)) return bildir("Logo en fazla 3 harf veya rakam olmalı.", "hata");
+    $("#pk").disabled = true;
+    try { const r = await kRpc("kulup_profil", {p_id: KUL.id, p_logo: logo, p_renk: renk, p_rozetler: roz}); if (r === "ok") { bildir("Kulüp profili kaydedildi."); return bitti(); } bildir("Kaydedilemedi.", "hata"); }
+    catch (h) { kulupHata(h); }
+    $("#pk").disabled = false;
+  };
 }
 async function kulupDetayCiz(a) {
   a.innerHTML = `<button id="kg" class="geri2">← Kulüpler</button><div id="kd"><p class="soluk">Yükleniyor...</p></div>`;
@@ -1308,13 +1341,15 @@ async function kulupDetayCiz(a) {
       return `<div style="margin:6px 0;display:flex;justify-content:${ben ? "flex-end" : "flex-start"}"><div style="max-width:85%;padding:8px 12px;border-radius:14px;background:${ben ? "var(--btn)" : "var(--chipbg)"};color:${ben ? "#fff" : "var(--yazi)"}"><small style="color:${ben ? "#D6E4F7" : "var(--soluk)"}">${ben ? "Sen" : e(m.ad)} • ${kulupSaat(m.tarih)}</small><div style="white-space:pre-wrap;word-break:break-word">${e(m.metin)}</div></div></div>`; }).join("") || '<p class="soluk">Henüz mesaj yok. İlk mesajı sen yaz!</p>';
     if (ilk) {
       ilk = false;
-      $("#kd").innerHTML = `<h2 style="margin-top:0">${e(d.ad)}</h2>
+      $("#kd").innerHTML = `<div class="kbas">${kulupLogo(d, 64)}<h2>${e(d.ad)}</h2></div>${kulupRozetler(d, 36)}
+        ${d.kurucu ? kulupProfilForm(d) : ""}
         ${d.istekler.length ? `<div class="kart"><b>Katılma istekleri</b>${d.istekler.map(u => `<div style="margin-top:8px"><span>${e(u.ad)}</span><button data-k="${e(u.numara)}">Kabul Et</button><button class="b" data-r="${e(u.numara)}">Reddet</button></div>`).join("")}</div>` : ""}
         <div class="kart"><b>Mesajlar</b><div id="km" style="max-height:50vh;overflow-y:auto;margin:8px 0"></div>
         <textarea id="kt" rows="2" maxlength="500" placeholder="Mesajını yaz..."></textarea><button id="kgn">Gönder</button></div>
         <div class="kart"><b>Üyeler (${d.uyeler.length})</b><p style="margin:6px 0">${d.uyeler.map(u => e(u.ad) + (u.numara === d.kurucu_no ? " (kurucu)" : "")).join(", ")}</p>${d.kurucu ? "" : '<button class="b" id="kay">Kulüpten Ayrıl</button>'}</div>`;
       $("#kd").querySelectorAll("[data-k],[data-r]").forEach(x => x.onclick = async () => {
         try { await kRpc("kulup_karar", {p_id: KUL.id, p_uye: x.dataset.k || x.dataset.r, p_kabul: !!x.dataset.k}); ilk = true; yukle(); } catch (h) { kulupHata(h); } });
+      if (d.kurucu) kulupProfilKur(d, () => { ilk = true; yukle(); });
       const gn = async () => { const t = $("#kt").value.trim(); if (!t) return; $("#kgn").disabled = true;
         try { const r = await kRpc("kulup_mesaj", {p_id: KUL.id, p_metin: t}); if (r === "ok") { $("#kt").value = ""; await yukle(); } else bildir("Mesaj gönderilemedi.", "hata"); } catch (h) { kulupHata(h); }
         $("#kgn").disabled = false; };
@@ -1331,7 +1366,7 @@ async function yonKulup(a, geri) {
   const l = await api("POST", "rpc/kulup_yonetici", {}) || [];
   a.innerHTML = `${geri}<h2 style="margin-top:0">Kulüpler (${l.length})</h2>` + (l.map(k => {
     const uy = k.uyeler.filter(u => u.durum === "uye"), is = k.uyeler.filter(u => u.durum === "istek");
-    return `<div class="kart"><b>${e(k.ad)}</b><br><small>Kurucu: ${e(k.kurucu_ad)} (No: ${e(k.kurucu_no)}) • ${kulupSaat(k.olusturma)}</small>
+    return `<div class="kart"><div class="kbas">${kulupLogo(k)}<div><b>${e(k.ad)}</b><br><small>Kurucu: ${e(k.kurucu_ad)} (No: ${e(k.kurucu_no)}) • ${kulupSaat(k.olusturma)}</small></div></div>${kulupRozetler(k)}
       <p style="margin:8px 0"><b>Üyeler (${uy.length}):</b> ${uy.map(u => e(u.ad)).join(", ") || "-"}</p>
       ${is.length ? `<p style="margin:8px 0"><b>Bekleyen istekler:</b> ${is.map(u => e(u.ad)).join(", ")}</p>` : ""}
       <details><summary>Mesajlar (${k.mesajlar.length})</summary>${k.mesajlar.map(m => `<div class="sira" style="align-items:flex-start;gap:8px"><span style="flex:1"><small>${e(m.ad)} • ${kulupSaat(m.tarih)}</small><br>${e(m.metin)}</span><button class="r" style="width:auto;padding:6px 12px" data-ms="${m.id}">Sil</button></div>`).join("") || '<p class="soluk">Mesaj yok.</p>'}</details>
