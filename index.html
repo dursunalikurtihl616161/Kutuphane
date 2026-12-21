@@ -267,6 +267,16 @@ body[data-yz=et] #ana>*:not(#et){display:none!important}
   #lst{grid-template-columns:repeat(3,minmax(0,1fr))}
   #lst .kart.kitap{flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px}
 }
+
+/* ===== Yorum rozetleri (1-1000): kanatlı / boynuzlu çerçeveler ===== */
+.fx[data-yc] .fbd{left:auto;right:2%;top:auto;bottom:-3%;transform:none}
+.yrz{display:inline-block;margin-left:2px;padding:1px 9px;border-radius:999px;font-size:11px;font-weight:800;line-height:1.5;color:#fff;background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(0,0,0,.15)),var(--yb,#667085);text-shadow:0 1px 2px rgba(0,0,0,.45);vertical-align:1px}
+details.ycd{margin-top:10px}details.ycd>summary{cursor:pointer;font-weight:700;color:var(--ana)}
+.ycgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 4px;margin-top:12px;text-align:center}
+.ycgrid>div{display:flex;flex-direction:column;align-items:center;gap:0;min-width:0}.ycgrid .fx{margin:0 auto}
+.ycgrid b{font-size:11px;line-height:1.2;overflow-wrap:anywhere}.ycgrid .kil{opacity:.5;filter:grayscale(.85)}
+@media(min-width:700px){.ycgrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media print{.ycd{display:none}}
 </style>
 </head>
 <body>
@@ -465,11 +475,81 @@ function cerceveSvg(g) {   // viewBox -20 -6 140 112 • halkanın merkezi (50,5
   const cls = sev === 15 ? "rz5" : sev >= 10 ? "rzg rzp" : sev >= 4 ? "rzg" : "", gl = sev ? ROZP[sev - 1].f[1] : "#A2ABB6";
   return `<svg class="fcv${cls ? " " + cls : ""}" viewBox="-20 -6 140 112" aria-hidden="true" style="stroke:none;fill:none;--gl:${gl}">${t}</svg>`;
 }
-function fxHtml(ad, foto, g, ek) {   // fotoğraf + süslü çerçeve + üstte rozet
-  const bw = g === "k" ? .36 : g >= 14 ? .46 : g >= 4 ? .38 : .32;
-  return `<div class="fx" data-cr="${g || 0}"${ek || ""}>${cerceveSvg(g)}<span class="ph${foto ? " foto" : ""}"${foto ? ` style="background-image:url('${e(foto)}')"` : ""}>${foto ? "" : e(bas(ad))}</span>${g ? `<div class="fbd" style="--bw:${bw}" title="${e(rozetAdi(g))}">${rozetIkon(g, 64)}</div>` : ""}</div>`;
+// ---- Yorum rozetleri: 1'den 1000'e 31 kademe, kanatlı / boynuzlu / taçlı çerçeveler ----
+const YR = [   // [en az yorum, ad, açık, orta, koyu, mücevher]
+  [1, "İlk Söz", "#D8DEE6", "#8B96A5", "#4A5360", "#AFC4DA"], [30, "Sohbet Dostu", "#DCE29A", "#8A9A2E", "#3F4A12", "#E6C84A"],
+  [50, "Kalem Sahibi", "#F3D98A", "#C18E2B", "#5B3F0B", "#4FA3FF"], [75, "Söz Eri", "#FFC48A", "#E2672B", "#6E1E08", "#FFD54A"],
+  [100, "Yüzlük", "#FFE9A6", "#D9A227", "#6B4A06", "#FFF3C4"], [125, "Düşünür", "#B8F0B0", "#2E9E52", "#0E4A22", "#FF7FB5"],
+  [150, "Kitap Yorumcusu", "#A8EEF4", "#2A9CB8", "#0C4458", "#8FE8FF"], [175, "Söz Gezgini", "#FFD9A0", "#E08A1E", "#6A3B05", "#FFB347"],
+  [200, "Söz Ustası", "#F1ECFF", "#A79DC9", "#4F4678", "#CBB8FF"], [225, "Eleştirmen", "#C4F7C0", "#35B35A", "#0F5A2B", "#7CFFA6"],
+  [250, "Gönül Yorumcusu", "#D6F3FF", "#5BB8E8", "#1B5C86", "#A5E8FF"], [275, "Sözün Efendisi", "#FFB1A8", "#D23A3A", "#6B0F16", "#FF7A6B"],
+  [300, "Bilge Yorumcu", "#CBD3DE", "#66707F", "#1F2530", "#E8EEF7"], [325, "Hikmet Avcısı", "#E6F2A0", "#6FA53A", "#2C4A10", "#FFE066"],
+  [350, "Kalem Şövalyesi", "#A9C6FF", "#3463D8", "#11296B", "#7FB0FF"], [375, "Söz Kahramanı", "#FFA7A0", "#C71E2B", "#5A0610", "#FF5C5C"],
+  [400, "Fikir Mimarı", "#D9B8FF", "#7A3FCB", "#351069", "#C58BFF"], [425, "Söz Sultanı", "#D4FFB0", "#4FBF2A", "#1C5E0E", "#B6FF6B"],
+  [450, "Hikmet Bekçisi", "#BCB8FF", "#5143D8", "#201A73", "#9A8CFF"], [475, "Söz Kralı", "#FFA8D6", "#D0286F", "#5E0A33", "#FF6FB0"],
+  [500, "Yarım Bin", "#FFEAA8", "#E0A030", "#7A4A08", "#FFF0A0"], [550, "Efsane Yorumcu", "#FFD9CF", "#E08C7A", "#7A3A30", "#FFC2B0"],
+  [600, "Söz Hükümdarı", "#B5FFF0", "#17BFA3", "#07574B", "#7DFFE6"], [650, "Hikmet Kalesi", "#F2C9FF", "#B04AD8", "#4B1469", "#FF9AF2"],
+  [700, "Altın Kalem", "#FFE0A0", "#FF8A1A", "#8A2A00", "#FFD36B"], [750, "Elmas Kalem", "#F5FDFF", "#8FD9F5", "#2E7396", "#FFFFFF"],
+  [800, "Söz Ejderi", "#E3FFB8", "#2FAE5F", "#0D4A2A", "#FFE45E"], [850, "Kadim Bilge", "#D8C8FF", "#5B35C8", "#170A55", "#FF7AE8"],
+  [900, "Sonsuz Söz", "#FFD0A0", "#E03A1E", "#6A0A08", "#FFD84A"], [950, "Efsanevi Kalem", "#FFFFFF", "#F2D98A", "#8A6A1A", "#BDE9FF"],
+  [1000, "Binlik Efsane", "#FFFFFF", "#FFD36B", "#7A3FCB", "#FFFFFF"]];
+const yorumSev = n => YR.filter(r => n >= r[0]).length;   // 0 = yorum rozeti yok
+const yorumSonraki = n => YR.find(r => n < r[0]);
+let YS = {};   // norm(yazar adı) -> onaylı yorum sayısı
+const yorumSayisi = ad => { const k = norm(ad); return k && k !== "anonim" ? YS[k] || 0 : 0; };
+function yorumCerceveSvg(t) {   // t: 1-31 • viewBox -20 -6 140 112 • halkanın merkezi (50,50) • fotoğraf yarıçapı 28
+  const [, , a, b, c, gm] = YR[t - 1], id = "yc" + (++RZS), son = t === 31, R = 33, f = x => +x.toFixed(2);
+  const col = (n, hex) => son ? `url(#${id}${n})` : hex;
+  const mir = s => `${s}<g transform="translate(100 0) scale(-1 1)">${s}</g>`;   // sağ-sol simetri
+  const blade = (bx, by, ang, len, wid, fill, op = 1) => `<path transform="translate(${f(bx)} ${f(by)}) rotate(${f(ang)})" d="M0 0C${f(len * .22)} ${f(-wid)} ${f(len * .66)} ${f(-wid * .95)} ${f(len)} ${f(-wid * .1)}C${f(len * .68)} ${f(wid * .32)} ${f(len * .3)} ${f(wid * .6)} 0 0Z" fill="${fill}" fill-opacity="${op}" stroke="${c}" stroke-width=".7" stroke-linejoin="round"/>`;
+  const nw = Math.min(7, 1 + Math.floor((t - 1) / 5)), nc = Math.min(6, 1 + Math.floor((t - 1) / 6)), ng = t >= 18 ? 3 : t >= 10 ? 2 : t >= 2 ? 1 : 0;
+  let s = `<defs><linearGradient id="${id}w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>` +
+    `<linearGradient id="${id}r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".5" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>` +
+    (son ? `<linearGradient id="${id}0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B6B"/><stop offset=".25" stop-color="#FFD36B"/><stop offset=".5" stop-color="#6BFFB0"/><stop offset=".75" stop-color="#6BB5FF"/><stop offset="1" stop-color="#C46BFF"/></linearGradient>` : "") + `</defs>`;
+  const wf = son ? `url(#${id}0)` : `url(#${id}w)`, rf = son ? `url(#${id}0)` : `url(#${id}r)`;
+  // 1) boynuzlar (arkada)
+  if (t >= 11) s += mir(`<path transform="translate(${f(50 + R * Math.cos(.95))} ${f(50 - R * Math.sin(.95))}) rotate(-38) scale(${f(.8 + t * .012)})" d="M0 0C10 -3 22 -12 25 -28C17 -18 8 -13 -2 -10Z" fill="${wf}" stroke="${c}" stroke-width=".8" stroke-linejoin="round"/>`);
+  // 2) yan kanatlar: yelpaze gibi dizilmiş bıçaklar (uzun olan arkada)
+  for (let k = nw - 1; k >= 0; k--) {
+    const beta = nw === 1 ? 12 : -24 + k * (92 / (nw - 1)), bx = 50 + (R + 1) * Math.cos(beta * Math.PI / 180), by = 50 - (R + 1) * Math.sin(beta * Math.PI / 180);
+    const len = Math.min(33, 12 + t * .48 + (nw - k) * 1.2), wid = 4.2 + Math.min(3.4, t * .1);
+    s += mir(blade(bx, by, -(beta * .78 + 6), len, wid, wf) + (t >= 8 ? blade(bx, by, -(beta * .78 + 6), len * .62, wid * .55, a, .55) : ""));
+  }
+  // 3) alt süs
+  if (t >= 4) s += `<path d="M50 ${R + 53}L${54 + (t >= 16 ? 2 : 0)} ${R + 58}L50 ${R + 66 + Math.min(8, t * .2)}L${46 - (t >= 16 ? 2 : 0)} ${R + 58}Z" fill="${wf}" stroke="${c}" stroke-width=".7" stroke-linejoin="round"/>`;
+  if (t >= 16) s += mir(blade(50 + 14, 50 + 31, 62, 15 + t * .2, 4.4, wf));
+  // 4) halka
+  s += `<circle cx="50" cy="50" r="37" fill="none" stroke="${a}" stroke-opacity=".55" stroke-width=".8"/><circle cx="50" cy="50" r="${R}" fill="none" stroke="${rf}" stroke-width="7"/>` +
+    `<circle cx="50" cy="50" r="29.8" fill="none" stroke="${c}" stroke-width="1.1"/>` + (t >= 3 ? `<circle cx="50" cy="50" r="${R}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1" stroke-dasharray="2 3"/>` : "");
+  // 5) taç (üstte)
+  const H = Math.min(18, 8 + t * .36);
+  for (let i = nc - 1; i >= 0; i--) {
+    const dx = i * 8.2, h = H * (1 - .2 * i), by = 50 - Math.sqrt(R * R - dx * dx) + 2.5;
+    const sp = x => `<path d="M${f(x - 4.4)} ${f(by + 1)}L${f(x + (x > 50 ? 1.6 : x < 50 ? -1.6 : 0))} ${f(by - h)}L${f(x + 4.4)} ${f(by + 1)}Z" fill="${wf}" stroke="${c}" stroke-width=".7" stroke-linejoin="round"/>`;
+    s += i === 0 ? sp(50) : sp(50 - dx) + sp(50 + dx);
+  }
+  // 6) mücevherler
+  const gem = (x, y, r) => `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${col("g", gm)}" stroke="${c}" stroke-width=".8"/><circle cx="${f(x - r * .3)}" cy="${f(y - r * .3)}" r="${f(r * .36)}" fill="#fff" fill-opacity=".85"/>`;
+  s += gem(50, 50 - R - 1.5, t >= 6 ? 3.4 : 2.6);
+  if (ng >= 1) s += mir(gem(50 + R, 50, 2.6));
+  if (ng >= 2) s += mir(gem(50 + R * Math.cos(.785), 50 + R * Math.sin(.785), 2.3));
+  if (ng >= 3) s += mir(gem(50 + R * Math.cos(.785), 50 - R * Math.sin(.785), 2.3));
+  const cls = t >= 18 ? "rzg rzp" : t >= 8 ? "rzg" : "";
+  return `<svg class="fcv${cls ? " " + cls : ""}" viewBox="-20 -6 140 112" aria-hidden="true" style="stroke:none;fill:none;--gl:${b}">${s}</svg>`;
 }
-const sirAvatar = (ad, foto, g, tembel = true) => fxHtml(ad, foto, g, tembel ? ` data-gr="${e(ad)}"` : "");
+
+function yorumKarti(n) {   // yorum rozeti ilerlemesi + 31 çerçeve (kazanılanlar renkli)
+  const v = yorumSev(n), sn = yorumSonraki(n), cur = v ? YR[v - 1] : null;
+  return `<div class="kart"><div class="yildiz">${cur ? "Yorum rozeti: " + e(cur[1]) : "Henüz yorum rozeti yok"}</div>` +
+    `<small>${n} onaylı yorum${sn ? ` • ${e(sn[1])} için ${sn[0] - n} yorum kaldı` : " • Bütün yorum rozetleri kazanıldı!"}</small>` +
+    (sn ? `<progress max="${sn[0]}" value="${n}"></progress>` : "") +
+    `<details class="ycd"><summary>Bütün yorum rozetleri (1 – 1000)</summary><div class="ycgrid">${YR.map((r, i) => `<div class="${n >= r[0] ? "" : "kil"}"><div class="fx" data-yc="${i + 1}" style="--b:92px">${yorumCerceveSvg(i + 1)}<span class="ph" style="font-size:12px;font-weight:800;color:#fff">${r[0]}</span></div><b>${e(r[1])}</b></div>`).join("")}</div></details></div>`;
+}
+function fxHtml(ad, foto, g, ek, yt) {   // fotoğraf + süslü çerçeve (yorum rozeti varsa o) + rozet
+  const yk = yt && g !== "k" ? yt : 0, bw = (g === "k" ? .36 : g >= 14 ? .46 : g >= 4 ? .38 : .32) * (yk ? .62 : 1);
+  return `<div class="fx" data-cr="${g || 0}"${yk ? ` data-yc="${yk}"` : ""}${ek || ""}>${yk ? yorumCerceveSvg(yk) : cerceveSvg(g)}<span class="ph${foto ? " foto" : ""}"${foto ? ` style="background-image:url('${e(foto)}')"` : ""}>${foto ? "" : e(bas(ad))}</span>${g ? `<div class="fbd" style="--bw:${bw}" title="${e(rozetAdi(g))}">${rozetIkon(g, 64)}</div>` : ""}</div>`;
+}
+const sirAvatar = (ad, foto, g, tembel = true) => fxHtml(ad, foto, g, tembel ? ` data-gr="${e(ad)}"` : "", yorumSev(yorumSayisi(ad)));
 async function fotoDoldur(kok) {   // sıralamadaki satırların resimlerini yalnızca görünenler için çeker
   const el = [...kok.querySelectorAll(".fx[data-gr]")];
   const yok = [...new Set(el.map(x => x.dataset.gr))].filter(n => !(norm(n) in FOTO));
@@ -486,9 +566,9 @@ async function kurucuRozetSec(sc) {
   ogrenciCiz();
   try { await rpc("rozet_sec", {p_no: OGRC.numara, p_ad: OGRC.ad, p_rozet: String(sc)}); } catch (h) {}   // sunucuda varsa herkes görür
 }
-function profilBlok(ad, alt, n, foto, no) {   // isim yanında süslü çerçeveli avatar, rozet çerçevenin üstünde
+function profilBlok(ad, alt, n, foto, no, yt) {   // isim yanında süslü çerçeveli avatar, rozet çerçevenin üstünde
   n = etkinKitap(no, n); const ku = kurucuMu(no), g = gorunenRozet(no, n);
-  return `<div class="prof">${fxHtml(ad, foto, g)}<div><h2>${e(ad)}</h2>${ku ? '<div class="ku-etiket">KURUCU</div>' : ""}<p>${alt}</p></div></div>`;
+  return `<div class="prof">${fxHtml(ad, foto, g, "", yt)}<div><h2>${e(ad)}</h2>${ku ? '<div class="ku-etiket">KURUCU</div>' : ""}<p>${alt}</p></div></div>`;
 }
 function rozetKarti(n, no) {
   n = etkinKitap(no, n); const ku = kurucuMu(no), g = ku ? kurucuSecim(no) : 0, rz = ku ? rozetAdi(g) : rozetAd(n), sn = sonrakiRozet(n);
@@ -1067,7 +1147,7 @@ async function ogProfil(o) {   // sıralamadaki öğrencinin profili: rozetleri 
   const a = $("#ana"), k = kurucuSatiri(o), n = k ? Math.max(o.kitap, SON_ESIK) : o.kitap, g = siralamaRozeti(o);
   window.onscroll = null; window.scrollTo(0, 0);
   a.innerHTML = `<button id="ogg" class="geri2">← Sıralama</button><div class="prof">${sirAvatar(o.gorunen, FOTO[norm(o.gorunen)] || o.foto || o.profil_foto || "", g)}<div><h2>${e(o.gorunen)}</h2>${k ? '<div class="ku-etiket">KURUCU</div>' : ""}<p id="ogi">${o.kitap} kitap • ${o.sayfa} sayfa</p></div></div>
-    <h3>Rozetleri</h3><div class="kart">${rozetListe(n, !!k)}</div><h3 id="okh">Okuduğu kitaplar</h3><div id="okl"><p class="soluk">Yükleniyor...</p></div>`;
+    <h3>Rozetleri</h3><div class="kart">${rozetListe(n, !!k)}</div>${yorumSayisi(o.gorunen) ? yorumKarti(yorumSayisi(o.gorunen)) : ""}<h3 id="okh">Okuduğu kitaplar</h3><div id="okl"><p class="soluk">Yükleniyor...</p></div>`;
   $("#ogg").onclick = () => ciz();
   fotoDoldur(a);
   try {
@@ -1087,7 +1167,7 @@ function kurucuSirasi() {   // "Okuyanlar" sıralamasının en üstünde herkese
 function ogrenciCiz(mesaj) {
   const a = $("#ana");
   if (OGRC) {
-    a.innerHTML = `<button id="oc2" class="b geri2" style="float:right">Çıkış</button>${profilBlok(OGRC.ad, `${e(OGRC.sinif || "")} • No: ${e(OGRC.numara)}`, OGRC.okunan, undefined, OGRC.numara)}<div class="ozet">${OGRC.okunan} kitap, ${OGRC.sayfa} sayfa okudun</div>${rozetKarti(OGRC.okunan, OGRC.numara)}` +
+    a.innerHTML = `<button id="oc2" class="b geri2" style="float:right">Çıkış</button>${profilBlok(OGRC.ad, `${e(OGRC.sinif || "")} • No: ${e(OGRC.numara)}`, OGRC.okunan, undefined, OGRC.numara, yorumSev(yorumSayisi(OGRC.ad)))}<div class="ozet">${OGRC.okunan} kitap, ${OGRC.sayfa} sayfa okudun</div>${rozetKarti(OGRC.okunan, OGRC.numara)}${yorumKarti(yorumSayisi(OGRC.ad))}` +
       (OGRC.kitaplar.map(x => `<div class="kart"><b>${e(x.baslik)}</b><br><small>${tr(x.verilis)} → ${x.iade ? tr(x.iade) : "okuyorsun"}</small></div>`).join("") || "<p>Henüz kitap okumadın. Kütüphaneden bir kitap al!</p>");
     $("#oc2").onclick = () => { OGRC = null; delete localStorage.ogr; ogrenciCiz(); };
     if (kurucuMu(OGRC.numara)) a.querySelectorAll("[data-rz]").forEach(x => x.onclick = () => kurucuRozetSec(x.dataset.rz === "k" ? "k" : Number(x.dataset.rz)));
@@ -1135,11 +1215,11 @@ async function gonder(yol, govde, temsil) {
 
 async function yukle() {
   try {
-    const [k, p, y, s, z, d, og, sn, kl, pr] = await Promise.all([
+    const [k, p, y, s, z, d, og, sn, kl, pr, yy] = await Promise.all([
       get("kitaplar?select=id,baslik,yazar,kategori,ozet,kapak,durum,odunc_tarih,odunc_sayisi,sayfa,yayinevi,ana_id&order=baslik,id"), get("puanlar?select=kitap_id,puan&order=id"),
       get("yorumlar?select=kitap_id,puan&onayli=eq.true&puan=not.is.null&order=id"),
       get("siralar?select=kitap_id&onayli=eq.true&order=id"), get("sozler?select=metin&order=id"),
-      get("duyurular?select=*&order=id.desc"), gonder("rpc/ogrenci_siralamasi", {}, true).catch(() => []), gonder("rpc/sinif_siralamasi", {}, true).catch(() => []), gonder("rpc/kurucu_listesi", {}, true).catch(() => []), gonder("rpc/ogrenci_profilleri", {}, true).catch(() => [])]);
+      get("duyurular?select=*&order=id.desc"), gonder("rpc/ogrenci_siralamasi", {}, true).catch(() => []), gonder("rpc/sinif_siralamasi", {}, true).catch(() => []), gonder("rpc/kurucu_listesi", {}, true).catch(() => []), gonder("rpc/ogrenci_profilleri", {}, true).catch(() => []), get("yorumlar?select=okuyan,statu&onayli=eq.true&order=id").catch(() => [])]);
     const ana = {}, m = {}, pu = {}, yp = {}, sr = {};
     k.forEach(x => ana[x.id] = x.ana_id || x.id);
     const asil = k.filter(x => !x.ana_id);
@@ -1164,6 +1244,7 @@ async function yukle() {
     });
     K = asil; D = d; OG = og || []; SN = sn || []; KURUCULAR = Array.isArray(kl) ? kl : [];
     PROFIL = {}; (Array.isArray(pr) ? pr : []).forEach(x => { PROFIL[norm(x.gorunen)] = x; });
+    YS = {}; (Array.isArray(yy) ? yy : []).forEach(x => { const a = norm(x.okuyan); if (a && a !== "anonim" && x.statu !== "Anonim") YS[a] = (YS[a] || 0) + 1; });
     if (TOKEN && ROL === "y") { try { await demirbasYukle(); } catch (h) {} }
     ciz();
   } catch (h) {
@@ -1278,8 +1359,8 @@ async function ac(id) {
     const pf = {};
     if (y.length) { try { (await rpc("yorum_profilleri", {p_idler: y.map(c => c.id)})).forEach(r => { pf[r.yorum_id] = r; }); } catch (h) {} }
     const begenen = JSON.parse(localStorage.begenilen || "[]");
-    $("#yl").innerHTML = y.map(c => { const q = pf[c.id] || {}, g = q.rozet ? kurucuDeger(q.rozet) : q.okunan != null ? rozetSev(q.okunan) : 0;
-      return `<div class="yorum yc">${fxHtml(c.okuyan, q.foto, g)}<div class="yg">${c.sabit ? '<div class="sabit">▲ Sabitlenmiş yorum</div>' : ""}<b>${e(c.okuyan)}</b> [${e(c.statu)}] <span class="yildiz" style="font-size:14px">${c.puan ? yildiz(c.puan) : ""}</span> <small>${tr(c.tarih)}</small><br>${e(c.yorum)}<br><button class="begen ${begenen.includes(c.id) ? "b" : ""}" data-b="${c.id}">♥ ${begenen.includes(c.id) ? "Beğendin" : "Beğen"} · ${c.begeni || 0}</button></div></div>`; }).join("") || "Henüz yorum yok. İlk yorumu sen yap!";
+    $("#yl").innerHTML = y.map(c => { const q = pf[c.id] || {}, g = q.rozet ? kurucuDeger(q.rozet) : q.okunan != null ? rozetSev(q.okunan) : 0, yn = yorumSayisi(c.okuyan), yt = yorumSev(yn);
+      return `<div class="yorum yc">${fxHtml(c.okuyan, q.foto, g, "", yt)}<div class="yg">${c.sabit ? '<div class="sabit">▲ Sabitlenmiş yorum</div>' : ""}<b>${e(c.okuyan)}</b>${yt ? ` <span class="yrz" style="--yb:${YR[yt - 1][3]}" title="${yn} yorum">${e(YR[yt - 1][1])}</span>` : ""} [${e(c.statu)}] <span class="yildiz" style="font-size:14px">${c.puan ? yildiz(c.puan) : ""}</span> <small>${tr(c.tarih)}</small><br>${e(c.yorum)}<br><button class="begen ${begenen.includes(c.id) ? "b" : ""}" data-b="${c.id}">♥ ${begenen.includes(c.id) ? "Beğendin" : "Beğen"} · ${c.begeni || 0}</button></div></div>`; }).join("") || "Henüz yorum yok. İlk yorumu sen yap!";
     $("#yl").querySelectorAll("[data-b]").forEach(x => x.onclick = async () => {
       const yid = +x.dataset.b, l = JSON.parse(localStorage.begenilen || "[]");
       if (l.includes(yid)) return;
