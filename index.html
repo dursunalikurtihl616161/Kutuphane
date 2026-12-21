@@ -234,13 +234,46 @@ body[data-yz=et] #ana>*:not(#et){display:none!important}
 .ku-kutu.sec{box-shadow:inset 0 0 0 1.5px rgba(255,160,40,.45),0 0 0 2px var(--vurgu)}
 .ku-kutu.kil{opacity:.7}
 .sk-ku b .mini,.sk b .mini{margin-left:6px}
+
+/* ===== Masaüstü: su yeşili yan menü (küçültülebilir / kapatılabilir) ve 3'lü kitap kartları ===== */
+#navAraclar,#navAc{display:none}
+.ynot{margin-top:10px;padding:10px 12px;border-radius:12px;background:#E3F6EA;color:#14532D;font-weight:600;line-height:1.4}
+@media(prefers-color-scheme:dark){.ynot{background:#12392A;color:#C6F6D5}}
+.sk[data-og],.sk-ku{cursor:pointer}
+@media(min-width:900px){
+  :root{--navw:252px}
+  body[data-nav="dar"]{--navw:78px}
+  body[data-nav="kapali"]{--navw:0px}
+  body{padding:0 0 0 var(--navw);transition:padding-left .22s ease}
+  nav{width:var(--navw);overflow:hidden;transition:width .22s ease,transform .22s ease;background:linear-gradient(180deg,#2BB8A6 0%,#13897F 100%);border-right:0;box-shadow:4px 0 24px rgba(8,60,56,.28)}
+  nav::before{color:#fff;white-space:nowrap;overflow:hidden}
+  nav button{background:rgba(255,255,255,.16);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.24);white-space:nowrap}
+  nav button:hover{background:rgba(255,255,255,.28)}
+  nav button.on{background:linear-gradient(135deg,#1F3A5F 0%,#2B5086 100%);box-shadow:0 0 0 2px var(--vurgu),0 4px 12px rgba(0,0,0,.3);border-color:transparent}
+  #toast{left:calc(50% + var(--navw)/2)}
+  #navAraclar{display:flex;gap:8px;margin-top:auto;padding:12px 2px 0}
+  #navAraclar span{flex:1;text-align:center;padding:9px 6px;border-radius:12px;background:rgba(255,255,255,.2);color:#fff;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap;user-select:none}
+  #navAraclar span:hover{background:rgba(255,255,255,.34)}
+  body[data-nav="dar"] nav::before{content:"K";text-align:center;padding:4px 0 18px}
+  body[data-nav="dar"] nav button{justify-content:center;padding:12px 0}
+  body[data-nav="dar"] nav button span{display:none}
+  body[data-nav="dar"] #navAraclar{flex-direction:column}
+  body[data-nav="dar"] #navKapat{font-size:0}body[data-nav="dar"] #navKapat::before{content:"✕";font-size:14px}
+  body[data-nav="kapali"] nav{transform:translateX(-110%);box-shadow:none}
+  #navAc{position:fixed;top:14px;left:14px;z-index:5;width:46px;height:46px;border-radius:50%;align-items:center;justify-content:center;font-size:22px;color:#fff;cursor:pointer;background:linear-gradient(135deg,#2BB8A6,#13897F);box-shadow:0 4px 14px rgba(8,60,56,.4)}
+  body[data-nav="kapali"] #navAc{display:flex}
+  body[data-nav="kapali"] header{padding-left:80px}
+  main{max-width:1180px}
+  #lst{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #lst .kart.kitap{flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px}
+}
 </style>
 </head>
 <body>
 <header><img class="logo" src="data:image/png;base64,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" alt=""><div><b>Dursun Ali Kurt Anadolu İmam Hatip Lisesi</b><span>Kütüphane</span></div></header>
 <div id="soz"></div>
 <main id="ana"><div class="iskelet"></div><div class="iskelet"></div><div class="iskelet"></div></main>
-<nav><button data-s="k" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2z"/><path d="M8 7h8"/></svg><span>Kitaplar</span></button><button data-s="s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span>Sıralamalar</span></button><button data-s="d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span>Duyurular</span></button><button data-s="g"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Öğrenci</span></button><button data-s="o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></svg><span>Öğretmen</span></button></nav>
+<nav><button data-s="k" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2z"/><path d="M8 7h8"/></svg><span>Kitaplar</span></button><button data-s="s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span>Sıralamalar</span></button><button data-s="d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span>Duyurular</span></button><button data-s="g"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Öğrenci</span></button><button data-s="o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></svg><span>Öğretmen</span></button><div id="navAraclar"><span id="navKucult" role="button" tabindex="0">‹ Küçült</span><span id="navKapat" role="button" tabindex="0">✕ Kapat</span></div></nav><div id="navAc" role="button" tabindex="0" title="Menüyü aç">☰</div>
 <div id="detay" hidden></div>
 <div id="toast"></div>
 <script>
@@ -403,6 +436,7 @@ const bas = ad => { const k = String(ad || "").trim().split(/\s+/).filter(Boolea
 const KSEC = "kurucuRozet";
 const noEs = (x, y) => String(x ?? "").trim() === String(y ?? "").trim();
 const norm = t => String(t ?? "").trim().toLocaleLowerCase("tr");
+let SIRA = [];   // ekrandaki sıralama satırları
 let PROFIL = {};   // norm(görünen ad) -> {rozet}: sıralamada kurucu satırını tanımak için
 const FOTO = {};   // norm(görünen ad) -> profil resmi (sıralama satırları için tembel yüklenir)
 const kurucuSunucu = no => KURUCULAR.find(x => noEs(x.numara, no));
@@ -497,11 +531,12 @@ const ikon = n => `<i class="ik"><svg viewBox="0 0 24 24" aria-hidden="true">${I
 window.onafterprint = () => { delete document.body.dataset.yz; };
 document.addEventListener("keydown", ev => { if (ev.key === "Escape") $("#detay").hidden = true; });
 const AYETLER = [["Yaratan Rabbinin adıyla oku!","Alak/1"],["Oku! Rabbin sonsuz cömertlik sahibidir. O, kalemle öğretendir; insana bilmediğini öğretendir.","Alak/3-5"],["De ki: Hiç bilenlerle bilmeyenler bir olur mu?","Zümer/9"],["De ki: Rabbim, ilmimi artır.","Taha/114"],["Allah, sizden iman edenleri ve kendilerine ilim verilenleri derecelerle yükseltir.","Mücadele/11"],["Allah'tan, kulları arasında ancak âlimler gereğince korkar.","Fatır/28"],["Allah hikmeti dilediğine verir; kime hikmet verilmişse ona çok hayır verilmiştir.","Bakara/269"],["Nûn. Kaleme ve yazdıklarına andolsun.","Kalem/1"],["Rahman, Kur'an'ı öğretti. İnsanı yarattı, ona beyanı öğretti.","Rahman/1-4"],["Bu misalleri insanlara veriyoruz; onları ancak bilenler anlar.","Ankebut/43"],["Bilmiyorsanız, ilim ehline sorun.","Nahl/43"],["Kur'an'ı ağır ağır, tane tane oku.","Müzzemmil/4"],["Dillerinizin ve renklerinizin farklı olması O'nun delillerindendir. Bunda bilenler için ibretler vardır.","Rum/22"],["Her ilim sahibinin üstünde (daha) bilen bir vardır.","Yusuf/76"],["Hayır, o (Kur'an), kendilerine ilim verilenlerin kalplerinde apaçık âyetlerdir.","Ankebut/49"],["Hakkında bilgin olmayan şeyin peşine düşme.","İsra/36"]];
-const KAT = ["Dua / Zikir / Evrad", "Peygamberler / Kıssalar", "Hz. Muhammed / Siyer", "Sahabe / İslam Büyükleri", "Hadis", "Tefsir", "Kur'an / Meal / Tecvid", "Fıkıh / Hukuk", "İlmihal / İbadet", "Akaid / Kelam", "İslam Felsefesi / Düşüncesi", "Tasavvuf / Mevlana", "Tasavvuf / Tarikatlar", "Mezhepler / Alevilik / Mezhepler Tarihi", "Dinler Tarihi / Karşılaştırmalı Din", "Ahlak / Değerler", "Kadın / Aile / Evlilik", "Çocuk Edebiyatı", "Gençlik / Kişisel Gelişim", "Sağlık / Tıp", "Bilim / Doğa / Teknoloji", "Coğrafya / Gezi / Yöresel", "Atatürk / Cumhuriyet / Milli Mücadele", "Çanakkale / Savaşlar / Askerî", "Osmanlı Tarihi", "Türk / İslam Tarihi", "Siyaset / Ekonomi / Devlet", "Sanat / Mimari / Müzik", "Mitoloji / Destan / Halk Edebiyatı", "Sözlük / Ansiklopedi", "Dergi / Süreli Yayın", "Arapça / Yabancı Dil", "Türkçe / Dil Bilgisi", "Eğitim / Pedagoji", "Psikoloji / Sosyoloji", "Felsefe", "Biyografi", "Anı / Günlük / Mektup", "Edebiyat İnceleme / Eleştiri", "Deneme / Makale / Söyleşi", "Tiyatro / Oyun", "Şiir / Divan", "Hikâye / Öykü", "Din / İslam (Genel)", "Dünya Edebiyatı (Roman/Klasik)", "Türk Edebiyatı (Roman)", "Roman / Edebi Eser (tahmin)", "Tarih / Yöresel (tahmin)", "Diğer / Belirsiz"];
+const KAT = ["Dua", "Siyer", "Sahabe", "Hadis", "Tefsir", "Kur'an", "Fıkıh", "İlmihal", "Akaid", "Tasavvuf", "Dinler Tarihi", "Ahlak", "Aile", "Çocuk Edebiyatı", "Kişisel Gelişim", "Sağlık", "Bilim", "Coğrafya", "Atatürk", "Savaşlar", "Osmanlı Tarihi", "Tarih", "Siyaset", "Sanat", "Mitoloji", "Sözlük", "Yabancı Dil", "Türkçe", "Eğitim", "Psikoloji", "Felsefe", "Biyografi", "İnceleme", "Deneme", "Tiyatro", "Şiir", "Hikâye", "Dünya Edebiyatı", "Roman", "Diğer"];   // 40 tür, her biri tek
+const KAT_ESLE = {"Dua / Zikir / Evrad":"Dua","Peygamberler / Kıssalar":"Siyer","Hz. Muhammed / Siyer":"Siyer","Sahabe / İslam Büyükleri":"Sahabe","Kur'an / Meal / Tecvid":"Kur'an","Fıkıh / Hukuk":"Fıkıh","İlmihal / İbadet":"İlmihal","Akaid / Kelam":"Akaid","İslam Felsefesi / Düşüncesi":"Felsefe","Tasavvuf / Mevlana":"Tasavvuf","Tasavvuf / Tarikatlar":"Tasavvuf","Mezhepler / Alevilik / Mezhepler Tarihi":"Akaid","Dinler Tarihi / Karşılaştırmalı Din":"Dinler Tarihi","Ahlak / Değerler":"Ahlak","Kadın / Aile / Evlilik":"Aile","Gençlik / Kişisel Gelişim":"Kişisel Gelişim","Sağlık / Tıp":"Sağlık","Bilim / Doğa / Teknoloji":"Bilim","Coğrafya / Gezi / Yöresel":"Coğrafya","Atatürk / Cumhuriyet / Milli Mücadele":"Atatürk","Çanakkale / Savaşlar / Askerî":"Savaşlar","Türk / İslam Tarihi":"Tarih","Siyaset / Ekonomi / Devlet":"Siyaset","Sanat / Mimari / Müzik":"Sanat","Mitoloji / Destan / Halk Edebiyatı":"Mitoloji","Sözlük / Ansiklopedi":"Sözlük","Dergi / Süreli Yayın":"Diğer","Arapça / Yabancı Dil":"Yabancı Dil","Türkçe / Dil Bilgisi":"Türkçe","Eğitim / Pedagoji":"Eğitim","Psikoloji / Sosyoloji":"Psikoloji","Sosyoloji / Psikoloji / Toplum":"Psikoloji","Anı / Günlük / Mektup":"Biyografi","Edebiyat İnceleme / Eleştiri":"İnceleme","Deneme / Makale / Söyleşi":"Deneme","Tiyatro / Oyun":"Tiyatro","Şiir / Divan":"Şiir","Hikâye / Öykü":"Hikâye","Din / İslam (Genel)":"İlmihal","Roman / Edebi Eser":"Roman","Roman / Edebi Eser (tahmin)":"Roman","Dil / Dil Bilgisi":"Türkçe","Diğer / Belirsiz":"Diğer","Dünya Edebiyatı (Roman/Klasik)":"Dünya Edebiyatı","Türk Edebiyatı (Roman)":"Roman","Tarih / Yöresel (tahmin)":"Tarih","Masal":"Çocuk Edebiyatı","Destan":"Mitoloji","Anı":"Biyografi","Gezi":"Coğrafya","Din Bilgisi":"İlmihal","Sosyoloji":"Psikoloji","Teknoloji":"Bilim","Matematik":"Bilim","Fizik":"Bilim","Kimya":"Bilim","Biyoloji":"Bilim","Edebiyat":"İnceleme","Dil Öğrenimi":"Yabancı Dil","Spor":"Sağlık","Polisiye":"Roman","Macera":"Roman","Bilim Kurgu":"Roman","Fantastik":"Roman","Klasikler":"Dünya Edebiyatı","Gençlik":"Kişisel Gelişim","Sınav Hazırlık":"Eğitim","Dergi":"Diğer"};   // eski adlar -> yeni tür
 const KAT_V = {"kural":[["Dua / Zikir / Evrad",["(?<![\\p{L}\\p{N}_])dua","cevşen","zikir","evrad","salavat","münacat","virdi"]],["Peygamberler / Kıssalar",["peygamberler","kıssa","hz\\. ?(adem|nuh|ibrahim|musa|isa|yusuf|süleyman|davud|yakup)","enbiya"]],["Hz. Muhammed / Siyer",["siyer","hz\\. ?muhammed","sevgili peygamber","peygamberimiz","asr-ı saadet","alemlere rahmet","hz\\. peygamber","mevlid"]],["Sahabe / İslam Büyükleri",["sahabe","sahabi","ashab","hz\\. ?(ebu bekir|ömer|osman|ali|hamza|hatice|aişe|fatıma|bilal)","imam ali","halife","veysel karani","imam-ı azam","ebu hanife"]],["Hadis",["hadis","buhari","müslim","sünen","tirmizi"]],["Tefsir",["tefsir","fizılal","fi zilal","mefatih"]],["Kur'an / Meal / Tecvid",["(?<![\\p{L}\\p{N}_])meal","kur.an","kuran","(?<![\\p{L}\\p{N}_])ayet","(?<![\\p{L}\\p{N}_])sure","sûre","tecvid","cüz(?![\\p{L}\\p{N}_])","mushaf","yasin"]],["Fıkıh / Hukuk",["fıkıh","fıkh","fetva","usul-i","usulü","hukuk","mezhep","kanun","mecelle","anayasa"]],["İlmihal / İbadet",["ilmihal","(?<![\\p{L}\\p{N}_])namaz","(?<![\\p{L}\\p{N}_])oruç","(?<![\\p{L}\\p{N}_])hac(?![\\p{L}\\p{N}_])","(?<![\\p{L}\\p{N}_])hacc","zekat","abdest","hutbe","ibadet","kurban","umre","helal","haram","dini bilgiler"]],["Akaid / Kelam",["kelam","akaid","akâid","maturidi","eş.ari","itikad","ehl-i sünnet","mutezile","cebr","kader","tevhid","fıkh-ı ekber"]],["İslam Felsefesi / Düşüncesi",["islam felsefe","islam düşünce","islam'?ın düşünce","tehafüt","farabi","ibn sina","ibn rüşd","ibn haldun","yeni kelam","islam ve modern","islam medeniyet","islam bilim"]],["Tasavvuf / Mevlana",["mesnevi","mevlana","mevlânâ","mevlevi","şems","şemsi","divan-ı kebir"]],["Tasavvuf / Tarikatlar",["tasavvuf","yunus emre","ibn arabi","ibn-i arabi","tarikat","sufi","sûfi","derviş","gazali","gazzali","mürşid","nakşi","bektaş","hacı bayram","abdülkadir geylani"]],["Mezhepler / Alevilik / Mezhepler Tarihi",["alevi","bektaş","şii","şia","mezhepler","babilik","bahai","vahhabi","selefi","cemaat","tarikatlar"]],["Dinler Tarihi / Karşılaştırmalı Din",["dinler","tevrat","incil","hristiyan","musevi","yahudi","budizm","hinduizm","din sosyoloji","din psikoloji","din felsefe","oryantalizm","müsteşrik"]],["Ahlak / Değerler",["ahlak","erdem","edep","sabır","tevekkül","vicdan"]],["Kadın / Aile / Evlilik",["kadın","aile","evlilik","eş(?![\\p{L}\\p{N}_])","anne","baba(?![\\p{L}\\p{N}_])","hanım"]],["Çocuk Edebiyatı",["masal","çocuk","minik","küçük prens","fabl","peri(?![\\p{L}\\p{N}_])","sevimli"]],["Gençlik / Kişisel Gelişim",["gençlik","gençler","başarı","motivasyon","yol haritası","liderlik","kariyer","mutluluk","zihin","iletişim","stres","başarılı"]],["Sağlık / Tıp",["sağlık","doktor","hastalık","tıp(?![\\p{L}\\p{N}_])","beslenme","bağımlı","diyet","ilaç"]],["Bilim / Doğa / Teknoloji",["bilim","astronomi","evren","fizik","kimya","biyoloji","bilgisayar","matematik","doğa","teknoloji","uzay","hayvan","bitki"]],["Coğrafya / Gezi / Yöresel",["gezi","seyahat","seyahatname","coğrafya","karadeniz","trabzon","rize","giresun","sürmene","yöre","harita","şehir","istanbul","kahire","şam(?![\\p{L}\\p{N}_])","yol hikay"]],["Atatürk / Cumhuriyet / Milli Mücadele",["atatürk","kurtuluş","cumhuriyet","milli mücadele","istiklal harbi","inkılap","kuvayi milliye","lozan"]],["Çanakkale / Savaşlar / Askerî",["çanakkale","savaş","cephe","harb","ordu","asker","gazi(?![\\p{L}\\p{N}_])","57\\.alay","şehit","yemen"]],["Osmanlı Tarihi",["osmanlı","sultan","padişah","fetih","yıldırım bayezid","fatih","kanuni","mihrimah","enderun","divan-ı hümayun","tanzimat"]],["Türk / İslam Tarihi",["selçuk","türk tarih","türkistan","orta asya","emevi","abbasi","endülüs","kurtuba","islam tarih","bizans","tarih(?![\\p{L}\\p{N}_])","tarihi(?![\\p{L}\\p{N}_])"]],["Siyaset / Ekonomi / Devlet",["siyaset","ekonomi","demokrasi","devlet","komünizm","kapitalizm","liberal","emperyal","terör","laiklik","seçim","parti","ideoloji","küresel"]],["Sanat / Mimari / Müzik",["sanat","mimari","müzik","hat(?![\\p{L}\\p{N}_])","hattat","resim","minyatür","sinema","tezhip","musiki"]],["Mitoloji / Destan / Halk Edebiyatı",["destan","mitoloji","efsane","halk","türkü","dede korkut","kerem","ilyada","odesa","odise","ayyar","battal"]],["Sözlük / Ansiklopedi",["sözlü[kğ]","ansiklopedi","lügat","kamus","(?<![\\p{L}\\p{N}_])muc[e]?am","terimler","atlas"]],["Dergi / Süreli Yayın",["dergi","mecmua","(?<![\\p{L}\\p{N}_])sayı(?![\\p{L}\\p{N}_])","sayısı","sebilürreşad","sırat-ı müstakim","gazete"]],["Arapça / Yabancı Dil",["arapça","ingilizce","osmanlıca","farsça","almanca","fransızca","sarf","nahiv","pratik arapça"]],["Türkçe / Dil Bilgisi",["dil bilgisi","gramer","imla","türkçe","dilbilgisi","yazım","deyim","atasöz","dil(?![\\p{L}\\p{N}_])"]],["Eğitim / Pedagoji",["eğitim","öğretim","pedagoji","öğretmen","okul","öğrenci","ders(?![\\p{L}\\p{N}_])","din eğitimi"]],["Psikoloji / Sosyoloji",["psikoloji","sosyoloji","toplum","kimlik","modernlik","antropoloji","sosyal","insan(?![\\p{L}\\p{N}_])","kültür","medya"]],["Felsefe",["felsefe","filozof","metafizik","mantık","varoluş","etik(?![\\p{L}\\p{N}_])","hermeneutik","nietzsche","sokrates","platon","aristo","descartes","kant(?![\\p{L}\\p{N}_])","ontoloji","ütopya"]],["Biyografi",["biyografi","hayatı","hayat hikaye","yaşam öyküsü","otobiyografi","portre","monografi"]],["Anı / Günlük / Mektup",["hatıra","anılar","(?<![\\p{L}\\p{N}_])anı(?![\\p{L}\\p{N}_])","günlük","mektup","hatırat","anılarım"]],["Edebiyat İnceleme / Eleştiri",["edebiyat","eleştiri","tahlil","inceleme","şiir[ie]?n?","poetika","roman.? (sanat|tekni)","edebi"]],["Deneme / Makale / Söyleşi",["deneme","makale","söyleşi","yazılar","konuşma","bildiri","sempozyum","armağan","araştırma","fıkra"]],["Tiyatro / Oyun",["piyes","tiyatro","oyun(?![\\p{L}\\p{N}_])","oyunu","komedi","trajedi","macbeth","hamlet","otello","kral lear"]],["Şiir / Divan",["şiir","divan","dîvân","safahat","şair","rubai","gazel","kaside","antoloji","mısra"]],["Hikâye / Öykü",["hikaye","hikâye","öykü","anlatı"]],["Din / İslam (Genel)",["islam","i̇slam","din(?![\\p{L}\\p{N}_])","dini(?![\\p{L}\\p{N}_])","allah","cennet","cehennem","ahiret","diyanet","mescid","cami","ramazan","kandil","şeriat","ümmet","müslüman","hz\\.","hazret","imam","ulema","uleması","medrese","vahiy","vahyin"]]],"siir":["sezai karakoç","necip fazıl","mehmet akif","cemal süreya","nazım hikmet","yahya kemal","fuzuli","baki","nedim","karacaoğlu","yunus emre","cahit sıtkı","ahmet haşim","orhan veli","attila ilhan","ahmed arif","arif nihat","ece ayhan","ismet özel","nâzım","halil cibran","kahlil gibran","mevlana","mevlâna","hafız","sadi","ömer hayyam","nizami","attar","cami","molla cami","bedri rahmi","özdemir asaf","can yücel","edip cansever","turgut uyar","ziya gökalp","ahmet kutsi"],"dunya":["dostoyevski","tolstoy","kafka","stendhal","jack london","dickens","victor hugo","balzac","flaubert","gogol","çehov","orwell","dan brown","coelho","zweig","zweng","hesse","camus","sartre","hemingway","hemıngway","christie","bronte","austen","twain","twaın","verne","dumas","puşkin","turgenyev","gorki","soljenitsin","nabokov","marquez","saramago","eco","tolkien","rowling","steinbeck","remarque","shelley","wilde","fowles","mann","fitzgerald","kazantzakis","hamsun","doyle","goethe","zola","voltaire","maalouf","istrati","istratı","spyri","sarah jio","palmer","freeman","cristy","bergman","aytmatov","shakespeare","homeros","thomas more","carroll","lewis"],"turk":["dostoyevski","tolstoy","kafka","aytmatov","stendhal","jack london","dickens","victor hugo","balzac","flaubert","gogol","çehov","pamuk","yaşar kemal","kemal tahir","reşat nuri","halide edip","peyami safa","tanpınar","rahmi gürpınar","mustafa kutlu","nazan bekiroğlu","sabahattin ali","oğuz atay","orwell","dan brown","coelho","zweig","zweng","hesse","camus","sartre","hemingway","christie","sadık albayrak","yavuz bahadıroğlu","elif şafak","ayşe kulin","ağaoğlu","tarık buğra","atsız","ahmet ümit","livaneli","latife tekin","orhan kemal","baykurt","refik halit","yakup kadri","bronte","austen","mark twain","jules verne","dumas","puşkin","turgenyev","gorki","soljenitsin","nabokov","marquez","saramago","umberto eco","tolkien","rowling","steinbeck","remarque","mary shelley","oscar wilde","john fowles","thomas mann","tolstoi","lev nikolayeviç","nikolay","fitzgerald","kazantzakis","knut hamsun","robert louis","conan doyle","selim ileri","buket uzuner","murathan mungan","tezer özlü","hasan ali toptaş","bilge karasu","ihsan oktay anar","mehmet eroğlu","kemal bilbaşar","samiha ayverdi","mehmet rauf","ömer seyfettin","ahmet mithat","namık kemal","şemsettin sami","recaizade","nabizade","hüseyin rahmi","halit ziya","mizancı","abdülhak hamit","sinan yağmur","ruhi özcan","m.necati sepetçioğlu","necati sepetçioğlu","hasan dilekoğlu","ismail karagöz","merve çakır","mehmet doğan"],"ek":[["Roman / Edebi Eser",["sarah jio","ahmet hikmet müftüoğlu","hikmet müftüoğlu","goethe","cengiz dağcı","gülten dayıoğlu","sibel erarslan","ingmar bergman","ipek ongun","kimberley freeman","johanna spyri","halid ziya","emine işınsu","panaıt","istrati","mark twa","voltaire","emile zola","amin maalouf","cristy brown","nurdan damla","ahmet midhat","halit ertuğrul","michael palmer","şule yüksel şenler","abdurrahim karakoç","cahit zarifoğlu","nuri pakdil","sadık yalsızuçanlar","osman çeviksoy","beydaba","kişimoto"]],["Din / İslam (Genel)",["fahruddin er-razi","razi","zekeriya şahin","mehmed sofuoğlu","dilaver cebeci","ahmed günbay","sait çamlıca","ibrahim canan","mehmed niyazı","orhan yeniaras","sait başer","filiz demirci","muhammed hamidullah","bediüzzaman","said nursi","ibn kayyim","ibn kesir","hacı ibrahim mutlu","süleyman uludağ","mustafa çiftçi","adem özköse","nurullah genç","mustafa kara","mustafa ulusoy","yüksel salman","yücel feyzioğlu","okay tiryakioğlu","hayati inanç","ahmet akay azak","fatih duman","aydın hız"]],["Tarih",["ilber ortaylı","şevket süreyya","enver behnan","falih rıfkı","evliya çelebi","piri reis","mustafa kemal atatürk","atatürk","yusuf has hacib","bahadır yenişehirlioğlu","ihsan süreyya sırma","grigory petrov"]],["Sosyoloji / Psikoloji / Toplum",["kemal sayar","gülseren budayıcıoğlu","jeffrey j. fox","fatma barbarosoğlu"]]],"yay":[["Din / İslam (Genel)",["diyanet","dib ","dib y","türkiye diyanet","tdv","işaret","nesil","hikmet neşriyat","çağrı","yeni ufuk","sır yayıncılık"]],["Dil / Dil Bilgisi",["türk dil kurumu"]],["Tarih",["trabzon valiliği","kültür bakanlığı","gençlik ve spor","tercüman","valiliği","belediye","kaymakamlığı"]],["Roman / Edebi Eser",["can yayınları","can sanat","everest","timaş","ötüken","panama","yason","remzi","artemis","olympia","olympıa","arkadya","akvaryum","heyamola","gece kitaplığı","beyaz balina","kalipso","alfa","doğan kitap","wordsworth","yapı kredi","iş bankası","milliyet","destek","epsilon","inkılap","iletişim","pınar","gülhane","gönül","akçağ","kapı","dergah","kültür yayınları"]]],"liste":["Dua / Zikir / Evrad","Peygamberler / Kıssalar","Hz. Muhammed / Siyer","Sahabe / İslam Büyükleri","Hadis","Tefsir","Kur'an / Meal / Tecvid","Fıkıh / Hukuk","İlmihal / İbadet","Akaid / Kelam","İslam Felsefesi / Düşüncesi","Tasavvuf / Mevlana","Tasavvuf / Tarikatlar","Mezhepler / Alevilik / Mezhepler Tarihi","Dinler Tarihi / Karşılaştırmalı Din","Ahlak / Değerler","Kadın / Aile / Evlilik","Çocuk Edebiyatı","Gençlik / Kişisel Gelişim","Sağlık / Tıp","Bilim / Doğa / Teknoloji","Coğrafya / Gezi / Yöresel","Atatürk / Cumhuriyet / Milli Mücadele","Çanakkale / Savaşlar / Askerî","Osmanlı Tarihi","Türk / İslam Tarihi","Siyaset / Ekonomi / Devlet","Sanat / Mimari / Müzik","Mitoloji / Destan / Halk Edebiyatı","Sözlük / Ansiklopedi","Dergi / Süreli Yayın","Arapça / Yabancı Dil","Türkçe / Dil Bilgisi","Eğitim / Pedagoji","Psikoloji / Sosyoloji","Felsefe","Biyografi","Anı / Günlük / Mektup","Edebiyat İnceleme / Eleştiri","Deneme / Makale / Söyleşi","Tiyatro / Oyun","Şiir / Divan","Hikâye / Öykü","Din / İslam (Genel)","Dünya Edebiyatı (Roman/Klasik)","Türk Edebiyatı (Roman)","Roman / Edebi Eser (tahmin)","Tarih / Yöresel (tahmin)","Diğer / Belirsiz"]};
 const _kl = s => String(s ?? "").replace(/İ/g, "i").replace(/I/g, "ı").toLowerCase();
 const KAT_RX = KAT_V.kural.map(([c, ps]) => [c, ps.map(p => new RegExp(p, "u"))]);
-function kategoriBul(ad, yazar, yayin) {   // [kategori, yöntem] — kural tabanlı tahmin
+function kategoriBulHam(ad, yazar, yayin) {   // [kategori, yöntem] — kural tabanlı tahmin
   const a = _kl(ad), y = _kl(yazar), p = _kl(yayin), var_ = l => l.some(k => y.includes(k));
   if (!a.trim()) return ["Diğer / Belirsiz", "Belirlenemedi"];
   for (const [c, rs] of KAT_RX) if (rs.some(r => r.test(a))) return [c, "Başlıktan"];
@@ -517,7 +552,8 @@ function kategoriBul(ad, yazar, yayin) {   // [kategori, yöntem] — kural taba
   }
   return ["Diğer / Belirsiz", "Belirlenemedi"];
 }
-const katlar = () => [...new Set([...KAT, ...K.map(b => b.kategori).filter(Boolean)])];
+const kategoriBul = (ad, yazar, yayin) => { const [c, y] = kategoriBulHam(ad, yazar, yayin); return [KAT_ESLE[c] || c, y]; };
+const katlar = () => KAT;
 let K = [], D = [], OG = [], SN = [], sek = "k", alt = "okunan", okt = "kitap", ara = "", kat = "";
 
 async function ag(url, secenek, n = 3) {
@@ -638,7 +674,8 @@ async function personelAc() {   // giriş yapıldıktan (veya e-posta onay bağl
       if (ROL === "o" && durum === "yok") return ogretmenTamamla();
       if (ROL === "y") { yv = "menu"; duz = null; bildirildi = false; await demirbasYukle(); return yonCiz(); }
       const [o, g] = await Promise.all([getT("ogrenciler?select=*&order=sinif,ad"), getT("gecmis?select=*&order=id.desc")]);
-      OGR = o; GEC = {}; g.forEach(x => (GEC[x.ogrenci_no] ??= []).push(x));
+      OGR = o.filter(x => !x.gizli); const acikNo = new Set(OGR.map(x => String(x.numara))); GEC = {};   // yönetici gizlediyse öğretmen görmez
+      g.forEach(x => { if (acikNo.has(String(x.ogrenci_no))) (GEC[x.ogrenci_no] ??= []).push(x); });
       ovs = {sev: 0, sinif: "", no: ""}; ogretmenCiz();
   } catch (h) { ogretmenGiris(h.message === "oturum" ? "Oturum doldu, tekrar girin." : h.message); }
 }
@@ -847,24 +884,25 @@ function yonKitap(a, geri) {
   };
 }
 function yonKat(a, geri) {
-  a.innerHTML = `${geri}<h2 style="margin-top:0">Kategorileri Otomatik Doldur</h2><div class="kart"><p class="soluk" style="margin-top:0">Kitap adına, yazara ve yayınevine bakarak kategori tahmin edilir. Tahmin %100 doğru olmaz; sonradan kitabı düzenleyerek değiştirebilirsiniz.</p>
+  a.innerHTML = `${geri}<h2 style="margin-top:0">Kategorileri Otomatik Doldur</h2><div class="kart"><p class="soluk" style="margin-top:0">Kitap adına, yazara ve yayınevine bakarak kategori belirlenir. Sonuç her zaman kusursuz olmaz; sonradan kitabı düzenleyerek değiştirebilirsiniz.</p>
     <select id="km"><option value="bos">Sadece kategorisi boş, "Diğer" veya listede olmayanlar</option><option value="hepsi">Bütün kitaplar (mevcut kategorileri de değiştirir)</option></select>
     <button id="kon">Önizle</button></div>
-    <div class="kart"><p class="soluk" style="margin-top:0">Bütün kitapların kategorisini tek seferde kaldırır (hepsi "Diğer / Belirsiz" olur).</p>
+    <div class="kart"><p class="soluk" style="margin-top:0">Bütün kitapların kategorisini tek seferde kaldırır (hepsi "Diğer" olur).</p>
     <button id="ktemiz" class="r">Bütün kategorileri kaldır</button></div><div id="kz"></div>`;
   $("#ktemiz").onclick = async () => {
     if (!confirm("Bütün kitapların kategorisi kaldırılacak. Emin misiniz?")) return;
     $("#ktemiz").disabled = true; $("#ktemiz").textContent = "Kaldırılıyor...";
     try {
       const idler = K.flatMap(b => b.tum.map(x => x.id));
-      for (let i = 0; i < idler.length; i += 150) await api("PATCH", `kitaplar?id=in.(${idler.slice(i, i + 150).join(",")})`, {kategori: "Diğer / Belirsiz"});
+      for (let i = 0; i < idler.length; i += 150) await api("PATCH", `kitaplar?id=in.(${idler.slice(i, i + 150).join(",")})`, {kategori: "Diğer"});
       bildir("Bütün kategoriler kaldırıldı."); await yukle(); yGit("katdoldur");
     } catch (h) { hata(h); yGit("katdoldur"); }
   };
   $("#kon").onclick = () => {
     const hepsi = $("#km").value === "hepsi", gecerli = new Set(KAT);
+    const yeniKat = b => { const o = b.kategori || ""; return !hepsi && o && !/^Diğer/.test(o) && KAT_ESLE[o] ? KAT_ESLE[o] : kategoriBul(b.baslik, b.yazar, b.yayinevi)[0]; };
     const is = K.filter(b => hepsi || !b.kategori || /^Diğer/.test(b.kategori) || !gecerli.has(b.kategori))
-      .map(b => [b, kategoriBul(b.baslik, b.yazar, b.yayinevi)[0]]).filter(([b, c]) => c !== b.kategori);
+      .map(b => [b, yeniKat(b)]).filter(([b, c]) => c !== b.kategori);
     const grup = {}; is.forEach(([b, c]) => (grup[c] ??= []).push(b));
     const sirali = Object.entries(grup).sort((x, y) => y[1].length - x[1].length);
     $("#kz").innerHTML = is.length ? `<div class="kart"><b>${is.length} kitabın kategorisi değişecek</b>` + sirali.map(([c, l]) => `<div class="sira"><span style="flex:1">${e(c)}</span><b>${l.length}</b></div>`).join("") + `<button id="kuy">Uygula (${is.length} kitap)</button></div>` : '<div class="kart">Değişecek kitap yok.</div>';
@@ -884,7 +922,7 @@ function kitapForm(a, geri) {
   const b = duz, yeni = !b.id, sonraki = Math.max(0, ...K.flatMap(x => x.tum.map(c => parseInt(c.demirbas) || 0))) + 1;
   a.innerHTML = `${geri}<h2 style="margin-top:0">${yeni ? "Yeni Kitap" : "Kitabı Düzenle"}</h2><div class="kart">
     <input id="f1" placeholder="Kitap adı" value="${e(b.baslik || "")}"><input id="f2" placeholder="Yazar" value="${e(b.yazar || "")}">
-    <select id="f3">${katlar().map(c => `<option ${c === (b.kategori || "Diğer / Belirsiz") ? "selected" : ""}>${e(c)}</option>`).join("")}</select>
+    <select id="f3">${katlar().map(c => `<option ${c === (b.kategori || "Diğer") ? "selected" : ""}>${e(c)}</option>`).join("")}</select>
     <input id="f4" inputmode="numeric" placeholder="Sayfa sayısı" value="${b.sayfa || ""}"><input id="f5" placeholder="Yayınevi" value="${e(b.yayinevi || "")}">
     <input id="f6" placeholder="Demirbaş no" value="${e(yeni ? (sonraki > 1 ? sonraki : "") : (b.demirbas || ""))}">
     <textarea id="f7" rows="4" placeholder="Kısa özet">${e(b.ozet || "")}</textarea>
@@ -963,30 +1001,36 @@ function yonEtiket(a, geri) {
 async function yonOgr(a, geri) {
   const og = await getT("ogrenciler?select=*&order=sinif,ad");
   const kartlar = q => og.filter(o => !q || (o.numara + " " + o.ad + " " + (o.sinif || "") + " " + (o.lakap || "")).toLowerCase().includes(q)).slice(0, 100).map(o => {
-    const dis = o.siralamada === false;
-    return `<div class="kart"><b>${e(o.ad)}</b> <span class="chip ${dis ? "g" : ""}">${dis ? "Sıralamada değil" : "Sıralamada"}</span><br><small>No ${e(o.numara)} • ${e(o.sinif || "sınıfsız")}${o.lakap ? " • " + e(o.lakap) : ""} • ${o.kendi_kaydi ? "kendisi kaydoldu" : "yönetici ekledi"}</small>
-      <div class="satir"><button data-du="${e(o.numara)}">Düzenle</button><button class="b" data-si="${e(o.numara)}">${dis ? "Sıralamaya Ekle" : "Sıralamadan Çıkar"}</button><button class="r" data-sl="${e(o.numara)}">Sil</button></div></div>`;
+    const dis = o.siralamada === false, gz = o.gizli === true;
+    return `<div class="kart"><b>${e(o.ad)}</b> <span class="chip ${dis ? "g" : ""}">${dis ? "Sıralamada değil" : "Sıralamada"}</span>${gz ? ' <span class="chip g">Öğretmenlerden gizli</span>' : ""}<br><small>No ${e(o.numara)} • ${e(o.sinif || "sınıfsız")}${o.lakap ? " • " + e(o.lakap) : ""} • ${o.kendi_kaydi ? "kendisi kaydoldu" : "yönetici ekledi"}</small>
+      <div class="satir"><button data-du="${e(o.numara)}">Düzenle</button><button class="b" data-si="${e(o.numara)}">${dis ? "Sıralamaya Ekle" : "Sıralamadan Çıkar"}</button>${"gizli" in o ? `<button data-gz="${e(o.numara)}">${gz ? "Öğretmene Göster" : "Öğretmenden Gizle"}</button>` : ""}<button class="r" data-sl="${e(o.numara)}">Sil</button></div></div>`;
   }).join("") || "<p>Sonuç yok.</p>";
   const bagla = () => {
     const k = no => og.find(o => o.numara === no), yol = no => `ogrenciler?numara=eq.${encodeURIComponent(no)}`;
     a.querySelectorAll("[data-du]").forEach(x => x.onclick = () => ogrDuzenle(a, geri, k(x.dataset.du)));
     a.querySelectorAll("[data-si]").forEach(x => x.onclick = async () => { const o = k(x.dataset.si); try { await api("PATCH", yol(o.numara), {siralamada: o.siralamada === false}); yonCiz(); } catch (h) { hata(h); } });
+    a.querySelectorAll("[data-gz]").forEach(x => x.onclick = async () => { const o = k(x.dataset.gz); try { await api("PATCH", yol(o.numara), {gizli: o.gizli !== true}); yonCiz(); } catch (h) { hata(h); } });
     a.querySelectorAll("[data-sl]").forEach(x => x.onclick = async () => {
       const o = k(x.dataset.sl); if (!confirm(`${o.ad} silinsin mi? Okuma geçmişi de silinir.`)) return;
       try { await api("DELETE", yol(o.numara)); yonCiz(); } catch (h) { hata(h); }
     });
   };
-  a.innerHTML = `${geri}<h2 style="margin-top:0">Öğrenciler</h2><input id="oa" type="search" placeholder="Ara (ad, numara, sınıf, lakap)..."><div id="ol">${kartlar("")}</div><small>İlk 100 sonuç gösterilir, aramayla daraltın.</small>`;
+  const gizliVar = og.length && "gizli" in og[0], sinifDurum = sn => { const l = og.filter(o => o.sinif === sn); return l.every(o => o.gizli) ? "gizli" : l.some(o => o.gizli) ? "kismen" : "acik"; };
+  const siniflar = [...new Set(og.map(o => o.sinif).filter(Boolean))].sort();
+  const sinifPanel = !og.length ? "" : !gizliVar ? '<div class="kart"><small class="soluk">Öğretmenlerden gizleme için veritabanında "gizli" sütunu oluşturulmalı (SQL).</small></div>' :
+    `<details class="kart"><summary><b>Sınıfları öğretmenlerden gizle</b></summary>${siniflar.map(sn => { const d = sinifDurum(sn); return `<div class="satir" style="align-items:center"><b style="flex:1">${e(sn)}</b><span class="chip ${d === "acik" ? "" : "g"}">${d === "gizli" ? "Gizli" : d === "kismen" ? "Kısmen gizli" : "Açık"}</span><button data-sg="${e(sn)}">${d === "gizli" ? "Göster" : "Gizle"}</button></div>`; }).join("") || "<small>Sınıf yok.</small>"}</details>`;
+  a.innerHTML = `${geri}<h2 style="margin-top:0">Öğrenciler</h2>${sinifPanel}<input id="oa" type="search" placeholder="Ara (ad, numara, sınıf, lakap)..."><div id="ol">${kartlar("")}</div><small>İlk 100 sonuç gösterilir, aramayla daraltın.</small>`;
   bagla();
+  a.querySelectorAll("[data-sg]").forEach(x => x.onclick = async () => { const sn = x.dataset.sg; try { await api("PATCH", `ogrenciler?sinif=eq.${encodeURIComponent(sn)}`, {gizli: sinifDurum(sn) !== "gizli"}); yonCiz(); } catch (h) { hata(h); } });
   $("#oa").oninput = x => { $("#ol").innerHTML = kartlar(x.target.value.toLowerCase()); const l = a; bagla(); };
 }
 function ogrDuzenle(a, geri, o) {
   a.innerHTML = `${geri}<h2 style="margin-top:0">Öğrenciyi Düzenle</h2><div class="kart"><small>No ${e(o.numara)} (değiştirilemez)</small>
     <input id="d1" placeholder="Ad Soyad" value="${e(o.ad)}"><input id="d2" placeholder="Sınıf" value="${e(o.sinif || "")}"><input id="d3" placeholder="Lakap" value="${e(o.lakap || "")}">
-    <label><input id="d4" type="checkbox" style="width:auto" ${o.siralamada === false ? "" : "checked"}> Sıralamada görünsün</label><button id="dk">Kaydet</button></div>`;
+    <label><input id="d4" type="checkbox" style="width:auto" ${o.siralamada === false ? "" : "checked"}> Sıralamada görünsün</label>${"gizli" in o ? `<label><input id="d5" type="checkbox" style="width:auto" ${o.gizli ? "checked" : ""}> Öğretmenlerden gizle</label>` : ""}<button id="dk">Kaydet</button></div>`;
   $("#dk").onclick = async () => {
     const ad = $("#d1").value.trim(); if (ad.length < 3) return bildir("Ad en az 3 harf olmalı.", "hata");
-    try { await api("PATCH", `ogrenciler?numara=eq.${encodeURIComponent(o.numara)}`, {ad, sinif: $("#d2").value.trim() || null, lakap: $("#d3").value.trim() || null, siralamada: $("#d4").checked}); bildir("Kaydedildi."); yonCiz(); } catch (h) { hata(h); }
+    try { await api("PATCH", `ogrenciler?numara=eq.${encodeURIComponent(o.numara)}`, {ad, sinif: $("#d2").value.trim() || null, lakap: $("#d3").value.trim() || null, siralamada: $("#d4").checked, ...("gizli" in o ? {gizli: $("#d5").checked} : {})}); bildir("Kaydedildi."); yonCiz(); } catch (h) { hata(h); }
   };
 }
 async function yonDuyuru(a, geri) {
@@ -1015,9 +1059,30 @@ async function ogrenciOturum(no, ad, sinif, kayit) {
   if (!o) throw new Error("Numara ve ad eşleşmedi. İlk kez geliyorsan Kaydol'a bas.");
   OGRC = o; localStorage.ogr = JSON.stringify({no, ad});
 }
+function rozetListe(n, ku) {   // salt okunur rozet ızgarası (kazanılanlar renkli)
+  return `<div class="rzgrid">${ROZETLER.map((r, i) => `<div class="${n >= r[0] ? "" : "kil"}${i === 14 ? " b5" : ""}">${rozetSvg(i + 1, n >= r[0], i === 14 ? 64 : 52)}<b>${e(r[1])}</b><small>${r[0]} kitap</small></div>`).join("")}</div>` +
+    (ku ? `<div class="ku-kutu">${kurucuSvg(104)}<div><b>Kurucu</b><small>Kütüphane uygulamasının kurucusu. Bu rozet özeldir.</small></div></div>` : "");
+}
+async function ogProfil(o) {   // sıralamadaki öğrencinin profili: rozetleri ve okuduğu kitaplar
+  const a = $("#ana"), k = kurucuSatiri(o), n = k ? Math.max(o.kitap, SON_ESIK) : o.kitap, g = siralamaRozeti(o);
+  window.onscroll = null; window.scrollTo(0, 0);
+  a.innerHTML = `<button id="ogg" class="geri2">← Sıralama</button><div class="prof">${sirAvatar(o.gorunen, FOTO[norm(o.gorunen)] || o.foto || o.profil_foto || "", g)}<div><h2>${e(o.gorunen)}</h2>${k ? '<div class="ku-etiket">KURUCU</div>' : ""}<p id="ogi">${o.kitap} kitap • ${o.sayfa} sayfa</p></div></div>
+    <h3>Rozetleri</h3><div class="kart">${rozetListe(n, !!k)}</div><h3 id="okh">Okuduğu kitaplar</h3><div id="okl"><p class="soluk">Yükleniyor...</p></div>`;
+  $("#ogg").onclick = () => ciz();
+  fotoDoldur(a);
+  try {
+    const r = await rpc("siralama_profili", {p_gorunen: o.gorunen});
+    if (!$("#okl") || !$("#ogg")) return;   // kullanıcı başka sayfaya geçtiyse
+    if (!r) throw new Error("yok");
+    if (r.okunan != null) $("#ogi").textContent = `${r.okunan} kitap • ${r.sayfa} sayfa`;
+    const l = (r.kitaplar || []).filter(x => x.iade);
+    $("#okh").textContent = `Okuduğu kitaplar (${l.length})`;
+    $("#okl").innerHTML = l.map(x => `<div class="kart"><b>${e(x.baslik)}</b><br><small>${tr(x.verilis)} → ${tr(x.iade)}</small></div>`).join("") || "<p>Henüz okuduğu kitap yok.</p>";
+  } catch (h) { if ($("#okl")) $("#okl").innerHTML = '<p class="soluk">Kitap listesi şu an gösterilemiyor.</p>'; }
+}
 function kurucuSirasi() {   // "Okuyanlar" sıralamasının en üstünde herkese görünen kurucu kartı (seçtiği rozet ve çerçeveyle)
   return kuruculer().map(k => { const srv = kurucuSunucu(k.numara) || {}, g = kurucuSecim(k.numara);
-    return `<div class="sk-ku">${sirAvatar(k.ad, srv.foto || k.foto, g, false)}<div class="ort"><b>${e(k.ad)}</b><span class="ku-etiket">KURUCU</span><small>${k.sinif ? e(k.sinif) + " • " : ""}Kütüphane uygulamasının kurucusu</small></div></div>`; }).join("");
+    return `<div class="sk-ku" data-kuo="${e(k.ad)}" style="cursor:pointer">${sirAvatar(k.ad, srv.foto || k.foto, g, false)}<div class="ort"><b>${e(k.ad)}</b><span class="ku-etiket">KURUCU</span><small>${k.sinif ? e(k.sinif) + " • " : ""}Kütüphane uygulamasının kurucusu</small></div></div>`; }).join("");
 }
 function ogrenciCiz(mesaj) {
   const a = $("#ana");
@@ -1143,14 +1208,17 @@ function ciz() {
     if (alt === "yeni") s = [...K].sort((x, y) => y.id - x.id).slice(0, 40).map(b => [b.baslik, b.yazar, b.rafta ? "Rafta" : "Rafta yok", b.id]);
     a.innerHTML = `<div class="alt">${sek_.map(([k, t]) => `<button data-a="${k}" class="${k === alt ? "on" : ""}">${t}</button>`).join("")}</div>` +
       (alt === "ok" ? `<div class="alt ikinci">${[["kitap", "Kitap sayısı"], ["sayfa", "Sayfa sayısı"]].map(([k, t]) => `<button data-t="${k}" class="${k === okt ? "on" : ""}">${t}</button>`).join("")}</div>` : "") +
-      (s.slice(0, 100).map((r, i) => `<div class="sk${i < 3 ? " s" + (i + 1) : ""}" ${r[3] ? `data-id="${r[3]}" style="cursor:pointer"` : ""}><span class="no">${i + 1}</span>${r[5] ? sirAvatar(r[5].gorunen, r[5].foto || r[5].profil_foto, r[4]) : ""}<span class="ort"><b>${e(r[0])}</b><small>${e(r[1])}</small></span><span class="deg">${e(r[2])}</span></div>`).join("") || "<p>Henüz veri yok.</p>");
+      ((SIRA = s.slice(0, 100)).map((r, i) => `<div class="sk${i < 3 ? " s" + (i + 1) : ""}" ${r[3] ? `data-id="${r[3]}" style="cursor:pointer"` : r[5] ? `data-og="${i}" style="cursor:pointer"` : ""}><span class="no">${i + 1}</span>${r[5] ? sirAvatar(r[5].gorunen, r[5].foto || r[5].profil_foto, r[4]) : ""}<span class="ort"><b>${e(r[0])}</b><small>${e(r[1])}</small></span><span class="deg">${e(r[2])}</span></div>`).join("") || "<p>Henüz veri yok.</p>");
     a.querySelectorAll("[data-a]").forEach(b => b.onclick = () => { alt = b.dataset.a; ciz(); });
     a.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { okt = b.dataset.t; ciz(); });
     if (alt === "ok") fotoDoldur(a);
   } else {
     a.innerHTML = D.map(d => `<div class="kart duyuru"><h3>${e(d.baslik)}</h3><small>${tr(d.tarih)}</small><p>${e(d.metin).replace(/\n/g, "<br>")}</p></div>`).join("") || "<p>Şu an duyuru yok.</p>";
   }
-  a.onclick = ev => { const x = ev.target.closest("[data-id]"); if (!x) return;
+  a.onclick = ev => {
+    const og = ev.target.closest("[data-og]"); if (og && SIRA[+og.dataset.og]) return ogProfil(SIRA[+og.dataset.og][5]);
+    const ko = ev.target.closest("[data-kuo]"); if (ko) { const n = norm(ko.dataset.kuo); return ogProfil(OG.find(x => norm(x.gorunen) === n) || {gorunen: ko.dataset.kuo, kitap: 0, sayfa: 0}); }
+    const x = ev.target.closest("[data-id]"); if (!x) return;
     if (sek === "k" && TOKEN && ROL === "y") {   // yönetici: kitaba basınca doğrudan düzenleme formu
       const b = K.find(k => k.id === +x.dataset.id); if (!b) return;
       window.onscroll = null; duz = b; window.scrollTo(0, 0);
@@ -1167,7 +1235,7 @@ async function ac(id) {
   const kapak = b.kapak ? `<img class="kapak" src="${URL_}/storage/v1/object/public/kapaklar/${e(b.kapak)}" alt="">` : "";
   d.innerHTML = `<button class="geri" id="geri">← Geri</button>
     <div class="dbas">${kapak}<div><h2>${e(b.baslik)}</h2><div class="soluk">${e(b.yazar)}</div><div style="margin-top:8px">
-    <span class="rozet">${e(b.kategori || "Diğer / Belirsiz")}</span><span class="rozet">Sayfa: ${b.sayfa || "-"}</span>${b.yayinevi ? `<span class="rozet">${e(b.yayinevi)}</span>` : ""}${b.demir.length ? `<span class="rozet">Demirbaş: ${e(b.demir.slice(0, 6).join(", "))}</span>` : ""}</div>
+    <span class="rozet">${e(b.kategori || "Diğer")}</span><span class="rozet">Sayfa: ${b.sayfa || "-"}</span>${b.yayinevi ? `<span class="rozet">${e(b.yayinevi)}</span>` : ""}${b.demir.length ? `<span class="rozet">Demirbaş: ${e(b.demir.slice(0, 6).join(", "))}</span>` : ""}</div>
     <p>${durumChip(b)} ${b.adet > 1 ? `<small>Toplam ${b.adet} adet</small>` : ""}</p></div></div>
     <div class="kart"><p style="margin:0">${e(b.ozet) || "<span class='soluk'>Bu kitap için özet eklenmemiş.</span>"}</p></div>
     <div class="kart" style="padding:12px 16px"><div class="yildiz">Okuyanlar: ${b.oy ? yildiz(b.puan) + " " + b.puan.toFixed(1) + ` (${b.oy})` : "henüz puan yok"}</div>
@@ -1177,7 +1245,7 @@ async function ac(id) {
       <select id="st"><option>Öğrenci</option><option>Veli</option><option>Öğretmen</option><option>Anonim</option></select>
       <input id="ad" placeholder="Adın" maxlength="50">
       <select id="pu"><option value="">Puan vermeyeceğim</option>${[1, 2, 3, 4, 5].map(n => `<option value="${n}">${"★".repeat(n)} (${n})</option>`).join("")}</select>
-      <textarea id="yo" rows="3" maxlength="500" placeholder="Yorumun"></textarea><button id="yg">Yorum Yap</button></div>
+      <textarea id="yo" rows="3" maxlength="500" placeholder="Yorumun"></textarea><small class="soluk" style="display:block;margin-bottom:8px">Yorumlar yönetici onayından sonra görünür.</small><button id="yg">Yorum Yap</button><div id="yn" class="ynot" hidden></div></div>
     <h3>Yorumlar</h3><div id="yl">Yükleniyor...</div>`;
   if (OGRC) { $("#ad").value = OGRC.ad; $("#st").value = "Öğrenci"; }
   $("#geri").onclick = () => d.hidden = true;
@@ -1188,6 +1256,7 @@ async function ac(id) {
     catch (h) { bildir("Gönderilemedi: " + h.message); }
   };
   $("#yg").onclick = async () => {
+    $("#yn").hidden = true;
     const st = $("#st").value; let ad = $("#ad").value.trim(); const yo = $("#yo").value.trim();
     if (st === "Anonim") ad = ad || "Anonim";
     if (!ad || !yo) return bildir("Adını ve yorumunu yaz.");
@@ -1199,7 +1268,8 @@ async function ac(id) {
         try { await rpc("yorum_yap", {p_kitap: id, p_ad: ad, p_statu: st, p_yorum: yo, p_puan: pu, p_no: OGRC.numara, p_ogr_ad: OGRC.ad, p_okunan: OGRC.okunan}); }
         catch (h) { if (!/yorum_yap|PGRST202|404/i.test(h.message)) throw h; await duz(); }
       } else await duz();
-      $("#ad").value = $("#yo").value = ""; bildir("Yorumun alındı. Yönetici onaylayınca görünecek.");
+      $("#ad").value = $("#yo").value = ""; bildir("Yorumun onaya gönderildi.");
+      $("#yn").hidden = false; $("#yn").textContent = "✓ Yorumun yöneticiye onaya gönderildi. Onaylandıktan sonra yorumlar arasında görünecek.";
     } catch (h) { localStorage.sonYorum = 0; bildir("Gönderilemedi: " + h.message); }
   };
   try {
@@ -1220,6 +1290,13 @@ async function ac(id) {
   } catch (h) { $("#yl").textContent = "Yorumlar yüklenemedi."; }
 }
 
+{ const kur = d => { document.body.dataset.nav = d; try { localStorage.navDurum = d; } catch (h) {} $("#navKucult").textContent = d === "dar" ? "›" : "‹ Küçült"; };
+  let d0 = "ac"; try { d0 = localStorage.navDurum || "ac"; } catch (h) {}
+  kur(["ac", "dar", "kapali"].includes(d0) ? d0 : "ac");
+  $("#navKucult").onclick = () => kur(document.body.dataset.nav === "dar" ? "ac" : "dar");
+  $("#navKapat").onclick = () => kur("kapali"); $("#navAc").onclick = () => kur("ac");
+  ["#navKucult", "#navKapat", "#navAc"].forEach(x => $(x).onkeydown = ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); $(x).click(); } });
+  document.querySelectorAll("nav button").forEach(b => { b.title = (b.querySelector("span") || {}).textContent || ""; }); }
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
   document.querySelectorAll("nav button").forEach(x => x.classList.remove("on"));
   b.classList.add("on"); sek = b.dataset.s; ciz(); scrollTo(0, 0);
