@@ -175,6 +175,15 @@ html{background:var(--bg);max-width:100%;overflow-x:hidden}body{max-width:100%;o
 .kitap b .mini{margin:0 6px 0 0}
 .kart.duyuru{background:linear-gradient(135deg,#1F3A5F 0%,#2B5086 100%);color:#fff;text-align:center}
 .kart.duyuru h3{margin:0 0 4px;color:#fff;font-size:18px}.kart.duyuru small{display:block;color:#BFD0E8;margin-bottom:8px}.kart.duyuru p{margin:0;color:#fff;text-align:center;overflow-wrap:anywhere}
+
+/* Duyuru: etrafında dönen altın çerçeve + yazan kişi */
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+.kart.duyuru.altin{border:3px solid transparent;background:linear-gradient(135deg,#1F3A5F 0%,#2B5086 100%) padding-box,conic-gradient(from var(--ang),#7A5A10,#FFE58A,#C9A227,#FFF6C9,#B8860B,#FFD966,#7A5A10) border-box;animation:altinDon 3.5s linear infinite;box-shadow:0 0 14px rgba(255,200,60,.45),var(--golge)}
+@keyframes altinDon{to{--ang:360deg}}
+.kart.duyuru .yazan{margin-top:10px;font-size:13px;font-weight:700;color:#FFD27A}
+/* "Rafta yok" yazısı 5 sn'de bir yanıp söner */
+.chip.yok{animation:yanSon 5s ease-in-out infinite}
+@keyframes yanSon{0%,82%,100%{opacity:1}86%{opacity:.08}90%{opacity:1}94%{opacity:.08}98%{opacity:1}}
 [hidden]{display:none!important}
 @media(min-width:700px){#lst{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}#lst .kart{margin:0}.kareler{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:900px){
@@ -268,7 +277,7 @@ body[data-yz=et] #ana>*:not(#et){display:none!important}
   #lst .kart.kitap{flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px}
 }
 
-/* ===== Yorum rozetleri (1-300 ve 1967): kanatlı / boynuzlu çerçeveler ===== */
+/* ===== Yorum rozetleri (1-300 ve 61): kanatlı / boynuzlu çerçeveler ===== */
 .fx[data-yc] .fbd{left:auto;right:2%;top:auto;bottom:-3%;transform:none}
 .yrz{display:inline-block;margin-left:2px;padding:1px 9px;border-radius:999px;font-size:11px;font-weight:800;line-height:1.5;color:#fff;background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(0,0,0,.15)),var(--yb,#667085);text-shadow:0 1px 2px rgba(0,0,0,.45);vertical-align:1px}
 details.ycd{margin-top:10px}details.ycd>summary{cursor:pointer;font-weight:700;color:var(--ana)}
@@ -502,7 +511,7 @@ function cerYt(ad, g) {   // avatarda gösterilecek yorum çerçevesi kademesi (
   if (!mx) return 0;
   let c = CERS[norm(ad)]; if (own) { const y = yerelCer(OGRC.numara); if (y !== undefined) c = y; }
   if (c === "b") return 0;
-  const k = Number(c); if (k >= 1 && k <= mx) return k;
+  const k = Number(c), nn = own ? yorumSayisiNo(OGRC.ad, OGRC.numara) : yorumSayisi(ad); if (k >= 1 && k <= YR.length && nn >= YR[k - 1][0]) return k;
   return g === "k" ? 0 : mx;   // otomatik
 }
 async function cerSunucu() {   // kurucunun rozet + çerçeve seçimini herkes görsün diye sunucuya yazar
@@ -528,7 +537,7 @@ function cerceveSvg(g) {   // viewBox -20 -6 140 112 • halkanın merkezi (50,5
   const cls = sev === 15 ? "rz5" : sev >= 10 ? "rzg rzp" : sev >= 4 ? "rzg" : "", gl = sev ? ROZP[sev - 1].f[1] : "#A2ABB6";
   return `<svg class="fcv${cls ? " " + cls : ""}" viewBox="-20 -6 140 112" aria-hidden="true" style="stroke:none;fill:none;--gl:${gl}">${t}</svg>`;
 }
-// ---- Yorum rozetleri: 1'den 300'e 13 kademe + yalnızca 1967 yorumda alınan "Trabzonlu Efsane" ----
+// ---- Yorum rozetleri: 1'den 300'e 13 kademe + 61 yorumda alınan "Trabzonlu Efsane" ----
 const YR = [   // [en az yorum, ad, açık, orta, koyu, mücevher]
   [1, "İlk Söz", "#D8DEE6", "#8B96A5", "#4A5360", "#AFC4DA"], [30, "Sohbet Dostu", "#DCE29A", "#8A9A2E", "#3F4A12", "#E6C84A"],
   [50, "Kalem Sahibi", "#F3D98A", "#C18E2B", "#5B3F0B", "#4FA3FF"], [75, "Söz Eri", "#FFC48A", "#E2672B", "#6E1E08", "#FFD54A"],
@@ -537,12 +546,14 @@ const YR = [   // [en az yorum, ad, açık, orta, koyu, mücevher]
   [200, "Söz Ustası", "#F1ECFF", "#A79DC9", "#4F4678", "#CBB8FF"], [225, "Eleştirmen", "#C4F7C0", "#35B35A", "#0F5A2B", "#7CFFA6"],
   [250, "Gönül Yorumcusu", "#D6F3FF", "#5BB8E8", "#1B5C86", "#A5E8FF"], [275, "Sözün Efendisi", "#FFB1A8", "#D23A3A", "#6B0F16", "#FF7A6B"],
   [300, "Bilge Yorumcu", "#CBD3DE", "#66707F", "#1F2530", "#E8EEF7"],
-  [1967, "Trabzonlu Efsane", "#CFEBFF", "#2F8FD8", "#6B0F2A", "#FFFFFF"]];
-const yorumSev = n => YR.filter(r => n >= r[0]).length;   // 0 = yorum rozeti yok
-const yorumSonraki = n => YR.find(r => n < r[0]);
+  [61, "Trabzonlu Efsane", "#CFEBFF", "#2F8FD8", "#6B0F2A", "#FFFFFF"]];
+const KURN = 1967;   // kurucular: bütün rozetler açık
+// yorumSev: açılmış rozetlerden eşiği en yüksek olanın kademe numarası (0 = rozet yok); Trabzonlu Efsane 61'de açılır, 75'te Söz Eri onun yerini alır
+const yorumSev = n => { if (n >= KURN) return YR.length; let v = 0, e = 0; YR.forEach((r, i) => { if (n >= r[0] && r[0] >= e) { e = r[0]; v = i + 1; } }); return v; };
+const yorumSonraki = n => YR.filter(r => n < r[0]).sort((x, y) => x[0] - y[0])[0];
 let YS = {};   // norm(yazar adı) -> onaylı yorum sayısı
-const yorumSayisi = ad => { const k = norm(ad); if (k && kuruculer().some(x => norm(x.ad) === k)) return YR[YR.length - 1][0]; return k && k !== "anonim" ? YS[k] || 0 : 0; };   // kurucu: bütün yorum rozetleri açık
-const yorumSayisiNo = (ad, no) => kurucuMu(no) ? YR[YR.length - 1][0] : yorumSayisi(ad);
+const yorumSayisi = ad => { const k = norm(ad); if (k && kuruculer().some(x => norm(x.ad) === k)) return KURN; return k && k !== "anonim" ? YS[k] || 0 : 0; };   // kurucu: bütün yorum rozetleri açık
+const yorumSayisiNo = (ad, no) => kurucuMu(no) ? KURN : yorumSayisi(ad);
 function yorumCerceveSvg(t0) {   // t0: 1-14 (son = Trabzonlu Efsane) • viewBox -20 -6 140 112 • halkanın merkezi (50,50) • fotoğraf yarıçapı 28
   const [, , a, b, c, gm] = YR[t0 - 1], id = "yc" + (++RZS), son = t0 === YR.length, t = son ? 31 : t0, R = 33, f = x => +x.toFixed(2);
   const col = (n, hex) => son ? `url(#${id}${n})` : hex;
@@ -586,13 +597,13 @@ function yorumCerceveSvg(t0) {   // t0: 1-14 (son = Trabzonlu Efsane) • viewBo
 
 function yorumKarti(n, sec) {   // yorum rozeti ilerlemesi + 14 çerçeve (kazanılanlar renkli); sec: kendi profilinde çerçeve seçilebilir
   const v = yorumSev(n), sn = yorumSonraki(n), cur = v ? YR[v - 1] : null, ys = sec ? yerelCer(OGRC.numara) : undefined;
-  const oto = sec && !(ys === "b" || (Number(ys) >= 1 && Number(ys) <= v));
+  const oto = sec && !(ys === "b" || (Number(ys) >= 1 && Number(ys) <= YR.length && n >= YR[Number(ys) - 1][0]));
   return `<div class="kart"><div class="yildiz">${cur ? "Yorum rozeti: " + e(cur[1]) : "Henüz yorum rozeti yok"}</div>` +
     `<small>${n} onaylı yorum${sn ? ` • ${e(sn[1])} için ${sn[0] - n} yorum kaldı` : " • Bütün yorum rozetleri kazanıldı!"}</small>` +
     (sn ? `<progress max="${sn[0]}" value="${n}"></progress>` : "") +
-    `<details class="ycd"${sec && YCAC ? " open" : ""}><summary>Bütün yorum rozetleri (1 – 300 ve 1967)${sec && v ? " • çerçeve seç" : ""}</summary>` +
+    `<details class="ycd"${sec && YCAC ? " open" : ""}><summary>Bütün yorum rozetleri (1 – 300 ve 61)${sec && v ? " • çerçeve seç" : ""}</summary>` +
     (sec && v ? `<small class="soluk" style="display:block;margin-top:8px">Açık olan çerçevelerden birine dokun; profilinde ve yorumlarında o çerçeve görünür.</small><div class="satir ycsec"><button data-yza="1"${oto ? ' class="b"' : ""}>Otomatik (en yüksek)</button><button data-yzb="1"${ys === "b" ? ' class="b"' : ""}>Rozet çerçevesi</button></div>` : "") +
-    `<div class="ycgrid">${YR.map((r, i) => { const ac = n >= r[0], sc = sec && ac && Number(ys) === i + 1; return `<div class="${ac ? "" : "kil"}${sec && ac ? " tikla" : ""}${sc ? " sec" : ""}"${sec && ac ? ` data-yz="${i + 1}"` : ""}><div class="fx" data-yc="${i + 1}" style="--b:92px">${yorumCerceveSvg(i + 1)}<span class="ph" style="font-size:12px;font-weight:800;color:#fff">${r[0]}</span></div><b>${e(r[1])}</b>${sc ? "<small>Seçili ✓</small>" : ""}</div>`; }).join("")}</div></details></div>`;
+    `<div class="ycgrid">${YR.map((r, i) => [r, i]).sort((x, y) => x[0][0] - y[0][0]).map(([r, i]) => { const ac = n >= r[0], sc = sec && ac && Number(ys) === i + 1; return `<div class="${ac ? "" : "kil"}${sec && ac ? " tikla" : ""}${sc ? " sec" : ""}"${sec && ac ? ` data-yz="${i + 1}"` : ""}><div class="fx" data-yc="${i + 1}" style="--b:92px">${yorumCerceveSvg(i + 1)}<span class="ph" style="font-size:12px;font-weight:800;color:#fff">${r[0]}</span></div><b>${e(r[1])}</b>${sc ? "<small>Seçili ✓</small>" : ""}</div>`; }).join("")}</div></details></div>`;
 }
 function fxHtml(ad, foto, g, ek, yt) {   // fotoğraf + süslü çerçeve (yorum rozeti varsa o) + rozet
   const yk = yt === undefined ? 0 : cerYt(ad, g), bw = (g === "k" ? .36 : g >= 14 ? .46 : g >= 4 ? .38 : .32) * (yk ? .62 : 1);
@@ -1033,9 +1044,9 @@ function yonKat(a, geri) {
   };
   $("#kon").onclick = () => {
     const hepsi = $("#km").value === "hepsi", gecerli = new Set(KAT);
-    const yeniKat = b => { const o = b.kategori || ""; return !hepsi && o && !/^Diğer/.test(o) && KAT_ESLE[o] ? KAT_ESLE[o] : kategoriBul(b.baslik, b.yazar, b.yayinevi)[0]; };
-    const is = K.filter(b => hepsi || !b.kategori || /^Diğer/.test(b.kategori) || !gecerli.has(b.kategori))
-      .map(b => [b, yeniKat(b)]).filter(([b, c]) => c !== b.kategori);
+    const yeniKat = b => { const o = b.katDb || ""; return !hepsi && o && !/^Diğer/.test(o) && KAT_ESLE[o] ? KAT_ESLE[o] : kategoriBul(b.baslik, b.yazar, b.yayinevi)[0]; };
+    const is = K.filter(b => hepsi || !b.katDb || /^Diğer/.test(b.katDb) || !gecerli.has(b.katDb))
+      .map(b => [b, yeniKat(b)]).filter(([b, c]) => c !== b.katDb);
     const grup = {}; is.forEach(([b, c]) => (grup[c] ??= []).push(b));
     const sirali = Object.entries(grup).sort((x, y) => y[1].length - x[1].length);
     $("#kz").innerHTML = is.length ? `<div class="kart"><b>${is.length} kitabın kategorisi değişecek</b>` + sirali.map(([c, l]) => `<div class="sira"><span style="flex:1">${e(c)}</span><b>${l.length}</b></div>`).join("") + `<button id="kuy">Uygula (${is.length} kitap)</button></div>` : '<div class="kart">Değişecek kitap yok.</div>';
@@ -1168,19 +1179,27 @@ function ogrDuzenle(a, geri, o) {
 }
 async function yonDuyuru(a, geri) {
   const d = await get("duyurular?select=*&order=id.desc");
-  a.innerHTML = `${geri}<h2 style="margin-top:0">Duyurular</h2><div class="kart"><input id="db1" placeholder="Başlık" maxlength="100"><textarea id="db2" rows="4" maxlength="2000" placeholder="Duyuru metni"></textarea><button id="dy">Yayınla</button></div>` +
-    d.map(x => `<div class="kart"><b>${e(x.baslik)}</b> <small>${tr(x.tarih)}</small><p>${e(x.metin)}</p><button class="b" data-ds="${x.id}">Sil</button></div>`).join("");
+  a.innerHTML = `${geri}<h2 style="margin-top:0">Duyurular</h2><div class="kart"><input id="db0" placeholder="Duyuruyu yazan (adınız)" maxlength="60" value="${e(localStorage.duyYazan || '')}"><input id="db1" placeholder="Başlık" maxlength="100"><textarea id="db2" rows="4" maxlength="2000" placeholder="Duyuru metni"></textarea><button id="dy">Yayınla</button></div>` +
+    d.map(x => `<div class="kart"><b>${e(x.baslik)}</b> <small>${tr(x.tarih)}${duyYazan(x) ? " • Yazan: " + e(duyYazan(x)) : ""}</small><p>${e(duyMetin(x))}</p><button class="b" data-ds="${x.id}">Sil</button></div>`).join("");
   const yenile = async () => { D = await get("duyurular?select=*&order=id.desc"); yonCiz(); };
   $("#dy").onclick = async () => {
-    const t = $("#db1").value.trim(), m = $("#db2").value.trim();
+    const w = $("#db0").value.trim(), t = $("#db1").value.trim(), m = $("#db2").value.trim();
+    if (!w) return bildir("Duyuruyu yazan kişinin adını yazın.", "hata");
     if (!t || !m) return bildir("Başlık ve metin yazın.");
-    try { await api("POST", "duyurular", {baslik: t, metin: m}); await yenile(); } catch (h) { hata(h); }
+    localStorage.duyYazan = w;
+    try {
+      try { await api("POST", "duyurular", {baslik: t, metin: m, yazan: w}); }
+      catch (h0) { await api("POST", "duyurular", {baslik: t, metin: m + `\n[[yazan:${w}]]`}); }   // "yazan" sütunu yoksa ad metnin sonuna gizlice eklenir
+      await yenile();
+    } catch (h) { hata(h); }
   };
   a.querySelectorAll("[data-ds]").forEach(x => x.onclick = async () => {
     if (!confirm("Duyuru silinsin mi?")) return;
     try { await api("DELETE", `duyurular?id=eq.${x.dataset.ds}`); await yenile(); } catch (h) { hata(h); }
   });
 }
+const duyYazan = d => d.yazan || ((String(d.metin || "").match(/\[\[yazan:(.+?)\]\]\s*$/) || [])[1] || "");
+const duyMetin = d => String(d.metin || "").replace(/\n?\[\[yazan:.+?\]\]\s*$/, "");
 const rpc = (ad, g) => gonder("rpc/" + ad, g, true);
 async function ogrenciOturum(no, ad, sinif, kayit) {
   if (kayit) {
@@ -1298,6 +1317,10 @@ async function yukle() {
       b.skor = ort([b.oy && b.puan, b.yo && b.yp].filter(Boolean));
       b.sira = sr[b.id] || 0;
       b.demir = b.tum.map(c => c.demirbas).filter(Boolean);
+      b.katDb = b.kategori;   // veritabanındaki ham değer
+      const ko = KAT_ESLE[b.kategori] || b.kategori;
+      b.kategori = ko && KAT.includes(ko) && ko !== "Diğer" ? ko : (kategoriBul(b.baslik, b.yazar, b.yayinevi)[0] || "Diğer");
+      if (!KAT.includes(b.kategori)) b.kategori = "Diğer";
     });
     K = asil; D = d; OG = og || []; SN = sn || []; KURUCULAR = Array.isArray(kl) ? kl : [];
     PROFIL = {}; (Array.isArray(pr) ? pr : []).forEach(x => { PROFIL[norm(x.gorunen)] = x; });
@@ -1311,7 +1334,7 @@ async function yukle() {
 }
 
 const durumChip = b => b.rafta ? `<span class="chip">Rafta${b.adet > 1 ? ` (${b.rafta}/${b.adet})` : ""}</span>`
-  : `<span class="chip o">Rafta yok</span>`;
+  : `<span class="chip o yok">Rafta yok</span>`;
 
 function ciz() {
   navAd();
@@ -1352,7 +1375,7 @@ function ciz() {
     a.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { okt = b.dataset.t; ciz(); });
     if (alt === "ok") fotoDoldur(a);
   } else {
-    a.innerHTML = D.map(d => `<div class="kart duyuru"><h3>${e(d.baslik)}</h3><small>${tr(d.tarih)}</small><p>${e(d.metin).replace(/\n/g, "<br>")}</p></div>`).join("") || "<p>Şu an duyuru yok.</p>";
+    a.innerHTML = D.map(d => `<div class="kart duyuru altin"><h3>${e(d.baslik)}</h3><small>${tr(d.tarih)}</small><p>${e(duyMetin(d)).replace(/\n/g, "<br>")}</p>${duyYazan(d) ? `<div class="yazan">✍ ${e(duyYazan(d))}</div>` : ""}</div>`).join("") || "<p>Şu an duyuru yok.</p>";
   }
   a.onclick = ev => {
     const og = ev.target.closest("[data-og]"); if (og && SIRA[+og.dataset.og]) return ogProfil(SIRA[+og.dataset.og][5]);
