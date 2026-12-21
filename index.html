@@ -170,7 +170,7 @@ html{background:var(--bg);max-width:100%;overflow-x:hidden}body{max-width:100%;o
 .rzgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:12px;text-align:center}
 .rzgrid>div{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
 .rzgrid svg{width:100%;max-width:64px;height:auto}.rzgrid b{font-size:10.5px;line-height:1.15;overflow-wrap:anywhere}.rzgrid small{font-size:10px;color:var(--soluk)}
-.rzgrid .kil{opacity:.55}.rzgrid .kil b{color:var(--soluk);font-weight:600}
+.rzgrid .kil{opacity:.5;filter:saturate(.55)}.rzgrid .kil b{color:var(--soluk);font-weight:600}
 .mini{display:inline-block;vertical-align:middle;line-height:0;margin-left:4px}
 .kitap b .mini{margin:0 6px 0 0}
 .kart.duyuru{background:linear-gradient(135deg,#1F3A5F 0%,#2B5086 100%);color:#fff;text-align:center}
@@ -277,6 +277,31 @@ details.ycd{margin-top:10px}details.ycd>summary{cursor:pointer;font-weight:700;c
 .ycgrid b{font-size:11px;line-height:1.2;overflow-wrap:anywhere}.ycgrid .kil{opacity:.5;filter:grayscale(.85)}
 @media(min-width:700px){.ycgrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media print{.ycd{display:none}}
+
+/* ===== Yorum rozetleri: parlayıp sönme ===== */
+.fx[data-yc] svg.fcv{--gl:#FFD36B;filter:drop-shadow(0 0 2px var(--gl));animation:ycNefes 2.6s ease-in-out infinite}
+.fx[data-yc]:nth-child(2n) svg.fcv{animation-delay:.7s}
+@keyframes ycNefes{0%,100%{filter:drop-shadow(0 0 1px var(--gl)) brightness(.88);opacity:.82}50%{filter:drop-shadow(0 0 10px var(--gl)) brightness(1.28);opacity:1}}
+.ycgrid .kil .fcv{animation:none!important;filter:none!important;opacity:1}
+@media(prefers-reduced-motion:reduce){.fx[data-yc] svg.fcv{animation:none}}
+
+/* ===== Kitap kartları: altın çerçeve + dönen parıltı, 10 sn'de bir çapraz parlama ===== */
+@property --ac{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes donAltin{to{--ac:360deg}}
+@keyframes parla10{0%{transform:translate(-28%,-28%)}17.5%,100%{transform:translate(28%,28%)}}
+.kart.kitap:not([data-no]){box-shadow:0 0 0 1px rgba(255,214,102,.4),0 0 14px rgba(212,160,23,.28),var(--golge)}
+.kart.kitap:not([data-no])::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;padding:2.5px;
+  background:conic-gradient(from var(--ac),#7A5410 0%,#D4A017 14%,#FFF3B0 20%,#FFD36B 26%,#B8860B 42%,#7A5410 60%,#D4A017 78%,#7A5410 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;
+  animation:donAltin 3.6s linear infinite}
+.kart.kitap::after{animation:parla10 10s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.kart.kitap::before{animation:none}}
+
+/* ===== Yorum yanıtları ===== */
+.yanitlar{margin:8px 0 0 4px;padding-left:12px;border-left:3px solid var(--vurgu)}
+.yanit{padding:6px 0;font-size:14.5px}.yanit small{color:var(--soluk)}
+.yanit-form{margin-top:8px}.yanit-form input,.yanit-form textarea{width:100%;margin:4px 0}
+.begen.yan{margin-left:6px}
 </style>
 </head>
 <body>
@@ -345,8 +370,8 @@ let RZS = 0;
 const rozetSev = n => ROZETLER.filter(r => n >= r[0]).length;
 function rozetSvg(sev, acik = true, boy = 64, ci = false) {   // ci: çerçeve modu (süsler + halka, ortası boş)   // sev: 1-15 — parlak küre + oyun tarzı süslü çerçeve
   const id = "rz" + (++RZS), C = 32, R = 25, P = ROZP[sev - 1];
-  const [c1, c2, c3] = acik ? P.f : ["#E3E7EC", "#A2ABB6", "#7A838E"];
-  const [o1, o2] = acik ? P.o : ["#D5DAE1", "#8C95A1"];
+  const [c1, c2, c3] = P.f;   // kilitliyken de gerçek renkler (CSS ile solar)
+  const [o1, o2] = P.o;
   const [a1, a2, a3] = P.a, gem = P.g, w = acik ? P.w : 3, rO = R - w;
   const nok = (n, r, rad, fill, cls) => Array.from({length: n}, (_, k) => { const a = (360 / n * k + 22.5) * Math.PI / 180;
     return `<circle ${cls ? `class="${cls}" style="animation-delay:${(k * .27).toFixed(2)}s"` : ""} cx="${(C + r * Math.sin(a)).toFixed(2)}" cy="${(C - r * Math.cos(a)).toFixed(2)}" r="${rad}" fill="${fill}" stroke="#fff" stroke-opacity=".75" stroke-width=".5"/>`; }).join("");
@@ -496,7 +521,8 @@ const YR = [   // [en az yorum, ad, açık, orta, koyu, mücevher]
 const yorumSev = n => YR.filter(r => n >= r[0]).length;   // 0 = yorum rozeti yok
 const yorumSonraki = n => YR.find(r => n < r[0]);
 let YS = {};   // norm(yazar adı) -> onaylı yorum sayısı
-const yorumSayisi = ad => { const k = norm(ad); return k && k !== "anonim" ? YS[k] || 0 : 0; };
+const yorumSayisi = ad => { const k = norm(ad); if (k && kuruculer().some(x => norm(x.ad) === k)) return YR[YR.length - 1][0]; return k && k !== "anonim" ? YS[k] || 0 : 0; };   // kurucu: bütün yorum rozetleri açık
+const yorumSayisiNo = (ad, no) => kurucuMu(no) ? YR[YR.length - 1][0] : yorumSayisi(ad);
 function yorumCerceveSvg(t) {   // t: 1-31 • viewBox -20 -6 140 112 • halkanın merkezi (50,50) • fotoğraf yarıçapı 28
   const [, , a, b, c, gm] = YR[t - 1], id = "yc" + (++RZS), son = t === 31, R = 33, f = x => +x.toFixed(2);
   const col = (n, hex) => son ? `url(#${id}${n})` : hex;
@@ -879,13 +905,14 @@ async function yonCiz() {
   }
 }
 async function yonOnay(a, geri) {
-  const [yy, ss, bb, pp] = await Promise.all([api("GET", "yorumlar?select=*&onayli=eq.false&order=id"), api("GET", "siralar?select=id,kitap_id&onayli=eq.false"), api("GET", "ogretmen_basvurulari?select=*&order=tarih").catch(() => []), api("POST", "rpc/profil_bekleyen", {}).catch(() => [])]);
+  const [yy, ss, bb, pp, yq] = await Promise.all([api("GET", "yorumlar?select=*&onayli=eq.false&order=id"), api("GET", "siralar?select=id,kitap_id&onayli=eq.false"), api("GET", "ogretmen_basvurulari?select=*&order=tarih").catch(() => []), api("POST", "rpc/profil_bekleyen", {}).catch(() => []), api("GET", "yorum_yanitlari?select=*&onayli=eq.false&order=id").catch(() => [])]);
   const ad = id => (K.find(b => b.id === id) || {}).baslik || "?", say = {};
   ss.forEach(x => say[x.kitap_id] = (say[x.kitap_id] || 0) + 1);
   a.innerHTML = `${geri}<h2 style="margin-top:0">Onaylar</h2><h3>Profil Fotoğrafları</h3>` +
     ((pp || []).map(x => `<div class="kart"><div class="pf-onay"><img src="${e(x.yeni_foto)}" alt=""><div><b>${e(x.ad || "")}</b><br><small>${e(x.sinif || "")} • No: ${e(x.numara)}</small></div></div><button data-po="${e(x.numara)}">Onayla</button><button class="b" data-ps="${e(x.numara)}">Reddet</button></div>`).join("") || "<p>Bekleyen profil fotoğrafı yok.</p>") + `<h3>Öğretmen Başvuruları</h3>` +
     (bb.map(x => `<div class="kart"><b>${e(x.ad)}</b><br><small>${e(x.eposta || "")} • ${e(String(x.tarih).slice(0, 16).replace("T", " "))}</small><button data-to="${x.user_id}">Öğretmen Yap</button><button class="b" data-tr="${x.user_id}">Reddet</button></div>`).join("") || "<p>Bekleyen başvuru yok.</p>") + `<h3>Yorumlar</h3>` +
-    (yy.map(y => `<div class="kart"><b>${e(ad(y.kitap_id))}</b><br><small>${e(y.okuyan)} [${e(y.statu)}] ${y.puan ? yildiz(y.puan) : ""}</small><p>${e(y.yorum)}</p><button data-yo="${y.id}">Onayla</button><button class="b" data-ys="${y.id}">Sil</button></div>`).join("") || "<p>Bekleyen yorum yok.</p>") +
+    (yy.map(y => `<div class="kart"><b>${e(ad(y.kitap_id))}</b><br><small>${e(y.okuyan)} [${e(y.statu)}] ${y.puan ? yildiz(y.puan) : ""}</small><p>${e(y.yorum)}</p><button data-yo="${y.id}">Onayla</button><button class="b" data-ys="${y.id}">Sil</button></div>`).join("") || "<p>Bekleyen yorum yok.</p>") + `<h3>Yorum Yanıtları</h3>` +
+    ((yq || []).map(y => `<div class="kart"><small>${e(y.okuyan)} [${e(y.statu || "")}] yanıtı:</small><p>${e(y.yanit)}</p><button data-yyo="${y.id}">Onayla</button><button class="b" data-yys="${y.id}">Sil</button></div>`).join("") || "<p>Bekleyen yanıt yok.</p>") +
     `<h3>Kitap Rezervasyonları</h3>` +
     (Object.keys(say).map(k => `<div class="kart"><b>${e(ad(+k))}</b><br>${say[k]} kişi onay bekliyor<button data-ro="${k}">Hepsini Onayla</button><button class="b" data-rs="${k}">Hepsini Reddet</button></div>`).join("") || "<p>Bekleyen rezervasyon yok.</p>");
   const islem = (sel, fn) => a.querySelectorAll(sel).forEach(x => x.onclick = async () => { try { await fn(x.dataset); yonCiz(); } catch (h) { hata(h); } });
@@ -895,6 +922,8 @@ async function yonOnay(a, geri) {
   islem("[data-tr]", d => confirm("Başvuru reddedilsin ve hesap silinsin mi?") ? api("POST", "rpc/ogretmen_onayla", {p_user: d.tr, p_kabul: false}) : null);
   islem("[data-yo]", d => api("PATCH", `yorumlar?id=eq.${d.yo}`, {onayli: true}));
   islem("[data-ys]", d => api("DELETE", `yorumlar?id=eq.${d.ys}`));
+  islem("[data-yyo]", d => api("PATCH", `yorum_yanitlari?id=eq.${d.yyo}`, {onayli: true}));
+  islem("[data-yys]", d => api("DELETE", `yorum_yanitlari?id=eq.${d.yys}`));
   islem("[data-ro]", d => api("PATCH", `siralar?kitap_id=eq.${d.ro}&onayli=eq.false`, {onayli: true}));
   islem("[data-rs]", d => api("DELETE", `siralar?kitap_id=eq.${d.rs}&onayli=eq.false`));
 }
@@ -1167,7 +1196,7 @@ function kurucuSirasi() {   // "Okuyanlar" sıralamasının en üstünde herkese
 function ogrenciCiz(mesaj) {
   const a = $("#ana");
   if (OGRC) {
-    a.innerHTML = `<button id="oc2" class="b geri2" style="float:right">Çıkış</button>${profilBlok(OGRC.ad, `${e(OGRC.sinif || "")} • No: ${e(OGRC.numara)}`, OGRC.okunan, undefined, OGRC.numara, yorumSev(yorumSayisi(OGRC.ad)))}<div class="ozet">${OGRC.okunan} kitap, ${OGRC.sayfa} sayfa okudun</div>${rozetKarti(OGRC.okunan, OGRC.numara)}${yorumKarti(yorumSayisi(OGRC.ad))}` +
+    a.innerHTML = `<button id="oc2" class="b geri2" style="float:right">Çıkış</button>${profilBlok(OGRC.ad, `${e(OGRC.sinif || "")} • No: ${e(OGRC.numara)}`, OGRC.okunan, undefined, OGRC.numara, yorumSev(yorumSayisiNo(OGRC.ad, OGRC.numara)))}<div class="ozet">${OGRC.okunan} kitap, ${OGRC.sayfa} sayfa okudun</div>${rozetKarti(OGRC.okunan, OGRC.numara)}${yorumKarti(yorumSayisiNo(OGRC.ad, OGRC.numara))}` +
       (OGRC.kitaplar.map(x => `<div class="kart"><b>${e(x.baslik)}</b><br><small>${tr(x.verilis)} → ${x.iade ? tr(x.iade) : "okuyorsun"}</small></div>`).join("") || "<p>Henüz kitap okumadın. Kütüphaneden bir kitap al!</p>");
     $("#oc2").onclick = () => { OGRC = null; delete localStorage.ogr; ogrenciCiz(); };
     if (kurucuMu(OGRC.numara)) a.querySelectorAll("[data-rz]").forEach(x => x.onclick = () => kurucuRozetSec(x.dataset.rz === "k" ? "k" : Number(x.dataset.rz)));
@@ -1359,14 +1388,25 @@ async function ac(id) {
     const pf = {};
     if (y.length) { try { (await rpc("yorum_profilleri", {p_idler: y.map(c => c.id)})).forEach(r => { pf[r.yorum_id] = r; }); } catch (h) {} }
     const begenen = JSON.parse(localStorage.begenilen || "[]");
+    const YNT = {};   // yorum_id -> onaylı yanıtlar (tablo yoksa sessizce boş kalır)
+    if (y.length) { try { (await get(`yorum_yanitlari?select=*&onayli=eq.true&yorum_id=in.(${y.map(c => c.id).join(",")})&order=id`)).forEach(r => { (YNT[r.yorum_id] ||= []).push(r); }); } catch (h) {} }
     $("#yl").innerHTML = y.map(c => { const q = pf[c.id] || {}, g = q.rozet ? kurucuDeger(q.rozet) : q.okunan != null ? rozetSev(q.okunan) : 0, yn = yorumSayisi(c.okuyan), yt = yorumSev(yn);
-      return `<div class="yorum yc">${fxHtml(c.okuyan, q.foto, g, "", yt)}<div class="yg">${c.sabit ? '<div class="sabit">▲ Sabitlenmiş yorum</div>' : ""}<b>${e(c.okuyan)}</b>${yt ? ` <span class="yrz" style="--yb:${YR[yt - 1][3]}" title="${yn} yorum">${e(YR[yt - 1][1])}</span>` : ""} [${e(c.statu)}] <span class="yildiz" style="font-size:14px">${c.puan ? yildiz(c.puan) : ""}</span> <small>${tr(c.tarih)}</small><br>${e(c.yorum)}<br><button class="begen ${begenen.includes(c.id) ? "b" : ""}" data-b="${c.id}">♥ ${begenen.includes(c.id) ? "Beğendin" : "Beğen"} · ${c.begeni || 0}</button></div></div>`; }).join("") || "Henüz yorum yok. İlk yorumu sen yap!";
+      return `<div class="yorum yc">${fxHtml(c.okuyan, q.foto, g, "", yt)}<div class="yg">${c.sabit ? '<div class="sabit">▲ Sabitlenmiş yorum</div>' : ""}<b>${e(c.okuyan)}</b>${yt ? ` <span class="yrz" style="--yb:${YR[yt - 1][3]}" title="${yn} yorum">${e(YR[yt - 1][1])}</span>` : ""} [${e(c.statu)}] <span class="yildiz" style="font-size:14px">${c.puan ? yildiz(c.puan) : ""}</span> <small>${tr(c.tarih)}</small><br>${e(c.yorum)}<br><button class="begen ${begenen.includes(c.id) ? "b" : ""}" data-b="${c.id}">♥ ${begenen.includes(c.id) ? "Beğendin" : "Beğen"} · ${c.begeni || 0}</button><button class="begen yan" data-y="${c.id}">↩ Yanıtla${(YNT[c.id] || []).length ? " · " + YNT[c.id].length : ""}</button>${(YNT[c.id] || []).length ? `<div class="yanitlar">${YNT[c.id].map(r => `<div class="yanit"><b>${e(r.okuyan)}</b> <small>[${e(r.statu || "")}] ${tr(r.tarih)}</small><br>${e(r.yanit)}</div>`).join("")}</div>` : ""}<div class="yanit-form" id="yf${c.id}" hidden><input maxlength="50" placeholder="Adın" value="${e(OGRC ? OGRC.ad : "")}"><textarea rows="2" maxlength="500" placeholder="Yanıtın"></textarea><button data-yg="${c.id}">Yanıt Gönder</button><small class="soluk" style="display:block;margin-top:4px">Yanıtlar yönetici onayından sonra görünür.</small></div></div></div>`; }).join("") || "Henüz yorum yok. İlk yorumu sen yap!";
     $("#yl").querySelectorAll("[data-b]").forEach(x => x.onclick = async () => {
       const yid = +x.dataset.b, l = JSON.parse(localStorage.begenilen || "[]");
       if (l.includes(yid)) return;
       localStorage.cihaz ||= (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()).replace(/-/g, "");
       try { await gonder("yorum_begeni", {yorum_id: yid, cihaz: localStorage.cihaz}); } catch (h) { if (!String(h.message).includes("23505")) return bildir("Beğenilemedi."); }
       l.push(yid); localStorage.begenilen = JSON.stringify(l); ac(id);
+    });
+    $("#yl").querySelectorAll("[data-y]").forEach(x => x.onclick = () => { const k = $("#yf" + x.dataset.y); k.hidden = !k.hidden; });
+    $("#yl").querySelectorAll("[data-yg]").forEach(x => x.onclick = async () => {
+      const yid = +x.dataset.yg, k = $("#yf" + yid), ad = k.querySelector("input").value.trim(), t = k.querySelector("textarea").value.trim();
+      if (!ad || !t) return bildir("Adını ve yanıtını yaz.");
+      if (Date.now() - (+localStorage.sonYanit || 0) < 20000) return bildir("Lütfen biraz bekleyip tekrar dene.");
+      localStorage.sonYanit = Date.now();
+      try { await gonder("yorum_yanitlari", {yorum_id: yid, okuyan: ad.slice(0, 50), statu: OGRC ? "Öğrenci" : "Ziyaretçi", yanit: t.slice(0, 500), onayli: false}); k.querySelector("textarea").value = ""; k.hidden = true; bildir("Yanıtın onaya gönderildi."); }
+      catch (h) { localStorage.sonYanit = 0; bildir("Gönderilemedi. Yanıt özelliği için veritabanı kurulumu (SQL) gerekebilir.", "hata"); }
     });
   } catch (h) { $("#yl").textContent = "Yorumlar yüklenemedi."; }
 }
