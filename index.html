@@ -320,6 +320,16 @@ details.ycd{margin-top:10px}details.ycd>summary{cursor:pointer;font-weight:700;c
 .krt{display:inline-flex;flex-direction:column;align-items:center;width:84px;padding:6px 4px;margin:4px;border-radius:12px;border:2px solid var(--cizgi);cursor:pointer;text-align:center;font-size:11px}
 .krt.on{border-color:var(--btn);background:var(--chipbg)}
 .krr{display:inline-block;width:36px;height:36px;border-radius:10px;margin:4px;cursor:pointer;border:3px solid transparent}.krr.on{border-color:var(--yazi)}
+
+/* ===== Kulüp çerçeveleri (üye sayısına göre altın çerçeve) ===== */
+.kfr{position:relative;display:inline-block;flex:none}
+.kfr>svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.kfr .klogo{position:absolute;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22);overflow:hidden}
+.kspk{transform-box:fill-box;transform-origin:center;animation:kspk 2.8s ease-in-out infinite}
+@keyframes kspk{0%,100%{transform:scale(.45) rotate(0);opacity:.5}50%{transform:scale(1.1) rotate(45deg);opacity:1}}
+.kfs.kg{filter:drop-shadow(0 0 3px rgba(255,200,70,.65));animation:kgl 2.6s ease-in-out infinite alternate}
+@keyframes kgl{to{filter:drop-shadow(0 0 8px rgba(255,214,90,.95))}}
+@media(prefers-reduced-motion:reduce){.kspk,.kfs.kg{animation:none}}
 </style>
 </head>
 <body>
@@ -1268,8 +1278,52 @@ function ogrenciCiz(mesaj) {
 /* ===== KULÜPLER ===== */
 let KUL = {sev: "liste", id: 0}, KULT = null;
 const KRENK = [["#1F3A5F","#2B5086"],["#8A1C2B","#C0392B"],["#1B6B3A","#2FA55F"],["#6A2C91","#9B59B6"],["#B26A00","#E0A020"],["#0F4C5C","#1B7A8C"],["#333B47","#6B7685"],["#B3204D","#E8688F"]];
-const kulupLogo = (k, boy = 52) => { const r = KRENK[k.renk] || KRENK[0], t = String(k.logo || String(k.ad).slice(0, 3)).toLocaleUpperCase("tr-TR");
-  return `<span class="klogo" style="width:${boy}px;height:${boy}px;background:linear-gradient(135deg,${r[0]},${r[1]});font-size:${Math.round(boy * (t.length > 2 ? .34 : .44))}px">${e(t)}</span>`; };
+/* ===== Kulüp çerçeveleri: üye sayısına göre 6 basamak (1, 3, 5, 7, 10, 15 üye) ===== */
+const KUL_ESIK = [1, 3, 5, 7, 10, 15];
+const KUL_VB = [null, [12, 14, 96, 102], [12, -5, 96, 121], [-24, -5, 168, 121], [-28, -5, 176, 138], [-30, -5, 180, 144], [-30, -5, 180, 144]];   // basamak -> görünüm kutusu [x, y, en, boy]
+const kulupUye = k => Array.isArray(k.uyeler) ? k.uyeler.filter(u => !u.durum || u.durum === "uye").length : Number(k.uye) || 0;
+const kulupKademe = n => Math.max(1, KUL_ESIK.filter(x => n >= x).length);
+function kulupCerceveSvg(st) {   // pencere (28,28)-(92,92); çerçeve (20,20)-(100,100); orta eksen x = 60
+  const id = "kf" + (++RZS), A = `url(#${id}a)`, B = `url(#${id}b)`, OL = "#7A4A00", f = x => +x.toFixed(2);
+  const leaf = (x, y, ang, len, wid, fill) => `<g transform="translate(${x} ${y}) rotate(${ang})"><path d="M0 0C${f(len * .3)} ${-wid} ${f(len * .78)} ${f(-wid * .95)} ${len} 0C${f(len * .78)} ${f(wid * .95)} ${f(len * .3)} ${wid} 0 0Z" fill="${fill}" stroke="${OL}" stroke-width=".8" stroke-linejoin="round"/><path d="M${f(len * .1)} 0L${f(len * .86)} 0" stroke="#FFF3B0" stroke-opacity=".6" stroke-width=".7" stroke-linecap="round"/></g>`;
+  const mir = s => `${s}<g transform="translate(120 0) scale(-1 1)">${s}</g>`;   // x ekseninde simetri
+  let back = "";
+  if (st === 3) back += mir([[24, 74, 196, 42, 10.5], [24, 63, 207, 44, 11], [24, 52, 218, 40, 10.5]].map(p => leaf(...p, A)).join(""));
+  if (st === 4) back += mir([[22, 80, 204, 46, 7.6], [22, 68, 219, 50, 8.2], [22, 56, 234, 50, 8.2], [24, 46, 249, 42, 7.4]].map(p => leaf(...p, A)).join(""));
+  if (st === 5) back += mir([[20, 82, 200, 54, 10.5], [20, 70, 214, 58, 11], [20, 58, 228, 58, 11], [22, 47, 243, 48, 9.6]].map(p => leaf(...p, B)).join("") + [[25, 76, 205, 40, 8.6], [25, 64, 219, 44, 9], [25, 53, 233, 44, 9]].map(p => leaf(...p, A)).join(""));
+  if (st === 6) {   // defne çelengi: dıştaki koyu, içteki açık iki sıra yaprak, alttan başlayıp yukarıda birleşir
+    let w = "";
+    for (let i = 0; i < 11; i++) { const t = 96 + i * 16.5, r = 45, x = 60 + r * Math.cos(t * Math.PI / 180), y = 61 + r * Math.sin(t * Math.PI / 180); w += leaf(f(x), f(y), f(t + 90 - 30), 27, 8.4, B); }
+    for (let i = 0; i < 10; i++) { const t = 104 + i * 16.5, r = 44, x = 60 + r * Math.cos(t * Math.PI / 180), y = 61 + r * Math.sin(t * Math.PI / 180); w += leaf(f(x), f(y), f(t + 90 - 12), 21, 6.8, A); }
+    back += mir(w);
+  }
+  if (st >= 4) {   // kalkan
+    if (st >= 5) back += `<path d="M26 90H94V108Q94 117 60 135Q26 117 26 108Z" fill="${B}" stroke="${OL}" stroke-width="1" stroke-linejoin="round"/>`;
+    back += `<path d="M${st >= 5 ? 36 : 32} 94H${st >= 5 ? 84 : 88}V${st >= 5 ? 110 : 108}Q${st >= 5 ? 84 : 88} ${st >= 5 ? 115 : 114} 60 ${st >= 5 ? 127 : 129}Q${st >= 5 ? 36 : 32} ${st >= 5 ? 115 : 114} ${st >= 5 ? 36 : 32} ${st >= 5 ? 110 : 108}Z" fill="${A}" stroke="${OL}" stroke-width="1" stroke-linejoin="round"/><path d="M${st >= 5 ? 43 : 40} 104Q60 ${st >= 5 ? 122 : 124} ${st >= 5 ? 77 : 80} 104" fill="none" stroke="#FFF3B0" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"/>`;
+  }
+  // çerçeve
+  const kare = `<path fill-rule="evenodd" d="M35 20H85A15 15 0 0 1 100 35V85A15 15 0 0 1 85 100H35A15 15 0 0 1 20 85V35A15 15 0 0 1 35 20ZM37 28H83A9 9 0 0 1 92 37V83A9 9 0 0 1 83 92H37A9 9 0 0 1 28 83V37A9 9 0 0 1 37 28Z" fill="${A}" stroke="${OL}" stroke-width="1"/>` +
+    `<rect x="21.6" y="21.6" width="76.8" height="76.8" rx="13.4" fill="none" stroke="#FFF6C8" stroke-opacity=".65" stroke-width=".9"/><rect x="28.6" y="28.6" width="62.8" height="62.8" rx="8.4" fill="none" stroke="#8A5A00" stroke-opacity=".7" stroke-width=".9"/>`;
+  const gem = `<path d="M48 99L54 91H66L72 99L67 110H53Z" fill="${A}" stroke="${OL}" stroke-width="1" stroke-linejoin="round"/><path d="M54 91L57 99L53 110M66 91L63 99L67 110M57 99H63" fill="none" stroke="${OL}" stroke-opacity=".55" stroke-width=".7"/><path d="M56 93H64L62 98H58Z" fill="#fff" fill-opacity=".55"/>`;
+  let crown = "";
+  if (st >= 2) {
+    const W = st >= 4 ? 27 : 23, X1 = 60 - W, X2 = 60 + W;
+    crown = `<path d="M${X1} 22V9L${f(60 - W * .5)} 16L60 2L${f(60 + W * .5)} 16L${X2} 9V22Z" fill="${A}" stroke="${OL}" stroke-width="1" stroke-linejoin="round"/>` +
+      `<rect x="${X1}" y="18.5" width="${W * 2}" height="5.5" rx="1.6" fill="${B}" stroke="${OL}" stroke-width=".9"/>` +
+      [[X1, 8], [60, 1.4], [X2, 8]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.5" fill="#FFE9A0" stroke="${OL}" stroke-width=".9"/>`).join("") +
+      (st < 6 ? `<circle cx="60" cy="21.3" r="2.3" fill="#E5384B" stroke="${OL}" stroke-width=".7"/>` : `<path d="M60 12L68 21L60 31L52 21Z" fill="url(#${id}d)" stroke="${OL}" stroke-width="1" stroke-linejoin="round"/><path d="M52 21H68M60 12L56.5 21L60 31L63.5 21Z" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width=".7"/>`);
+  }
+  const spark = `<g transform="translate(25 25)"><g class="kspk"><path d="M0-8L1.9-1.9L8 0L1.9 1.9L0 8L-1.9 1.9L-8 0L-1.9-1.9Z" fill="#fff" stroke="#FFE9A0" stroke-width=".6"/></g></g>`;
+  const defs = `<defs><linearGradient id="${id}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF2A8"/><stop offset=".35" stop-color="#FFD24A"/><stop offset=".72" stop-color="#E8A317"/><stop offset="1" stop-color="#B8740A"/></linearGradient>` +
+    `<linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6C649"/><stop offset=".6" stop-color="#C98A12"/><stop offset="1" stop-color="#8E5A06"/></linearGradient>` +
+    `<linearGradient id="${id}d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4FEFF"/><stop offset=".5" stop-color="#86D8F5"/><stop offset="1" stop-color="#2F7FC4"/></linearGradient></defs>`;
+  const vb = KUL_VB[st];
+  return `<svg class="kfs${st >= 5 ? " kg" : ""}" viewBox="${vb.join(" ")}" width="${vb[2]}" height="${vb[3]}" aria-hidden="true" style="stroke:none;fill:none">${defs}${back}${kare}${gem}${crown}${spark}</svg>`;
+}
+
+const kulupLogo = (k, boy = 52) => {   // üye sayısına göre altın çerçeveli kulüp logosu
+  const r = KRENK[k.renk] || KRENK[0], t = String(k.logo || String(k.ad).slice(0, 3)).toLocaleUpperCase("tr-TR"), st = kulupKademe(kulupUye(k)), vb = KUL_VB[st], c = boy / 64;
+  return `<span class="kfr" title="${kulupUye(k)} üye • çerçeve ${st}/6" style="width:${Math.round(vb[2] * c)}px;height:${Math.round(vb[3] * c)}px">${kulupCerceveSvg(st)}<span class="klogo" style="left:${((28 - vb[0]) * c).toFixed(1)}px;top:${((28 - vb[1]) * c).toFixed(1)}px;width:${boy}px;height:${boy}px;border-radius:${(9 * c).toFixed(1)}px;background:linear-gradient(135deg,${r[0]},${r[1]});font-size:${Math.round(boy * (t.length > 2 ? .34 : .44))}px">${e(t)}</span></span>`; };
 const kulupRozetler = (k, boy = 30) => (k.rozetler || []).length ? `<div class="krz">${k.rozetler.map(i => ROZP[i - 1] ? rozetSvg(i, true, boy) : "").join("")}</div>` : "";
 const kulupDur = () => { if (KULT) { clearInterval(KULT); KULT = null; } };
 const kulupSaat = t => { const d = new Date(t); return isNaN(d) ? "" : d.toLocaleString("tr-TR", {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"}); };
@@ -1295,7 +1349,7 @@ async function kulupCiz() {
   try {
     const l = await kRpc("kulup_liste", {});
     const dur = {kurucu: "Kurucusun", uye: "Üyesin", istek: "İstek gönderildi"};
-    $("#kl").innerHTML = (l || []).map(k => `<div class="kart"><div class="kbas">${kulupLogo(k)}<div><b>${e(k.ad)}</b><br><small>Kurucu: ${e(k.kurucu_ad)} • ${k.uye} üye</small></div></div>${kulupRozetler(k)}` +
+    $("#kl").innerHTML = (l || []).map(k => `<div class="kart"><div class="kbas">${kulupLogo(k, 40)}<div><b>${e(k.ad)}</b><br><small>Kurucu: ${e(k.kurucu_ad)} • ${k.uye} üye • Çerçeve ${kulupKademe(kulupUye(k))}/6</small></div></div>${kulupRozetler(k)}` +
       (k.benim === "kurucu" || k.benim === "uye" ? `<button data-ac="${k.id}">Kulübü Aç</button>` :
        k.benim === "istek" ? `<small class="soluk">${dur.istek}</small><button class="b" data-gc="${k.id}">İsteği Geri Çek</button>` :
        `<button data-is="${k.id}">Katılma İsteği Gönder</button>`) + `</div>`).join("") || "<p>Henüz kulüp yok. İlk kulübü sen kur!</p>";
@@ -1341,7 +1395,7 @@ async function kulupDetayCiz(a) {
       return `<div style="margin:6px 0;display:flex;justify-content:${ben ? "flex-end" : "flex-start"}"><div style="max-width:85%;padding:8px 12px;border-radius:14px;background:${ben ? "var(--btn)" : "var(--chipbg)"};color:${ben ? "#fff" : "var(--yazi)"}"><small style="color:${ben ? "#D6E4F7" : "var(--soluk)"}">${ben ? "Sen" : e(m.ad)} • ${kulupSaat(m.tarih)}</small><div style="white-space:pre-wrap;word-break:break-word">${e(m.metin)}</div></div></div>`; }).join("") || '<p class="soluk">Henüz mesaj yok. İlk mesajı sen yaz!</p>';
     if (ilk) {
       ilk = false;
-      $("#kd").innerHTML = `<div class="kbas">${kulupLogo(d, 64)}<h2>${e(d.ad)}</h2></div>${kulupRozetler(d, 36)}
+      $("#kd").innerHTML = `<div class="kbas">${kulupLogo(d, 52)}<div><h2>${e(d.ad)}</h2><small class="soluk">${kulupUye(d)} üye • Çerçeve ${kulupKademe(kulupUye(d))}/6${(() => { const sn = KUL_ESIK.find(x => kulupUye(d) < x); return sn ? ` • sonraki kademe için ${sn - kulupUye(d)} üye daha` : " • en üst kademe"; })()}</small></div></div>${kulupRozetler(d, 36)}
         ${d.kurucu ? kulupProfilForm(d) : ""}
         ${d.istekler.length ? `<div class="kart"><b>Katılma istekleri</b>${d.istekler.map(u => `<div style="margin-top:8px"><span>${e(u.ad)}</span><button data-k="${e(u.numara)}">Kabul Et</button><button class="b" data-r="${e(u.numara)}">Reddet</button></div>`).join("")}</div>` : ""}
         <div class="kart"><b>Mesajlar</b><div id="km" style="max-height:50vh;overflow-y:auto;margin:8px 0"></div>
@@ -1366,7 +1420,7 @@ async function yonKulup(a, geri) {
   const l = await api("POST", "rpc/kulup_yonetici", {}) || [];
   a.innerHTML = `${geri}<h2 style="margin-top:0">Kulüpler (${l.length})</h2>` + (l.map(k => {
     const uy = k.uyeler.filter(u => u.durum === "uye"), is = k.uyeler.filter(u => u.durum === "istek");
-    return `<div class="kart"><div class="kbas">${kulupLogo(k)}<div><b>${e(k.ad)}</b><br><small>Kurucu: ${e(k.kurucu_ad)} (No: ${e(k.kurucu_no)}) • ${kulupSaat(k.olusturma)}</small></div></div>${kulupRozetler(k)}
+    return `<div class="kart"><div class="kbas">${kulupLogo(k, 40)}<div><b>${e(k.ad)}</b><br><small>Kurucu: ${e(k.kurucu_ad)} (No: ${e(k.kurucu_no)}) • ${kulupSaat(k.olusturma)}</small></div></div>${kulupRozetler(k)}
       <p style="margin:8px 0"><b>Üyeler (${uy.length}):</b> ${uy.map(u => e(u.ad)).join(", ") || "-"}</p>
       ${is.length ? `<p style="margin:8px 0"><b>Bekleyen istekler:</b> ${is.map(u => e(u.ad)).join(", ")}</p>` : ""}
       <details><summary>Mesajlar (${k.mesajlar.length})</summary>${k.mesajlar.map(m => `<div class="sira" style="align-items:flex-start;gap:8px"><span style="flex:1"><small>${e(m.ad)} • ${kulupSaat(m.tarih)}</small><br>${e(m.metin)}</span><button class="r" style="width:auto;padding:6px 12px" data-ms="${m.id}">Sil</button></div>`).join("") || '<p class="soluk">Mesaj yok.</p>'}</details>
